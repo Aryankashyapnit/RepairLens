@@ -1,0 +1,12 @@
+# Code ownership for RepairLens
+
+# Aryan owns Flutter mobile app, FastAPI backend, and AI integration
+/mobile/          @Aryankashyapnit
+/backend/         @Aryankashyapnit
+
+# Komal owns C++ diagnostic engine and knowledge base
+/engine/          @komalsingh1792007-jpg
+
+# Shared architecture and governance require team review
+/docs/            @Aryankashyapnit @komalsingh1792007-jpg
+/.github/         @Aryankashyapnit @komalsingh1792007-jpg

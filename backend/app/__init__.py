@@ -1,0 +1,1 @@
+"""RepairLens FastAPI backend package."""

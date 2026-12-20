@@ -1,0 +1,16 @@
+{
+  "version": "0.1.0",
+  "rules": [
+    {
+      "id": "SAMPLE-001",
+      "title": "Example placeholder rule",
+      "category": "battery",
+      "required_symptoms": ["rapid_battery_drain"],
+      "probable_cause": "Replace with verified knowledge-base diagnosis.",
+      "severity": "low",
+      "recommended_checks": [
+        "Confirm symptom schema with backend team."
+      ]
+    }
+  ]
+}
