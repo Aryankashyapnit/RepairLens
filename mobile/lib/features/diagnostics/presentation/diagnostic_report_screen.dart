@@ -12,11 +12,10 @@ import '../../../core/widgets/state_cards.dart';
 import '../../../core/widgets/status_chip.dart';
 import '../../history/application/history_controller.dart';
 import '../application/diagnostic_controller.dart';
-import '../domain/diagnostic_models.dart';
 
-/// Screen 10: Diagnostic Report
-/// Clearly distinguishes confirmed observations from possible faults.
-/// Never displays fabricated diagnostic accuracy percentages.
+/// V2 Structured Diagnostic Summary.
+/// Shows Visible Observations, Possible Causes (no fake %), Reviewed Safe Guidance,
+/// and Professional Referral.
 class DiagnosticReportScreen extends ConsumerWidget {
   const DiagnosticReportScreen({super.key});
 
@@ -28,12 +27,12 @@ class DiagnosticReportScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: RepairLensAppBar(
-        title: 'Diagnostic Report',
-        onBack: () => context.pop(),
+        title: 'Diagnostic Summary',
+        onBack: () => context.canPop() ? context.pop() : context.go('/home'),
         actions: [
           IconButton(
             icon: const Icon(LucideIcons.share2, size: 20),
-            tooltip: 'Create handover',
+            tooltip: 'Prepare handover',
             onPressed: report == null
                 ? null
                 : () => context.push('/report/handover'),
@@ -44,8 +43,8 @@ class DiagnosticReportScreen extends ConsumerWidget {
           ? const Padding(
               padding: EdgeInsets.all(AppSpacing.screenHorizontal),
               child: EmptyStateCard(
-                title: 'No report generated yet',
-                message: 'Complete the safety check and symptom flow first.',
+                title: 'No summary yet',
+                message: 'Start a diagnostic conversation to see your structured summary.',
               ),
             )
           : Column(
@@ -54,10 +53,6 @@ class DiagnosticReportScreen extends ConsumerWidget {
                   child: ListView(
                     padding: const EdgeInsets.all(AppSpacing.screenHorizontal),
                     children: [
-                      if (state.isOfflinePreview) ...[
-                        const OfflineBanner(),
-                        const SizedBox(height: AppSpacing.md),
-                      ],
                       Container(
                         padding: const EdgeInsets.all(AppSpacing.lg),
                         decoration: BoxDecoration(
@@ -72,11 +67,6 @@ class DiagnosticReportScreen extends ConsumerWidget {
                               '${report.device.brand} ${report.device.model}',
                               style: Theme.of(context).textTheme.titleLarge,
                             ),
-                            const SizedBox(height: 4),
-                            Text(
-                              '${report.inputMode == DiagnosticInputMode.cameraAndText ? 'Camera + Text' : 'Text-only'} · ${report.safetyCheckPassed ? 'Safety check passed' : 'Safety alert triggered'}',
-                              style: Theme.of(context).textTheme.bodySmall,
-                            ),
                             const SizedBox(height: AppSpacing.sm),
                             Wrap(
                               spacing: AppSpacing.xs,
@@ -84,14 +74,15 @@ class DiagnosticReportScreen extends ConsumerWidget {
                               children: [
                                 StatusChip(
                                   label: report.safetyCheckPassed
-                                      ? 'Safe check passed'
+                                      ? 'Safety passed'
                                       : 'Critical stop',
                                   kind: report.safetyCheckPassed
                                       ? StatusChipKind.confirmed
                                       : StatusChipKind.critical,
+                                  icon: LucideIcons.shieldCheck,
                                 ),
                                 const StatusChip(
-                                  label: 'Engine integration pending',
+                                  label: 'Engine pending',
                                   kind: StatusChipKind.neutral,
                                 ),
                               ],
@@ -100,23 +91,14 @@ class DiagnosticReportScreen extends ConsumerWidget {
                         ),
                       ),
                       const SizedBox(height: AppSpacing.lg),
-                      _SectionHeader(
-                        title: 'Confirmed Observations',
-                        chipLabel: 'User-reported',
-                        kind: StatusChipKind.confirmed,
-                        icon: LucideIcons.checkCircle2,
-                      ),
-                      const SizedBox(height: AppSpacing.sm),
-                      Container(
-                        padding: const EdgeInsets.all(AppSpacing.lg),
-                        decoration: BoxDecoration(
-                          color: palette.surface,
-                          borderRadius: BorderRadius.circular(AppRadii.md),
-                          border: Border.all(color: palette.border),
-                        ),
+                      _SummaryCard(
+                        title: 'Visible Observations',
+                        chipLabel: 'Confirmed',
+                        chipKind: StatusChipKind.confirmed,
+                        icon: LucideIcons.eye,
                         child: report.confirmedObservations.isEmpty
                             ? Text(
-                                'No observations recorded.',
+                                'No observations recorded yet.',
                                 style: Theme.of(context).textTheme.bodySmall,
                               )
                             : Column(
@@ -127,139 +109,66 @@ class DiagnosticReportScreen extends ConsumerWidget {
                                         padding: const EdgeInsets.only(
                                           bottom: AppSpacing.xs,
                                         ),
-                                        child: Row(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Icon(
-                                              LucideIcons.checkCircle2,
-                                              size: 16,
-                                              color: palette.primary,
-                                            ),
-                                            const SizedBox(
-                                              width: AppSpacing.sm,
-                                            ),
-                                            Expanded(
-                                              child: Text(
-                                                obs,
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .bodyMedium
-                                                    ?.copyWith(
-                                                      color:
-                                                          palette.textPrimary,
-                                                    ),
-                                              ),
-                                            ),
-                                          ],
+                                        child: Text('• $obs'),
+                                      ),
+                                    )
+                                    .toList(),
+                              ),
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      _SummaryCard(
+                        title: 'Possible Causes',
+                        chipLabel: 'Not confirmed',
+                        chipKind: StatusChipKind.possible,
+                        icon: LucideIcons.wrench,
+                        child: report.possibleFaults.isEmpty
+                            ? Text(
+                                report.serviceNotice ?? "Live rule engine isn't connected yet. Once connected, verified candidate causes will appear here without fake certainty scores.",
+                                style: Theme.of(context).textTheme.bodySmall,
+                              )
+                            : Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: report.possibleFaults
+                                    .map(
+                                      (f) => Padding(
+                                        padding: const EdgeInsets.only(
+                                          bottom: AppSpacing.xs,
+                                        ),
+                                        child: Text(
+                                          '• ${f.probableCause} (${f.severity})',
                                         ),
                                       ),
                                     )
                                     .toList(),
                               ),
                       ),
-                      const SizedBox(height: AppSpacing.lg),
-                      _SectionHeader(
-                        title: 'Possible Faults to Verify',
-                        chipLabel: 'Not confirmed',
-                        kind: StatusChipKind.possible,
-                        icon: LucideIcons.helpCircle,
-                      ),
-                      const SizedBox(height: AppSpacing.sm),
-                      if (report.possibleFaults.isEmpty)
-                        Container(
-                          padding: const EdgeInsets.all(AppSpacing.lg),
-                          decoration: BoxDecoration(
-                            color: palette.surface,
-                            borderRadius: BorderRadius.circular(AppRadii.md),
-                            border: Border.all(color: palette.border),
-                          ),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Icon(
-                                LucideIcons.info,
-                                size: 18,
-                                color: palette.textSecondary,
-                              ),
-                              const SizedBox(width: AppSpacing.sm),
-                              Expanded(
-                                child: Text(
-                                  report.serviceNotice ?? 'Diagnostic engine is not connected yet. No synthetic faults or accuracy percentages are displayed.',
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                ),
-                              ),
-                            ],
-                          ),
-                        )
-                      else
-                        ...report.possibleFaults.map(
-                          (fault) => Padding(
-                            padding: const EdgeInsets.only(
-                              bottom: AppSpacing.sm,
-                            ),
-                            child: Container(
-                              padding: const EdgeInsets.all(AppSpacing.lg),
-                              decoration: BoxDecoration(
-                                color: palette.surface,
-                                borderRadius: BorderRadius.circular(
-                                  AppRadii.md,
-                                ),
-                                border: Border.all(color: palette.border),
-                              ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    fault.probableCause,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelLarge,
-                                  ),
-                                  const SizedBox(height: 4),
-                                  StatusChip(
-                                    label: 'Possible fault · ${fault.severity}',
-                                    kind: StatusChipKind.possible,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      const SizedBox(height: AppSpacing.lg),
-                      Container(
-                        padding: const EdgeInsets.all(AppSpacing.lg),
-                        decoration: BoxDecoration(
-                          color: palette.surface,
-                          borderRadius: BorderRadius.circular(AppRadii.md),
-                          border: Border.all(color: palette.border),
-                        ),
-                        child: Column(
+                      const SizedBox(height: AppSpacing.md),
+                      _SummaryCard(
+                        title: 'Reviewed Safe Guidance',
+                        chipLabel: 'Non-invasive',
+                        chipKind: StatusChipKind.neutral,
+                        icon: LucideIcons.shieldCheck,
+                        child: const Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Safe Next Steps',
-                              style: Theme.of(context).textTheme.labelLarge,
+                              '• Back up important data while the phone is responsive.',
                             ),
-                            const SizedBox(height: AppSpacing.sm),
-                            const Text(
-                              '• Back up important data if the device is responsive.',
+                            SizedBox(height: 4),
+                            Text(
+                              '• Try a certified charging cable and adapter.',
                             ),
-                            const SizedBox(height: 4),
-                            const Text(
-                              '• Test with a certified charger and cable where relevant.',
-                            ),
-                            const SizedBox(height: 4),
-                            const Text(
-                              '• Stop immediately if the device becomes hot, swollen, or emits odor.',
+                            SizedBox(height: 4),
+                            Text(
+                              '• Stop immediately if the phone gets hot or smells unusual.',
                             ),
                           ],
                         ),
                       ),
                       const SizedBox(height: AppSpacing.md),
                       const SafetyBanner(
-                        title: 'Professional referral',
-                        message: 'Opening a smartphone can damage seals or puncture the lithium-ion battery. Visit a certified repair technician for internal inspection.',
+                        title: 'Professional Referral',
+                        message: 'Avoid opening sealed phones or touching the battery. A certified repair shop can run safe bench power tests.',
                       ),
                     ],
                   ),
@@ -267,13 +176,13 @@ class DiagnosticReportScreen extends ConsumerWidget {
                 StickyActionBar(
                   children: [
                     PrimaryButton(
-                      label: 'Create Technician Handover',
+                      label: 'Prepare Technician Handover',
                       icon: LucideIcons.fileText,
                       onPressed: () => context.push('/report/handover'),
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     SecondaryButton(
-                      label: 'Save to Local History',
+                      label: 'Save to History',
                       icon: LucideIcons.bookmark,
                       onPressed: () async {
                         await ref
@@ -282,9 +191,7 @@ class DiagnosticReportScreen extends ConsumerWidget {
                         if (context.mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
-                              content: Text(
-                                'Saved locally to Diagnostic History.',
-                              ),
+                              content: Text('Saved locally to History.'),
                             ),
                           );
                         }
@@ -298,28 +205,51 @@ class DiagnosticReportScreen extends ConsumerWidget {
   }
 }
 
-class _SectionHeader extends StatelessWidget {
-  const _SectionHeader({
+class _SummaryCard extends StatelessWidget {
+  const _SummaryCard({
     required this.title,
     required this.chipLabel,
-    required this.kind,
+    required this.chipKind,
     required this.icon,
+    required this.child,
   });
 
   final String title;
   final String chipLabel;
-  final StatusChipKind kind;
+  final StatusChipKind chipKind;
   final IconData icon;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: Text(title, style: Theme.of(context).textTheme.titleMedium),
-        ),
-        StatusChip(label: chipLabel, kind: kind, icon: icon),
-      ],
+    final palette = context.palette;
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      decoration: BoxDecoration(
+        color: palette.surface,
+        borderRadius: BorderRadius.circular(AppRadii.lg),
+        border: Border.all(color: palette.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, size: 18, color: palette.primary),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(
+                  title,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+              StatusChip(label: chipLabel, kind: chipKind),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          child,
+        ],
+      ),
     );
   }
 }

@@ -8,13 +8,16 @@ import 'package:permission_handler/permission_handler.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/app_buttons.dart';
+import '../../../core/widgets/repair_lens_bottom_nav.dart';
 import '../application/diagnostic_controller.dart';
 import '../domain/diagnostic_models.dart';
 
-/// Screen 7: AI Camera Scanner (Optional)
-/// Handles camera/gallery permissions cleanly with graceful denial fallback.
+/// V2 Scan Tab / Optional Guided Camera View.
+/// Handles camera/gallery permissions cleanly with an effortless "Ask in chat" path.
 class CameraScannerScreen extends ConsumerStatefulWidget {
-  const CameraScannerScreen({super.key});
+  const CameraScannerScreen({super.key, this.showBottomNav = false});
+
+  final bool showBottomNav;
 
   @override
   ConsumerState<CameraScannerScreen> createState() =>
@@ -34,21 +37,21 @@ class _CameraScannerScreenState extends ConsumerState<CameraScannerScreen> {
         if (!mounted) return;
         setState(() {
           _permissionMessage = status.isPermanentlyDenied
-              ? 'Camera permission is disabled in system settings. You can continue with Text-Only Diagnosis.'
-              : 'Camera permission was denied. You can upload from gallery or continue with Text-Only Diagnosis.';
+              ? 'Camera permission is disabled in settings. You can continue in chat instead.'
+              : 'Camera permission was denied. You can choose from gallery or ask in chat.';
         });
         return;
       }
       final file = await _picker.pickImage(source: ImageSource.camera);
       if (!mounted || file == null) return;
-      ref
-          .read(diagnosticControllerProvider.notifier)
-          .setCapturedImage(file.path);
-      context.push('/diagnose/camera/preview');
+      final notifier = ref.read(diagnosticControllerProvider.notifier);
+      notifier.setCapturedImage(file.path);
+      notifier.setCustomSymptomText('I scanned my phone using the camera.');
+      context.push('/assistant');
     } catch (_) {
       if (!mounted) return;
       setState(() {
-        _permissionMessage = 'Camera is unavailable on this device. You can continue with Text-Only Diagnosis.';
+        _permissionMessage = 'Camera is unavailable on this device. You can ask in chat instead.';
       });
     }
   }
@@ -58,23 +61,24 @@ class _CameraScannerScreenState extends ConsumerState<CameraScannerScreen> {
     try {
       final file = await _picker.pickImage(source: ImageSource.gallery);
       if (!mounted || file == null) return;
-      ref
-          .read(diagnosticControllerProvider.notifier)
-          .setCapturedImage(file.path);
-      context.push('/diagnose/camera/preview');
+      final notifier = ref.read(diagnosticControllerProvider.notifier);
+      notifier.setCapturedImage(file.path);
+      notifier.setCustomSymptomText('I attached a photo from my gallery.');
+      context.push('/assistant');
     } catch (_) {
       if (!mounted) return;
       setState(() {
-        _permissionMessage = 'Gallery access is unavailable here. You can continue with Text-Only Diagnosis.';
+        _permissionMessage =
+            'Gallery access is unavailable here. You can ask in chat instead.';
       });
     }
   }
 
-  void _skipToTextOnly() {
+  void _askInChat() {
     ref
         .read(diagnosticControllerProvider.notifier)
         .setInputMode(DiagnosticInputMode.textOnly);
-    context.push('/diagnose/questionnaire');
+    context.push('/assistant');
   }
 
   @override
@@ -83,6 +87,7 @@ class _CameraScannerScreenState extends ConsumerState<CameraScannerScreen> {
     return Scaffold(
       backgroundColor: dark.background,
       body: SafeArea(
+        bottom: !widget.showBottomNav,
         child: Column(
           children: [
             Padding(
@@ -95,11 +100,12 @@ class _CameraScannerScreenState extends ConsumerState<CameraScannerScreen> {
                   IconButton(
                     icon: const Icon(LucideIcons.x, color: Colors.white),
                     tooltip: 'Close scanner',
-                    onPressed: () => context.pop(),
+                    onPressed: () =>
+                        context.canPop() ? context.pop() : context.go('/home'),
                   ),
                   const Expanded(
                     child: Text(
-                      'Optional Camera Scan',
+                      'Scan Exterior',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: Colors.white,
@@ -129,7 +135,7 @@ class _CameraScannerScreenState extends ConsumerState<CameraScannerScreen> {
                 borderRadius: BorderRadius.circular(AppRadii.pill),
               ),
               child: Text(
-                'Good lighting · Hold steady 15–20 cm away',
+                'Good lighting · 15–20 cm away · Never open back cover',
                 style: TextStyle(color: dark.textPrimary, fontSize: 12),
               ),
             ),
@@ -196,8 +202,8 @@ class _CameraScannerScreenState extends ConsumerState<CameraScannerScreen> {
                       ),
                       const SizedBox(height: AppSpacing.xs),
                       SecondaryButton(
-                        label: 'Continue Text-Only',
-                        onPressed: _skipToTextOnly,
+                        label: 'Ask in chat instead',
+                        onPressed: _askInChat,
                       ),
                     ],
                   ),
@@ -206,7 +212,7 @@ class _CameraScannerScreenState extends ConsumerState<CameraScannerScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
               child: Text(
-                'Visual cues only — not a final diagnosis. Do not remove the back cover.',
+                'Optional — photos stay on your device until you confirm.',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: dark.textSecondary, fontSize: 12),
               ),
@@ -217,15 +223,22 @@ class _CameraScannerScreenState extends ConsumerState<CameraScannerScreen> {
                 AppSpacing.lg,
                 0,
                 AppSpacing.lg,
-                AppSpacing.xl,
+                AppSpacing.lg,
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  IconButton(
-                    icon: const Icon(LucideIcons.image, color: Colors.white),
-                    tooltip: 'Upload from gallery',
+                  TextButton.icon(
                     onPressed: _pickFromGallery,
+                    icon: const Icon(
+                      LucideIcons.image,
+                      color: Colors.white,
+                      size: 18,
+                    ),
+                    label: const Text(
+                      'Gallery',
+                      style: TextStyle(color: Colors.white),
+                    ),
                   ),
                   GestureDetector(
                     onTap: _capturePhoto,
@@ -245,14 +258,16 @@ class _CameraScannerScreenState extends ConsumerState<CameraScannerScreen> {
                       ),
                     ),
                   ),
-                  TextButton(
-                    onPressed: _skipToTextOnly,
-                    child: const Text(
-                      'Skip',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w600,
-                      ),
+                  TextButton.icon(
+                    onPressed: _askInChat,
+                    icon: const Icon(
+                      LucideIcons.messageSquare,
+                      color: Colors.white,
+                      size: 18,
+                    ),
+                    label: const Text(
+                      'Chat',
+                      style: TextStyle(color: Colors.white),
                     ),
                   ),
                 ],
@@ -261,6 +276,22 @@ class _CameraScannerScreenState extends ConsumerState<CameraScannerScreen> {
           ],
         ),
       ),
+      bottomNavigationBar: widget.showBottomNav
+          ? RepairLensBottomNav(
+              currentIndex: 1,
+              isDarkOverlay: true,
+              onTap: (index) {
+                switch (index) {
+                  case 0:
+                    context.go('/home');
+                  case 1:
+                    context.go('/scan');
+                  case 2:
+                    context.go('/history');
+                }
+              },
+            )
+          : null,
     );
   }
 }

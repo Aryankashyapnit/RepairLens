@@ -6,14 +6,14 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/repair_lens_app_bar.dart';
-import '../../../core/widgets/repair_lens_bottom_nav.dart';
 import '../../../core/widgets/selectable_option_card.dart';
 import '../../../core/widgets/status_chip.dart';
 import '../../diagnostics/application/diagnostic_controller.dart';
 import '../../history/application/history_controller.dart';
 import '../application/settings_controller.dart';
 
-/// Screen 14: Settings and Privacy
+/// V2 Consumer Settings & Privacy (pushed from top-right gear button; no bottom nav).
+/// Contains no development-only or debug toggles.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -23,7 +23,7 @@ class SettingsScreen extends ConsumerWidget {
       builder: (ctx) => AlertDialog(
         title: const Text('Delete all local history?'),
         content: const Text(
-          'This removes every saved diagnostic session and handover summary from this device.',
+          'This removes every saved diagnostic conversation and handover summary from this device.',
         ),
         actions: [
           TextButton(
@@ -50,17 +50,55 @@ class SettingsScreen extends ConsumerWidget {
     }
   }
 
+  void _showPrivacyNotice(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadii.xl)),
+      ),
+      builder: (ctx) => Padding(
+        padding: const EdgeInsets.all(AppSpacing.xxl),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Privacy & AI Notice',
+              style: Theme.of(ctx).textTheme.titleLarge,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            Text(
+              '• Diagnostic history is stored locally on your device.\n'
+              '• Photos are strictly optional and are never uploaded without your confirmation.\n'
+              '• Live AI analysis and the rule engine are not connected yet — RepairLens never shows fake accuracy percentages.\n'
+              '• Always consult a certified technician before opening a sealed smartphone.',
+              style: Theme.of(ctx).textTheme.bodyMedium,
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                onPressed: () => Navigator.of(ctx).pop(),
+                child: const Text('Close'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final palette = context.palette;
     final settings = ref.watch(settingsControllerProvider);
     final notifier = ref.read(settingsControllerProvider.notifier);
-    final offlinePreview = ref
-        .watch(diagnosticControllerProvider)
-        .isOfflinePreview;
 
     return Scaffold(
-      appBar: const RepairLensAppBar(title: 'Settings & Privacy'),
+      appBar: RepairLensAppBar(
+        title: 'Settings & Privacy',
+        onBack: () => context.canPop() ? context.pop() : context.go('/home'),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.screenHorizontal),
         children: [
@@ -94,23 +132,23 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: AppSpacing.lg),
           Text(
-            'Diagnostics & Safety',
+            'Assistant & Safety',
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: AppSpacing.sm),
           _SettingsGroupCard(
             children: [
               SwitchListTile(
-                title: const Text('Text-only mode by default'),
+                title: const Text('Text-only by default'),
                 subtitle: const Text('Skip camera prompts automatically'),
                 value: settings.textOnlyDefault,
                 onChanged: notifier.setTextOnlyDefault,
               ),
               const Divider(),
-              ListTile(
-                leading: const Icon(LucideIcons.lock, size: 18),
-                title: const Text('Mandatory safety check'),
-                trailing: const StatusChip(
+              const ListTile(
+                leading: Icon(LucideIcons.lock, size: 18),
+                title: Text('Mandatory safety checks'),
+                trailing: StatusChip(
                   label: 'Always On',
                   kind: StatusChipKind.confirmed,
                 ),
@@ -118,18 +156,9 @@ class SettingsScreen extends ConsumerWidget {
               const Divider(),
               ListTile(
                 leading: const Icon(LucideIcons.shieldAlert, size: 18),
-                title: const Text('Safety emergency guide'),
+                title: const Text('Urgent safety guide'),
                 trailing: const Icon(LucideIcons.chevronRight, size: 18),
                 onTap: () => context.push('/safety/critical'),
-              ),
-              const Divider(),
-              SwitchListTile(
-                title: const Text('Simulate offline banner'),
-                subtitle: const Text('Development preview for offline state'),
-                value: offlinePreview,
-                onChanged: (v) => ref
-                    .read(diagnosticControllerProvider.notifier)
-                    .setOfflinePreview(v),
               ),
             ],
           ),
@@ -142,10 +171,26 @@ class SettingsScreen extends ConsumerWidget {
           _SettingsGroupCard(
             children: [
               SwitchListTile(
-                title: const Text('Local-only diagnostic history'),
-                subtitle: const Text('Keep sessions on this device only'),
+                title: const Text('Keep history on this device'),
+                subtitle: const Text('Store diagnostic summaries locally only'),
                 value: settings.localOnlyHistory,
                 onChanged: notifier.setLocalOnlyHistory,
+              ),
+              const Divider(),
+              ListTile(
+                leading: const Icon(LucideIcons.image, size: 18),
+                title: const Text('Clear cached photos'),
+                trailing: const Icon(LucideIcons.chevronRight, size: 18),
+                onTap: () {
+                  ref
+                      .read(diagnosticControllerProvider.notifier)
+                      .setCapturedImage(null);
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Temporary photo attachment cleared.'),
+                    ),
+                  );
+                },
               ),
               const Divider(),
               ListTile(
@@ -160,20 +205,25 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 onTap: () => _confirmDeleteAll(context, ref),
               ),
+              const Divider(),
+              ListTile(
+                leading: const Icon(LucideIcons.info, size: 18),
+                title: const Text('Privacy & AI notice'),
+                subtitle: const Text('How optional photos and AI are handled'),
+                trailing: const Icon(LucideIcons.chevronRight, size: 18),
+                onTap: () => _showPrivacyNotice(context),
+              ),
             ],
           ),
           const SizedBox(height: AppSpacing.lg),
-          Text(
-            'About RepairLens',
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
+          Text('About', style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: AppSpacing.sm),
           _SettingsGroupCard(
             children: [
               ListTile(
                 title: const Text('Version'),
                 trailing: Text(
-                  '0.1.0 (V1 UI Review)',
+                  'RepairLens 2.0',
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               ),
@@ -181,7 +231,7 @@ class SettingsScreen extends ConsumerWidget {
               Padding(
                 padding: const EdgeInsets.all(AppSpacing.lg),
                 child: Text(
-                  'RepairLens provides informational guidance only and does not replace certified repair professionals. Live backend and C++ engine integration are not active in this build.',
+                  'Informational guidance only. Always consult a certified repair technician before opening a device.',
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               ),
@@ -189,22 +239,6 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: AppSpacing.lg),
         ],
-      ),
-      bottomNavigationBar: RepairLensBottomNav(
-        currentIndex: 3,
-        onTap: (index) {
-          switch (index) {
-            case 0:
-              context.go('/home');
-            case 1:
-              ref.read(diagnosticControllerProvider.notifier).resetSession();
-              context.push('/diagnose/device');
-            case 2:
-              context.go('/history');
-            case 3:
-              context.go('/settings');
-          }
-        },
       ),
     );
   }

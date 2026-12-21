@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/assistant/presentation/conversational_diagnostic_screen.dart';
 import '../features/diagnostics/application/diagnostic_controller.dart';
 import '../features/diagnostics/presentation/camera_scanner_screen.dart';
 import '../features/diagnostics/presentation/critical_warning_screen.dart';
@@ -17,7 +18,7 @@ import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/splash/presentation/splash_screen.dart';
 
-/// All 14 RepairLens routes with an unbypassable safety-gate redirect guard.
+/// RepairLens V2 GoRouter with unbypassable safety-gate redirect guard.
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: '/splash',
@@ -46,6 +47,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/splash', builder: (_, _) => const SplashScreen()),
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
       GoRoute(path: '/home', builder: (_, _) => const HomeDashboardScreen()),
+      GoRoute(
+        path: '/assistant',
+        builder: (_, _) => const ConversationalDiagnosticScreen(),
+      ),
+      GoRoute(
+        path: '/scan',
+        builder: (_, _) => const CameraScannerScreen(showBottomNav: true),
+      ),
       GoRoute(
         path: '/diagnose/device',
         builder: (_, _) => const DeviceSelectionScreen(),

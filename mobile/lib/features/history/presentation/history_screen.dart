@@ -13,7 +13,7 @@ import '../../diagnostics/application/diagnostic_controller.dart';
 import '../../diagnostics/domain/diagnostic_models.dart';
 import '../application/history_controller.dart';
 
-/// Screen 13: Diagnostic History
+/// V2 History Tab — past conversations & reports with top-right Settings gear.
 class HistoryScreen extends ConsumerStatefulWidget {
   const HistoryScreen({super.key});
 
@@ -25,7 +25,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   String _query = '';
   String _filter = 'All';
 
-  static const _filters = ['All', 'Safe Check', 'Critical Stop'];
+  static const _filters = ['All', 'Safe Checks', 'Safety Stops'];
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +33,19 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     final historyAsync = ref.watch(historyControllerProvider);
 
     return Scaffold(
-      appBar: const RepairLensAppBar(title: 'Diagnostic History'),
+      appBar: RepairLensAppBar(
+        title: 'History',
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: AppSpacing.xs),
+            child: IconButton(
+              icon: const Icon(LucideIcons.settings, size: 20),
+              tooltip: 'Settings & Privacy',
+              onPressed: () => context.push('/settings'),
+            ),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Padding(
@@ -47,7 +59,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
               onChanged: (v) => setState(() => _query = v.trim().toLowerCase()),
               decoration: const InputDecoration(
                 prefixIcon: Icon(LucideIcons.search, size: 18),
-                hintText: 'Search by device or symptom',
+                hintText: 'Search devices or issues',
               ),
             ),
           ),
@@ -99,8 +111,8 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
               data: (reports) {
                 final filtered = reports.where((r) {
                   final matchesFilter = switch (_filter) {
-                    'Safe Check' => r.safetyCheckPassed,
-                    'Critical Stop' =>
+                    'Safe Checks' => r.safetyCheckPassed,
+                    'Safety Stops' =>
                       r.status == DiagnosticSessionStatus.criticalStop,
                     _ => true,
                   };
@@ -121,16 +133,11 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                     child: Column(
                       children: [
                         EmptyStateCard(
-                          icon: LucideIcons.fileClock,
-                          title: 'No diagnostic sessions yet',
-                          message: 'History is stored locally on your device. No fake accuracy scores are stored.',
-                          actionLabel: 'Start Diagnosis',
-                          onAction: () {
-                            ref
-                                .read(diagnosticControllerProvider.notifier)
-                                .resetSession();
-                            context.push('/diagnose/device');
-                          },
+                          icon: LucideIcons.messageSquare,
+                          title: 'No conversations yet',
+                          message: 'All conversations and diagnostic summaries stay locally on your device.',
+                          actionLabel: 'Ask RepairLens',
+                          onAction: () => context.go('/home'),
                         ),
                       ],
                     ),
@@ -139,16 +146,28 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
 
                 return ListView.separated(
                   padding: const EdgeInsets.all(AppSpacing.screenHorizontal),
-                  itemCount: filtered.length,
+                  itemCount: filtered.length + 1,
                   separatorBuilder: (_, _) =>
                       const SizedBox(height: AppSpacing.sm),
                   itemBuilder: (context, index) {
+                    if (index == filtered.length) {
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: AppSpacing.md,
+                        ),
+                        child: Text(
+                          'All conversations stay locally on your device.',
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      );
+                    }
                     final r = filtered[index];
                     final isCritical =
                         r.status == DiagnosticSessionStatus.criticalStop;
                     return Material(
                       color: palette.surface,
-                      borderRadius: BorderRadius.circular(AppRadii.md),
+                      borderRadius: BorderRadius.circular(AppRadii.lg),
                       child: InkWell(
                         onTap: () {
                           ref
@@ -160,11 +179,11 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                                 : '/diagnose/report',
                           );
                         },
-                        borderRadius: BorderRadius.circular(AppRadii.md),
+                        borderRadius: BorderRadius.circular(AppRadii.lg),
                         child: Container(
                           padding: const EdgeInsets.all(AppSpacing.lg),
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(AppRadii.md),
+                            borderRadius: BorderRadius.circular(AppRadii.lg),
                             border: Border.all(color: palette.border),
                           ),
                           child: Row(
@@ -182,7 +201,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                                     const SizedBox(height: 2),
                                     Text(
                                       r.confirmedObservations.isEmpty
-                                          ? 'Diagnostic session'
+                                          ? 'Conversational check'
                                           : r.confirmedObservations.first,
                                       style: Theme.of(context)
                                           .textTheme
@@ -195,22 +214,18 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                                       spacing: AppSpacing.xs,
                                       children: [
                                         StatusChip(
-                                          label:
-                                              r.inputMode ==
-                                                  DiagnosticInputMode
-                                                      .cameraAndText
-                                              ? 'Camera + Text'
-                                              : 'Text-only',
-                                          kind: StatusChipKind.neutral,
-                                        ),
-                                        StatusChip(
                                           label: isCritical
                                               ? 'Critical stop'
-                                              : 'Saved draft',
+                                              : 'Safe passed',
                                           kind: isCritical
                                               ? StatusChipKind.critical
-                                              : StatusChipKind.possible,
+                                              : StatusChipKind.confirmed,
                                         ),
+                                        if (!isCritical)
+                                          const StatusChip(
+                                            label: 'Engine pending',
+                                            kind: StatusChipKind.neutral,
+                                          ),
                                       ],
                                     ),
                                   ],
@@ -240,12 +255,9 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             case 0:
               context.go('/home');
             case 1:
-              ref.read(diagnosticControllerProvider.notifier).resetSession();
-              context.push('/diagnose/device');
+              context.go('/scan');
             case 2:
               context.go('/history');
-            case 3:
-              context.go('/settings');
           }
         },
       ),

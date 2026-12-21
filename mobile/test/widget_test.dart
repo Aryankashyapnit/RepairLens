@@ -132,11 +132,48 @@ void main() {
     },
   );
 
+  testWidgets('V2 boots to onboarding, lands on problem-first home, 3 tabs', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          localStorageProvider.overrideWithValue(LocalStorageService(prefs)),
+        ],
+        child: const RepairLensApp(),
+      ),
+    );
+
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Diagnose safely before you repair'), findsOneWidget);
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+
+    expect(find.text("What's happening with your phone?"), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Scan'), findsOneWidget);
+    expect(find.text('History'), findsOneWidget);
+    expect(find.text('Settings'), findsNothing);
+    expect(find.byTooltip('Settings & Privacy'), findsOneWidget);
+  });
+
   testWidgets(
-    'app boots to onboarding when first run and reaches home on skip',
+    'V2 quick issue opens inline safety check and unknown device flow',
     (tester) async {
-      SharedPreferences.setMockInitialValues({});
+      SharedPreferences.setMockInitialValues({
+        LocalStorageService.keyOnboardingComplete: true,
+      });
       final prefs = await SharedPreferences.getInstance();
+
+      tester.view.physicalSize = const Size(1170, 2532);
+      tester.view.devicePixelRatio = 3.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
 
       await tester.pumpWidget(
         ProviderScope(
@@ -146,48 +183,66 @@ void main() {
           child: const RepairLensApp(),
         ),
       );
-
-      expect(find.text('RepairLens'), findsOneWidget);
-
       await tester.pump(const Duration(seconds: 1));
       await tester.pumpAndSettle();
 
-      expect(find.text('Diagnose safely before you repair'), findsOneWidget);
-
-      await tester.tap(find.text('Skip'));
+      await tester.ensureVisible(find.text('Battery drain'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Battery drain'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Start a diagnostic session'), findsOneWidget);
-      expect(find.text('Text-Only Diagnosis'), findsOneWidget);
+      expect(find.text('Quick safety check (required)'), findsOneWidget);
+
+      await tester.ensureVisible(find.text('No, none'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('No, none'));
+      await tester.pumpAndSettle();
+
+      expect(find.text("I don't know my device"), findsOneWidget);
+      await tester.ensureVisible(find.text("I don't know my device"));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text("I don't know my device"));
+      await tester.pumpAndSettle();
+
+      expect(find.text('When did you first notice the issue?'), findsOneWidget);
     },
   );
 
-  testWidgets('home shows offline banner when offline preview is enabled', (
+  testWidgets('V2 safety check Yes immediately routes to critical stop', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({
       LocalStorageService.keyOnboardingComplete: true,
     });
     final prefs = await SharedPreferences.getInstance();
-    final container = ProviderContainer(
-      overrides: [
-        localStorageProvider.overrideWithValue(LocalStorageService(prefs)),
-      ],
-    );
-    addTearDown(container.dispose);
-    container
-        .read(diagnosticControllerProvider.notifier)
-        .setOfflinePreview(true);
+
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(
-      UncontrolledProviderScope(
-        container: container,
+      ProviderScope(
+        overrides: [
+          localStorageProvider.overrideWithValue(LocalStorageService(prefs)),
+        ],
         child: const RepairLensApp(),
       ),
     );
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
 
-    expect(find.text('Offline mode'), findsOneWidget);
+    await tester.ensureVisible(find.text('Overheating'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Overheating'));
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Yes, I see one'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Yes, I see one'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('CRITICAL SAFETY STOP'), findsOneWidget);
+    expect(find.text('Stop troubleshooting immediately'), findsOneWidget);
   });
 }
