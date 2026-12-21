@@ -1,0 +1,28 @@
+name: Bug Report
+description: Report a bug in mobile, backend, or integration.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options: [mobile, backend, diagnostic-engine, database, integration]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: 1. Open app... 2. Tap...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment (Device / OS / Branch / Commit)
