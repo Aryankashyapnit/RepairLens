@@ -108,3 +108,58 @@ def test_subprocess_bridge_rejects_oversized_input(tmp_path: Path) -> None:
 def test_unavailable_adapter_interface() -> None:
     adapter = UnavailableAIAdapter()
     assert not adapter.is_configured()
+
+
+def test_upload_media_uses_vision_when_configured_and_halts_on_hazard() -> None:
+    from app.repositories.session_repository import InMemorySessionRepository
+    from app.schemas.common import InputMode, SessionStatus
+    from app.schemas.diagnostics import SafetyAssessmentRequest, SessionCreateRequest
+    from app.services.ai_service import AIService
+    from app.services.diagnostic_service import DiagnosticService
+    from app.services.engine_bridge import UnavailableEngineBridge
+
+    class FakeVisionAI(AIService):
+        def __init__(self, safety_concern: bool) -> None:
+            super().__init__()
+            self._safety = safety_concern
+
+        def is_configured(self) -> bool:
+            return True
+
+        def extract_visual_cues(self, *, image_bytes: bytes, mime_type: str) -> dict:
+            return {
+                "is_available": True,
+                "observations": ["Hairline crack on upper-right glass."],
+                "safety_concern": self._safety,
+            }
+
+    jpeg_bytes = b"\xff\xd8\xff\xe0" + b"\x00" * 128
+
+    repo = InMemorySessionRepository()
+    svc = DiagnosticService(repo, UnavailableEngineBridge(), FakeVisionAI(False))
+    s = svc.create_session(SessionCreateRequest(input_mode=InputMode.CAMERA_AND_TEXT))
+    rec = repo.get(s.session_id)
+    assert rec is not None
+    svc.submit_safety(rec, SafetyAssessmentRequest())
+    up = svc.upload_media(
+        rec,
+        data=jpeg_bytes,
+        declared_content_type="image/jpeg",
+        consent_confirmed=True,
+    )
+    assert up.analysis_status == "analyzed"
+    assert "Hairline crack on upper-right glass." in up.observations
+
+    svc_hazard = DiagnosticService(repo, UnavailableEngineBridge(), FakeVisionAI(True))
+    s2 = svc_hazard.create_session(SessionCreateRequest(input_mode=InputMode.CAMERA_AND_TEXT))
+    rec2 = repo.get(s2.session_id)
+    assert rec2 is not None
+    svc_hazard.submit_safety(rec2, SafetyAssessmentRequest())
+    up2 = svc_hazard.upload_media(
+        rec2,
+        data=jpeg_bytes,
+        declared_content_type="image/jpeg",
+        consent_confirmed=True,
+    )
+    assert up2.analysis_status == "safety_flagged"
+    assert rec2.status == SessionStatus.CRITICAL_STOP

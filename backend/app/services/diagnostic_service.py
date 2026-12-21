@@ -228,7 +228,67 @@ class DiagnosticService:
                 "consent_confirmed": True,
             }
         )
-        record.observations.append("Photo attached with user consent (not analyzed yet)")
+
+        if not self._ai.is_configured():
+            record.observations.append("Photo attached with user consent (not analyzed yet)")
+            self._repo.save(record)
+            return MediaUploadResponse(
+                media_id=media_id,
+                session_id=record.session_id,
+                content_type=validated.content_type,
+                size_bytes=validated.size_bytes,
+                consent_confirmed=True,
+                analysis_status="not_connected",
+                observations=[],
+                message=(
+                    "Image validated and recorded. Live AI vision analysis is not connected yet."
+                ),
+            )
+
+        vision = self._ai.extract_visual_cues(
+            image_bytes=data,
+            mime_type=validated.content_type,
+        )
+        obs = [str(o).strip() for o in vision.get("observations", []) if str(o).strip()]
+        for item in obs:
+            if item not in record.observations:
+                record.observations.append(item)
+
+        if vision.get("safety_concern"):
+            self._halt_for_safety(record, ["visual_hazard_detected"])
+            self._repo.save(record)
+            return MediaUploadResponse(
+                media_id=media_id,
+                session_id=record.session_id,
+                content_type=validated.content_type,
+                size_bytes=validated.size_bytes,
+                consent_confirmed=True,
+                analysis_status="safety_flagged",
+                observations=obs,
+                message=str(
+                    vision.get("message")
+                    or "Potential physical safety hazard observed in uploaded image. Diagnostics stopped."
+                ),
+            )
+
+        if vision.get("is_available"):
+            if not obs:
+                record.observations.append(
+                    "Photo attached with user consent; no obvious external damage observed."
+                )
+            self._repo.save(record)
+            return MediaUploadResponse(
+                media_id=media_id,
+                session_id=record.session_id,
+                content_type=validated.content_type,
+                size_bytes=validated.size_bytes,
+                consent_confirmed=True,
+                analysis_status="analyzed",
+                observations=obs,
+                message="Image validated and analyzed for external visual cues.",
+            )
+
+        record.observations.append("Photo attached with user consent (AI vision unavailable)")
         self._repo.save(record)
         return MediaUploadResponse(
             media_id=media_id,
@@ -236,8 +296,11 @@ class DiagnosticService:
             content_type=validated.content_type,
             size_bytes=validated.size_bytes,
             consent_confirmed=True,
-            message=(
-                "Image validated and recorded. Live AI vision analysis is not connected yet."
+            analysis_status="not_connected",
+            observations=[],
+            message=str(
+                vision.get("message")
+                or "Image validated and recorded. AI vision analysis was temporarily unavailable."
             ),
         )
 

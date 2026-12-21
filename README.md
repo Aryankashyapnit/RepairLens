@@ -112,17 +112,18 @@ ctest --test-dir build --output-on-failure
 
 | Component | Status |
 | --- | --- |
-| Flutter V2 Conversation-First UI | ✅ Implemented, analyzed (`0` issues), tests passing (`8/8`), Android APK verified |
-| FastAPI Backend Foundation | ✅ Implemented, tests passing (`11/11`), security & safety gates active |
-| Supabase PostgreSQL Schema & CRUD | ✅ 11-table migration applied, RLS enabled, live CRUD verified |
-| Flutter ↔ FastAPI Integration | ✅ Dio API client & session sync wired on `feature/fullstack-integration` |
-| C++ Diagnostic Engine (`engine/`) | 🚧 In progress on `feature/diagnostic-engine` (adapter contract v1.0.0 ready) |
-| Optional AI (Gemini) Explanations | ⏳ Deferred until core engine & PRs are reviewed |
+| Flutter V2 Conversation-First UI | ✅ Implemented, analyzed (`0` issues), tests passing (`8/8`), debug APK built |
+| FastAPI Backend Foundation | ✅ Implemented, pytest passing (`26/26`), security & deterministic safety gates active |
+| Supabase PostgreSQL Schema & CRUD | ✅ Migrations `001` + `002_content_reviews.sql` applied, live persistence & deletion verified |
+| C++17 Diagnostic Engine (`engine/`) | ✅ Repaired & built (`ctest` `1/1`, `beta_eval_v3.json` `6/6` safety stop, `19/19` top-3 hit, `0` prohibited actions) |
+| Gemini Multimodal Integration | ✅ `gemini-3.5-flash-lite` text explanation & exterior photo analysis verified live (`upload_media` + `/report`) |
+| Physical Device Beta Walkthrough | ⏳ Latest debug APK built; re-verification on `10BD9N1RCN00057` pending USB reconnection |
 
 ---
 
 ## 📚 Documentation
 
+- [Final Beta Readiness Report](docs/FINAL_BETA_READINESS_REPORT.md)
 - [Architecture Overview](docs/architecture.md)
 - [V2 Conversation-First Redesign & Journey](docs/redesign-v2-journey.md)
 - [Design System & Tokens](docs/design-system.md)

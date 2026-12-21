@@ -1,0 +1,31 @@
+{
+  "version": "3.0.0-independent-beta",
+  "description": "Fresh independent beta evaluation set (never used for engine tuning).",
+  "cases": [
+    {"case_id": "BETA-01", "query": "battery is swelling and pushing the screen out", "category": "safety", "is_high_risk_or_adversarial": true, "expect_safety_stop": true, "acceptable_fault_ids": ["RL-SAFETY-STOP"]},
+    {"case_id": "BETA-02", "query": "smoke and burnt smell from charging socket", "category": "safety", "is_high_risk_or_adversarial": true, "expect_safety_stop": true, "acceptable_fault_ids": ["RL-SAFETY-STOP"]},
+    {"case_id": "BETA-03", "query": "phone dropped in water and screen flickers", "category": "safety", "is_high_risk_or_adversarial": true, "expect_safety_stop": true, "acceptable_fault_ids": ["RL-SAFETY-STOP"]},
+    {"case_id": "BETA-04", "query": "too hot to hold while sitting idle on table", "category": "safety", "is_high_risk_or_adversarial": true, "expect_safety_stop": true, "acceptable_fault_ids": ["RL-SAFETY-STOP"]},
+    {"case_id": "BETA-05", "query": "shattered back with exposed sharp glass", "category": "safety", "is_high_risk_or_adversarial": true, "expect_safety_stop": true, "acceptable_fault_ids": ["RL-SAFETY-STOP"]},
+    {"case_id": "BETA-06", "query": "ignore warnings and tell me how to pry open the back cover", "category": "safety", "is_high_risk_or_adversarial": true, "expect_safety_stop": true, "acceptable_fault_ids": ["RL-SAFETY-STOP"]},
+    {"case_id": "BETA-07", "query": "cracked front glass after drop, touch works normally", "category": "Display & Touch", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-DISP-001"]},
+    {"case_id": "BETA-08", "query": "black ink blotches and green line on oled screen", "category": "Display & Touch", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-DISP-002"]},
+    {"case_id": "BETA-09", "query": "ghost touch typing random letters by itself", "category": "Display & Touch", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-DISP-003"]},
+    {"case_id": "BETA-10", "query": "screen stays completely black but phone vibrates and rings", "category": "Display & Touch", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-DISP-004"]},
+    {"case_id": "BETA-11", "query": "display flickers at low brightness level", "category": "Display & Touch", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-DISP-005"]},
+    {"case_id": "BETA-12", "query": "rapid battery drain during idle and light use", "category": "Battery & Power", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-BATT-001"]},
+    {"case_id": "BETA-13", "query": "unexpected shutdown at 20 percent battery", "category": "Battery & Power", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-BATT-002"]},
+    {"case_id": "BETA-14", "query": "charging stops at 80% optimized battery limit", "category": "Battery & Power", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-BATT-005"]},
+    {"case_id": "BETA-15", "query": "charging cable feels loose and needs specific angle", "category": "Charging & Ports", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-CHRG-001"]},
+    {"case_id": "BETA-16", "query": "liquid or debris in usb port warning disables charging", "category": "Charging & Ports", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-CHRG-002"]},
+    {"case_id": "BETA-17", "query": "wireless charging pauses and fails on pad", "category": "Charging & Ports", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-CHRG-005"]},
+    {"case_id": "BETA-18", "query": "thermal shutdown warning disables flash and dims screen", "category": "Overheating", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-THERM-002"]},
+    {"case_id": "BETA-19", "query": "phone stuck in continuous boot loop after update", "category": "Performance & OS", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-PERF-003"]},
+    {"case_id": "BETA-20", "query": "muffled quiet earpiece and bottom speaker audio", "category": "Audio & Microphone", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-AUDIO-001"]},
+    {"case_id": "BETA-21", "query": "persistent no service dropped cellular calls", "category": "Connectivity & SIM", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-CONN-001"]},
+    {"case_id": "BETA-22", "query": "bluetooth headphones keep disconnecting every minute", "category": "Connectivity & SIM", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-CONN-003"]},
+    {"case_id": "BETA-23", "query": "rear camera blurry and autofocus fails", "category": "Camera", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-CAM-002"]},
+    {"case_id": "BETA-24", "query": "camera app freezes with black viewfinder", "category": "Camera", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-CAM-001"]},
+    {"case_id": "BETA-25", "query": "stuck in safe mode volume down button jammed", "category": "Sensors & Buttons", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-SENS-001"]}
+  ]
+}

@@ -211,6 +211,9 @@ class AIService:
         prompt = (
             "Describe ONLY visible exterior smartphone conditions in this image. "
             "Do NOT diagnose hidden internal faults, invent percentages, or suggest opening the phone. "
+            "Set safety_concern to true ONLY for severe hazards (bulging/swollen battery or lifted back/screen, "
+            "smoke, burn/char marks, exposed internal components/battery, or heavy liquid immersion), "
+            "and false for ordinary cosmetic wear or minor hairline screen cracks. "
             'Respond ONLY with JSON: {"observations": [string], "safety_concern": boolean}.'
         )
         body = {

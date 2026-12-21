@@ -75,7 +75,8 @@ class MediaUploadResponse(BaseModel):
     content_type: str
     size_bytes: int
     consent_confirmed: bool
-    analysis_status: Literal["not_connected"] = "not_connected"
+    analysis_status: Literal["not_connected", "analyzed", "safety_flagged"] = "not_connected"
+    observations: list[str] = Field(default_factory=list)
     message: str
 
 
