@@ -1,31 +1,32 @@
 <div align="center">
 
-<img src="docs/assets/branding/repairlens-banner.svg" alt="RepairLens — Safety-First Smartphone Diagnostics Platform" width="100%" />
+<img src="docs/assets/readme-banner.svg" alt="RepairLens — Intelligent Smartphone Diagnostics" width="100%" />
 
 <br />
+<br />
+
+<img src="docs/assets/repairlens-logo.svg" alt="RepairLens logo" width="52" />
 
 <p>
-  <strong>Safety-first, conversation-driven smartphone diagnostics and intelligent troubleshooting.</strong>
+  <strong>Safety-first smartphone diagnostics platform combining conversational AI, computer vision, and rule-based intelligence.</strong>
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Stage-Alpha%20Development-102A28?style=flat-square&labelColor=176B61" alt="Alpha Development" />
-  <img src="https://img.shields.io/badge/Visibility-Private-102A28?style=flat-square" alt="Private Repository" />
-  <img src="https://img.shields.io/badge/Platform-Android--First-176B61?style=flat-square" alt="Android-First" />
   <img src="https://img.shields.io/badge/Flutter-3.47.6-02569B?style=flat-square&logo=flutter&logoColor=white" alt="Flutter" />
+  <img src="https://img.shields.io/badge/Dart-3.13.5-0175C2?style=flat-square&logo=dart&logoColor=white" alt="Dart" />
   <img src="https://img.shields.io/badge/FastAPI-0.115+-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase" />
-  <img src="https://img.shields.io/badge/Engine-C%2B%2B17-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++17" />
+  <img src="https://img.shields.io/badge/C%2B%2B-17-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++17" />
+  <img src="https://img.shields.io/badge/Status-Alpha-102A28?style=flat-square&labelColor=176B61" alt="Alpha" />
 </p>
 
 <p>
-  <a href="#product-overview">Overview</a> ·
-  <a href="#core-capabilities">Capabilities</a> ·
-  <a href="#system-architecture">Architecture</a> ·
-  <a href="#getting-started">Getting Started</a> ·
-  <a href="#testing-and-quality">Testing</a> ·
-  <a href="#development-roadmap">Roadmap</a> ·
-  <a href="docs/README.md">Docs</a>
+  <a href="#core-features">Features</a> &nbsp;·&nbsp;
+  <a href="#hybrid-diagnostic-architecture">Architecture</a> &nbsp;·&nbsp;
+  <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
+  <a href="#development-roadmap">Roadmap</a> &nbsp;·&nbsp;
+  <a href="#team">Team</a>
 </p>
 
 </div>
@@ -34,68 +35,18 @@
 
 ## Product Overview
 
-**RepairLens** is a private, Android-first smartphone diagnostic platform designed to help everyday users describe device problems safely, gather structured evidence, understand possible causes, and hand off clean technical summaries to certified repair shops.
+**RepairLens** is a private, Android-first smartphone diagnostic platform that helps users describe hardware issues naturally, pass mandatory safety screening, organize structured evidence, and prepare clean handovers for certified repair technicians.
 
-Rather than relying on an opaque chatbot or encouraging risky DIY disassembly, RepairLens combines:
-- a **conversation-first Flutter V2 mobile app**,
-- a **Python FastAPI backend** with deterministic safety enforcement and **Supabase PostgreSQL**,
-- a **standalone C++17 rule-based diagnostic engine** *(in development on `feature/diagnostic-engine`)*, and
-- **planned multimodal AI (Gemini)** explanations layered strictly on top of reviewed rules.
-
----
-
-## Problem Statement
-
-When a smartphone shows a fault — rapid battery drain, intermittent charging, overheating, flickering display, or audio failure — users face three recurring problems:
-
-1. **Unstructured guesswork:** Forum posts and generic chatbots often suggest risky or irrelevant steps without screening for hazards first.
-2. **False certainty:** Many "AI diagnostic" apps invent confidence percentages without physical inspection or hardware telemetry.
-3. **Poor repair handovers:** Users struggle to describe symptoms accurately to technicians, wasting bench time or losing data unnecessarily.
-
----
-
-## Our Approach
-
-| Principle | How RepairLens Implements It |
-| --- | --- |
-| **Safety before troubleshooting** | Every diagnostic session requires a mandatory hazard check (swelling, smoke, idle overheating, liquid exposure, exposed glass). Any hazard immediately interrupts normal flow. |
-| **Hybrid deterministic + AI reasoning** | Rule-based C++ diagnostics determine candidate causes from reviewed rules; planned AI layers only explain structured findings in plain language. |
-| **Evidence over guesswork** | Reports separate **Confirmed Observations** (user-reported) from **Possible Causes** (non-confirmed hypotheses). **Zero fabricated accuracy percentages.** |
-| **Text-only parity** | Camera scanning is strictly optional — every diagnostic flow works without camera permissions or cloud uploads. |
-| **Privacy by design** | Session-scoped opaque Bearer tokens stored hashed (SHA-256), private photo storage with explicit consent, local-only history option, and full cascade deletion. |
-
----
-
-## Core Capabilities
-
-| Capability | Status | Notes |
-| --- | --- | --- |
-| Conversational diagnosis (V2 UI) | **Implemented** | Problem-input-first Home, inline safety gate, device ID (catalog / manual / unknown), one question at a time |
-| Optional image input & validation | **Partially implemented** | Mobile camera/gallery picker with consent + backend magic-byte validation (`JPEG`/`PNG`/`WEBP`); live AI vision not enabled |
-| Smartphone fault detection assistance | **Awaiting validation** | Structured symptom intake implemented; Komal's C++ rule engine lives on `feature/diagnostic-engine` pending integration |
-| Rule-based diagnostic reasoning (C++17) | **Partially implemented** | Versioned JSON contract `v1.0.0` & backend adapter ready; awaiting compilation & integration of `feature/diagnostic-engine` |
-| Multimodal AI (Gemini) | **Planned** | Boundary stub in `backend/app/services/ai_service.py`; intentionally deferred until core engine review |
-| Safety classification & interrupt | **Implemented** | Deterministic structured checks + free-text hazard keyword scanning + `409 critical_safety_stop` enforcement |
-| Diagnostic reports | **Implemented** | Separates confirmed observations from possible causes; displays honest unavailable state when engine is unconnected |
-| Technician handover | **Implemented** | Privacy-safe plain-text copy with optional photo exclusion toggle; PDF export planned |
-| Privacy & local controls | **Implemented** | Light/Dark/System themes, text-only default, locked safety check, local history delete, backend session cascade delete |
+It combines a **conversation-first Flutter V2 app**, a **FastAPI backend** backed by **Supabase PostgreSQL**, a **standalone C++17 rule-based diagnostic engine**, and **planned multimodal AI explanations** grounded strictly in reviewed rules.
 
 ---
 
 ## Application Showcase
 
-> **No fabricated screenshots.** Real device captures should be stored under `docs/assets/screenshots/` once captured from the running Android build.
+> No fabricated screenshots or synthetic diagnostic results are included. Real device captures should be stored under `docs/assets/screenshots/` directly from the running Android build.
 
-Recommended captures to add:
-1. `home-light.png` & `home-dark.png` — Problem-input-first Home screen
-2. `assistant-safety.png` — Inline mandatory safety check inside conversation
-3. `assistant-question.png` — One-question-at-a-time chat flow
-4. `camera-scanner.png` — Optional dark viewfinder Scan tab
-5. `diagnostic-summary.png` — Structured 4-card report (zero `%` scores)
-6. `critical-safety-stop.png` — High-contrast hazard interrupt screen
-7. `history.png` — Past local conversations and reports
+Planned real captures: `home-light.png`, `home-dark.png`, `assistant-safety.png`, `assistant-question.png`, `camera-scanner.png`, `diagnostic-summary.png`, `critical-safety-stop.png`, and `history.png`.
 
-**How to capture from a connected Android device:**
 ```powershell
 $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 & $adb exec-out screencap -p > docs/assets/screenshots/home-light.png
@@ -103,79 +54,54 @@ $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 
 ---
 
-## How RepairLens Works
+## Core Features
 
-1. **Intake:** User describes the issue in natural language, attaches an optional photo, or taps a common-issue card.
-2. **Mandatory Safety Screening:** Deterministic check for swelling, smoke, idle overheating, liquid exposure, or exposed glass. Any hazard halts troubleshooting immediately.
-3. **Device Identification:** Select brand/model, enter manually, or choose *"I don't know my device"*.
-4. **Evidence Collection:** One focused follow-up question at a time via quick-reply pills or free text (with continuous hazard keyword scanning).
-5. **Structured Summary:** Presents **Visible Observations**, **Possible Causes** *(honest pending notice until C++ engine connects)*, **Reviewed Safe Guidance**, and **Professional Referral**.
-6. **Handover or Save:** Export a privacy-safe plain-text technician summary or save locally to History.
+| Feature | Status | Details |
+| --- | --- | --- |
+| Problem-input-first Home | Implemented | Natural-language composer, Camera & Gallery attachments, 6 common-issue cards |
+| Conversational diagnosis | Implemented | Inline mandatory safety gate, device ID (catalog / manual / unknown), one question at a time |
+| Safety classification & interrupt | Implemented | Structured checks + free-text hazard keyword scanning + `409 critical_safety_stop` |
+| Optional camera & media validation | Partially implemented | Camera/gallery picker with consent + backend magic-byte validation (`JPEG`/`PNG`/`WEBP`, ≤5 MiB) |
+| Rule-based reasoning (C++17) | In progress | Versioned JSON contract `v1.0.0` ready; Komal's engine work is on `feature/diagnostic-engine` |
+| Multimodal AI (Gemini) | Planned | Boundary stub only; deferred until rule engine review completes |
+| Diagnostic reports & handover | Implemented | Separates confirmed observations from possible causes; zero `%` scores; plain-text handover copy |
+| Privacy & local controls | Implemented | Light/Dark/System themes, text-only default, locked safety check, local history delete, session cascade delete |
 
 ---
 
-## System Architecture
+## How RepairLens Works
 
-### Overall System Architecture *(Actual Status)*
+1. **Intake** — Describe the issue in plain language, attach an optional photo, or pick a common-issue card.
+2. **Mandatory safety check** — Screen for battery swelling, smoke/sparks, idle overheating, liquid exposure, or exposed glass. Any hazard halts normal flow immediately.
+3. **Device identification** — Pick a known model, enter manually, or select *"I don't know my device"*.
+4. **Guided evidence** — Answer one focused question at a time via quick-reply pills or free text (continuous hazard scanning active).
+5. **Structured summary** — Review **Visible Observations**, **Possible Causes** *(honest unavailable state until engine connects)*, **Reviewed Safe Guidance**, and **Professional Referral**.
+6. **Handover or save** — Copy a privacy-safe technician summary or save locally to History.
+
+---
+
+## Hybrid Diagnostic Architecture
 
 ```mermaid
 flowchart LR
-    M["Flutter V2 App (mobile/)\nImplemented"] -->|"HTTPS / Dio + Bearer Token"| B["FastAPI Backend (backend/)\nImplemented"]
-    B -->|"PostgREST / Service Key"| S["Supabase PostgreSQL\n11 Tables + RLS (Verified)"]
-    B -.->|"JSON Contract v1.0.0\n(Adapter Ready)"| E["C++17 Engine (engine/)\nOn feature/diagnostic-engine"]
-    B -.->|"Planned"| AI["Gemini Multimodal AI\nNot Enabled"]
+    M["Flutter V2 App\n(mobile/ · Implemented)"] -->|"HTTPS / Dio + Bearer Token"| B["FastAPI Backend\n(backend/ · Implemented)"]
+    B -->|"PostgREST / Service Key"| S["Supabase PostgreSQL\n(11 Tables + RLS · Verified)"]
+    B -.->|"JSON Contract v1.0.0\n(Adapter Ready)"| E["C++17 Rule Engine\n(engine/ · feature/diagnostic-engine)"]
+    B -.->|"Planned"| AI["Gemini Multimodal AI\n(Not Enabled)"]
 ```
-
-### Diagnostic Decision Flow
 
 ```mermaid
 flowchart TD
-    A["User describes issue\n(text / quick card / optional photo)"] --> B{"Mandatory Safety Check"}
-    B -->|"Hazard = YES"| C["Critical Safety Stop\n(409 / Red Interrupt · No Bottom Nav)"]
-    B -->|"All Hazards = NO"| D["Device ID\n(Catalog / Manual / Unknown)"]
-    D --> E["One Question at a Time\n+ Free-Text Hazard Scan"]
-    E -->|"Idle thermal / hazard keyword"| C
-    E -->|"Complete"| F["C++ Engine Evaluation\n(Unavailable → Honest Notice)"]
-    F --> G["Approved-Action Filter"]
-    G --> H["Structured Summary\n+ Technician Handover"]
+    IN["User Issue Intake"] --> SG{"Safety Gate"}
+    SG -->|"Hazard = YES"| STOP["Critical Safety Stop\n(409 · High-Contrast Interrupt)"]
+    SG -->|"Safe"| DEV["Device ID & One-Question Q&A"]
+    DEV -->|"Hazard detected"| STOP
+    DEV -->|"Complete"| ENG["C++ Engine Adapter\n(Returns honest unavailable if unset)"]
+    ENG --> FILT["Approved-Action Filter"]
+    FILT --> OUT["Structured Summary & Handover"]
 ```
 
-### Flutter-to-FastAPI Request Flow
-
-```mermaid
-sequenceDiagram
-    participant App as Flutter App
-    participant API as FastAPI /api/v1
-    participant DB as Supabase PostgreSQL
-    App->>API: POST /sessions
-    API->>DB: Insert session (SHA-256 token hash)
-    API-->>App: 201 { session_id, session_token }
-    App->>API: POST /sessions/{id}/safety (Bearer token)
-    API->>DB: Persist safety state
-    API-->>App: 200 { safety_check_passed, next_step }
-    App->>API: GET /sessions/{id}/report (Bearer token)
-    API-->>App: 200 { confirmed_observations, possible_causes[], engine_status }
-```
-
-### Backend-to-Supabase Communication
-
-```mermaid
-flowchart LR
-    API["FastAPI Deps\n(deps.py)"] -->|"SUPABASE_URL + SERVICE_KEY set"| SB["SupabaseSessionRepository\n(PostgREST HTTPS)"]
-    API -->|"Unconfigured / Tests"| MEM["InMemorySessionRepository"]
-    SB --> PG["PostgreSQL (11 tables, RLS)"]
-    SB -.->|"Planned upload binding"| ST["Private Storage Bucket\nrepairlens-private-media"]
-```
-
-### Future C++ & AI Integration
-
-```mermaid
-flowchart LR
-    REQ["Validated Session Evidence"] --> CPP["C++17 Rule Engine\n(Deterministic Candidate Causes)"]
-    CPP --> FILT["Approved-Action Filter\n(safety_service.py)"]
-    FILT --> GEM["Gemini Multimodal AI (Planned)\nPlain-Language Explanation Only"]
-    GEM --> OUT["Structured Report\n(No Fabricated Percentages)"]
-```
+Additional sequence, Supabase, and future AI diagrams live in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/engine-contract-v1.md](docs/engine-contract-v1.md).
 
 ---
 
@@ -183,13 +109,28 @@ flowchart LR
 
 | Layer | Technologies |
 | --- | --- |
-| **Frontend** | Flutter 3.47.6, Dart 3.13.5, Riverpod 3.5, GoRouter 18.2, Dio 5.11, Freezed, `json_serializable`, `shared_preferences`, `flutter_secure_storage`, `lucide_icons_flutter`, `google_fonts` (Inter), `image_picker`, `permission_handler` |
+| **Mobile** | Flutter 3.47.6, Dart 3.13.5, Riverpod 3.5, GoRouter 18.2, Dio 5.11, Freezed, `json_serializable`, `flutter_secure_storage`, `shared_preferences`, `lucide_icons_flutter`, `image_picker`, `permission_handler` |
 | **Backend** | Python 3.12, FastAPI, Uvicorn, Pydantic v2, `pydantic-settings`, `httpx`, `python-multipart` |
-| **Database** | Supabase PostgreSQL (11 tables, RLS, `pgcrypto`, cascade delete, TTL cleanup function) |
-| **Diagnostic Engineering** | C++17, CMake (`engine/`; Komal's active rules & engine on `feature/diagnostic-engine`) |
-| **AI & Computer Vision** | Gemini multimodal AI *(planned)*, OpenCV *(planned)* |
-| **Testing & CI/CD** | `flutter analyze`, `flutter test`, `pytest`, GitHub Actions CI workflows |
-| **Development Tools** | Git, GitHub, Android SDK / ADB, VS Code / Antigravity, Stitch MCP |
+| **Database** | Supabase PostgreSQL (11 tables, RLS, `pgcrypto`, cascade delete, TTL expiry helper) |
+| **Engine** | C++17, CMake, JSON knowledge base (`engine/`) |
+| **AI / Vision** | Gemini multimodal AI *(planned)*, OpenCV *(planned)* |
+| **QA & CI** | `flutter analyze`, `flutter test`, `pytest`, GitHub Actions (`.github/workflows/ci.yml`) |
+
+---
+
+## Development Progress
+
+| Milestone | Status | Verification |
+| --- | --- | --- |
+| Flutter mobile application | **Completed** | `flutter analyze` (0 issues), `flutter test` (8/8 passed), debug APK built |
+| FastAPI backend | **Completed** | `pytest` (11/11 passed), structured JSON logging, OpenAPI verified |
+| Supabase connection | **Completed** | 11-table schema applied, RLS active, live CRUD verified (`POST` → `DELETE`) |
+| Full-stack API integration | **Completed** | Dio client wired to all 10 `/api/v1` endpoints on `main` (`2a15c57`) |
+| C++ diagnostic engine | **In progress** | Contract `v1.0.0` & adapter ready; Komal's work preserved on `feature/diagnostic-engine` |
+| Gemini multimodal integration | **Planned** | Not enabled yet; deferred until engine review |
+| Physical device verification | **Partially verified** | V2 UI installed & launched on `V2321` (Android 15); live USB `adb reverse` API pass pending reconnect |
+| Safety validation | **Completed (automated)** | Client GoRouter guard + backend `409` interrupt + approved-action filter tested |
+| Private beta | **Planned** | Awaits engine merge, reviewed catalog import, and beta QA |
 
 ---
 
@@ -197,57 +138,14 @@ flowchart LR
 
 ```text
 RepairLens/
-├── .github/
-│   ├── CODEOWNERS
-│   ├── pull_request_template.md
-│   ├── ISSUE_TEMPLATE/          # Bug, feature, accuracy, safety, docs templates
-│   └── workflows/               # Flutter, backend, C++, secret-scan & link checks
-├── backend/
-│   ├── app/
-│   │   ├── api/v1/              # /health, /sessions conversational workflow endpoints
-│   │   ├── core/                # config, errors, JSON logging, rate_limit, security
-│   │   ├── repositories/        # SessionRepository ABC, InMemory & Supabase adapters
-│   │   ├── schemas/             # Pydantic v2 models + engine contract v1.0.0
-│   │   └── services/            # safety, media, engine_bridge, ai_service, diagnostic
-│   ├── scripts/
-│   │   └── import_catalog.py    # Dry-run catalog validator (refuses unreviewed content)
-│   ├── supabase/migrations/
-│   │   └── 001_initial_schema.sql
-│   ├── tests/                   # 11 unit, integration, security & safety tests
-│   ├── requirements.txt
-│   └── README.md
+├── .github/                 # CODEOWNERS, PR/issue templates, CI workflow
+├── backend/                 # FastAPI API, Supabase migration, catalog validator, tests
 ├── docs/
-│   ├── assets/branding/         # Original SVG logos, README banner & social preview
-│   ├── PRODUCT_VISION.md
-│   ├── ARCHITECTURE.md
-│   ├── API_REFERENCE.md
-│   ├── DATABASE_SCHEMA.md
-│   ├── DIAGNOSTIC_ENGINE.md
-│   ├── AI_ARCHITECTURE.md
-│   ├── SAFETY_POLICY.md
-│   ├── PRIVACY_DESIGN.md
-│   ├── TESTING_STRATEGY.md
-│   ├── DEVELOPMENT_ROADMAP.md
-│   ├── LOCAL_SETUP.md
-│   ├── DEPLOYMENT.md
-│   ├── TEAM_WORKFLOW.md
-│   └── README.md                # Full documentation index
-├── engine/                      # Komal's C++17 rule engine (preserved untouched)
-│   ├── include/repairlens/
-│   ├── knowledge_base/
-│   ├── src/
-│   ├── tests/
-│   ├── CMakeLists.txt
-│   └── README.md
-├── mobile/                      # Flutter V2 conversation-first app
-│   ├── lib/
-│   │   ├── app/                 # RepairLensApp & GoRouter safety guards
-│   │   ├── core/                # config, dio api_client, storage, theme, widgets
-│   │   └── features/            # assistant, diagnostics, handover, history, home, onboarding, settings, splash
-│   ├── test/widget_test.dart    # 8 unit & 390px viewport widget tests
-│   └── README.md
-├── .env.example
-├── .gitignore
+│   ├── assets/              # Custom logo SVG, README banner SVG, 1280×640 PNG social preview
+│   └── *.md                 # Product, architecture, API, DB, safety, privacy & setup docs
+├── engine/                  # Komal's C++17 diagnostic engine & knowledge base (untouched)
+├── mobile/                  # Flutter V2 conversation-first mobile application
+├── .env.example             # Configuration template (no real secrets)
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── SECURITY.md
@@ -256,126 +154,109 @@ RepairLens/
 
 ---
 
-## Getting Started
+## Quick Start
 
-Full platform-specific setup is documented in [docs/LOCAL_SETUP.md](docs/LOCAL_SETUP.md).
-
-### Windows — FastAPI Backend
 ```powershell
+# 1. Backend
 cd backend
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 copy ..\.env.example .env   # Fill local Supabase values; never commit .env
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
-```
 
-### Flutter Mobile App
-```powershell
+# 2. Mobile (new terminal)
 cd mobile
 flutter pub get
-flutter analyze --no-pub
-flutter test --no-pub
 flutter run --dart-define=REPAIRLENS_API_BASE_URL=http://127.0.0.1:8000
-```
 
-### Physical Android Device over USB
-```powershell
+# 3. Physical Android device over USB (optional)
 $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 & $adb reverse tcp:8000 tcp:8000
-& $adb install -r mobile/build/app/outputs/flutter-apk/app-debug.apk
-& $adb shell am start -n com.repairlens.repairlens_mobile/.MainActivity
 ```
 
-### C++ Diagnostic Engine *(requires C++17 compiler + CMake)*
-```powershell
-cd engine
-cmake -S . -B build
-cmake --build build
-ctest --test-dir build --output-on-failure
-```
-
----
-
-## Configuration
-
-See [`.env.example`](.env.example). **Never commit real credentials or API keys.**
-
-| Variable | Scope | Purpose |
-| --- | --- | --- |
-| `APP_ENV` | Backend | `development` / `staging` / `production` |
-| `API_HOST`, `API_PORT` | Backend | Bind host & port (`127.0.0.1:8000`) |
-| `CORS_ORIGINS` | Backend | Comma-separated allowed origins |
-| `SUPABASE_URL` | Backend | Supabase project URL |
-| `SUPABASE_SERVICE_KEY` | Backend only | Server-side secret key (**never** in Flutter) |
-| `DIAGNOSTIC_ENGINE_PATH` | Backend | Path to compiled C++ engine executable *(optional)* |
-| `AI_PROVIDER`, `AI_API_KEY` | Backend | Future Gemini integration *(currently unused)* |
-| `REPAIRLENS_API_BASE_URL` | Flutter (`--dart-define`) | Backend URL (`http://127.0.0.1:8000`) |
-
----
-
-## Testing and Quality
-
-Verified baseline recorded on `main` (`2a15c57`, 2026-12-21):
-
-| Check | Result | Reference |
-| --- | --- | --- |
-| Flutter static analysis (`flutter analyze --no-pub`) | **0 issues** | `7a91201` / `2a15c57` |
-| Flutter automated tests (`flutter test --no-pub`) | **8 / 8 passed** | `7a91201` / `2a15c57` |
-| Backend tests (`pytest -v`) | **11 / 11 passed** (`0.51s`) | `5222082` / `2a15c57` |
-| Live FastAPI → Supabase CRUD | **Verified** (`POST` → `safety` → `device` → `report` → `DELETE`) | `5222082` |
-| Android debug APK (`flutter build apk --debug`) | **Built** (`31.5s`) | `7a91201` / `2a15c57` |
-| C++ engine tests (`ctest`) | *Not run locally — no C++17 compiler / CMake installed on this workstation* | `engine/` |
+For full Windows, Supabase, and C++ setup instructions, see [docs/LOCAL_SETUP.md](docs/LOCAL_SETUP.md).
 
 ---
 
 ## API Documentation
 
-With the backend running locally:
+When FastAPI is running locally:
 - **Swagger UI:** `http://127.0.0.1:8000/docs`
 - **ReDoc:** `http://127.0.0.1:8000/redoc`
 - **OpenAPI JSON:** `http://127.0.0.1:8000/openapi.json`
 
-Complete endpoint reference: [docs/API_REFERENCE.md](docs/API_REFERENCE.md).
+Endpoint contracts, Bearer token auth, and error format: [docs/API_REFERENCE.md](docs/API_REFERENCE.md).
+
+---
+
+## Testing and Verification
+
+| Check | Result | Commit / Date |
+| --- | --- | --- |
+| `flutter analyze --no-pub` | **0 issues** | `2a15c57` · 2026-12-21 |
+| `flutter test --no-pub` | **8 / 8 passed** | `2a15c57` · 2026-12-21 |
+| `pytest -v` | **11 / 11 passed** (`0.51s`) | `2a15c57` · 2026-12-21 |
+| Live FastAPI → Supabase CRUD | **Verified** | `5222082` · 2026-12-21 |
+| `flutter build apk --debug` | **Built** (`31.5s`) | `7a91201` · 2026-12-21 |
+| C++ engine `ctest` | **Unverified locally** (no C++17 compiler installed) | `engine/` |
 
 ---
 
 ## Development Roadmap
 
-- [x] **V0.1 — Full-stack foundation:** Monorepo, Flutter V2 conversational UI, FastAPI backend, Supabase 11-table schema + RLS, Dio integration, safety gating.
-- [ ] **V0.2 — Diagnostic engine integration:** Review & merge Komal's `feature/diagnostic-engine`, compile C++17 binary, wire `SubprocessEngineBridge`, import reviewed fault catalog.
-- [ ] **V0.3 — Multimodal AI integration:** Optional Gemini explanations strictly grounded in reviewed rules and user observations.
-- [ ] **V0.4 — Private beta validation:** On-device Android QA, real screenshots, PDF handover export, safety audit.
-- [ ] **V1.0 — First production release:** Hardened deployment, Redis/edge rate limiting, monitoring, backup & incident procedures.
+- **V0.1 — Full-stack foundation** *(Completed)*: Flutter V2 UI, FastAPI backend, Supabase schema + RLS, Dio integration, safety gating.
+- **V0.2 — Diagnostic engine integration** *(In progress)*: Merge `feature/diagnostic-engine`, compile C++17 binary, wire `SubprocessEngineBridge`, import reviewed fault catalog.
+- **V0.3 — Multimodal AI integration** *(Planned)*: Optional Gemini explanations grounded strictly in reviewed rules.
+- **V0.4 — Private beta validation** *(Planned)*: Full Android device QA, genuine screenshots, PDF handover export.
+- **V1.0 — First production release** *(Planned)*: Hardened deployment, Redis/edge rate limiting, backups, monitoring.
 
-See [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md) for acceptance criteria.
+Detailed acceptance criteria: [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md).
 
 ---
 
 ## Team
 
-| Member | Role | GitHub | Ownership |
-| --- | --- | --- | --- |
-| **Aryan Kashyap** | Mobile, Backend & AI Engineering | [@Aryankashyapnit](https://github.com/Aryankashyapnit) | `mobile/`, `backend/` |
-| **Komal Singh** | Diagnostic Engineering & C++ Development | [@komalsingh1792007-jpg](https://github.com/komalsingh1792007-jpg) | `engine/` |
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/Aryankashyapnit">
+        <img src="https://github.com/Aryankashyapnit.png?size=120" width="96" height="96" alt="Aryan Kashyap" />
+        <br />
+        <strong>Aryan Kashyap</strong>
+      </a>
+      <br />
+      <sub>Mobile, Backend &amp; AI Engineering</sub>
+      <br />
+      <a href="https://github.com/Aryankashyapnit">@Aryankashyapnit</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://github.com/komalsingh1792007-jpg">
+        <img src="https://github.com/komalsingh1792007-jpg.png?size=120" width="96" height="96" alt="Komal Singh" />
+        <br />
+        <strong>Komal Singh</strong>
+      </a>
+      <br />
+      <sub>Diagnostic Engineering &amp; C++ Development</sub>
+      <br />
+      <a href="https://github.com/komalsingh1792007-jpg">@komalsingh1792007-jpg</a>
+    </td>
+  </tr>
+</table>
+
+Technical ownership and review rules live in [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/TEAM_WORKFLOW.md](docs/TEAM_WORKFLOW.md).
 
 ---
 
-## Security, Safety and Privacy
+## Security and Safety
 
-- RepairLens provides **informational guidance only** — it does **not** issue certified repair diagnoses.
-- Users are never encouraged to open sealed devices or handle damaged lithium-ion batteries.
+- RepairLens provides **informational guidance only** and never replaces certified repair professionals.
+- Never open sealed smartphones or handle damaged lithium-ion batteries.
 - Session tokens are SHA-256 hashed server-side; photos require explicit consent and magic-byte validation.
-- Report vulnerabilities privately per [SECURITY.md](SECURITY.md).
+- No service keys or `.env` files are stored in the Flutter app or Git history. See [SECURITY.md](SECURITY.md).
 
 ---
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/TEAM_WORKFLOW.md](docs/TEAM_WORKFLOW.md) for branching, PR review, and `CODEOWNERS` rules.
-
----
-
-## License
-
-**Proprietary — Private Repository.** No open-source license has been granted. All rights remain with the repository owners pending formal licensing decisions.
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/TEAM_WORKFLOW.md](docs/TEAM_WORKFLOW.md) before opening a pull request. This is a **private proprietary repository** — no open-source license has been granted.

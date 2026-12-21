@@ -1,0 +1,63 @@
+<svg width="1280" height="400" viewBox="0 0 1280 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RepairLens — Intelligent Smartphone Diagnostics">
+  <defs>
+    <linearGradient id="bannerBg" x1="0" y1="0" x2="1280" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#061412"/>
+      <stop offset="52%" stop-color="#0E2E2A"/>
+      <stop offset="100%" stop-color="#176B61"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1060 200) rotate(90) scale(260 320)">
+      <stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#6EE7B7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lensGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <pattern id="techGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#6EE7B7" stroke-opacity="0.065" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Base background -->
+  <rect width="1280" height="400" rx="18" fill="url(#bannerBg)"/>
+  <rect width="1280" height="400" rx="18" fill="url(#techGrid)"/>
+  <rect width="1280" height="400" rx="18" fill="url(#glow)"/>
+  <rect x="1" y="1" width="1278" height="398" rx="17" stroke="#6EE7B7" stroke-opacity="0.18" stroke-width="1.5"/>
+
+  <!-- Subtle circuit-inspired traces (right side) -->
+  <g stroke="#6EE7B7" stroke-opacity="0.18" stroke-width="1.5" fill="none">
+    <path d="M 900 72 L 990 72 L 1020 102 L 1180 102"/>
+    <circle cx="900" cy="72" r="3.5" fill="#6EE7B7" fill-opacity="0.45"/>
+    <circle cx="1180" cy="102" r="3.5" fill="#6EE7B7" fill-opacity="0.45"/>
+    <path d="M 860 328 L 960 328 L 996 292 L 1200 292"/>
+    <circle cx="860" cy="328" r="3.5" fill="#6EE7B7" fill-opacity="0.4"/>
+    <path d="M 1030 356 L 1120 356 L 1150 326 L 1228 326"/>
+    <circle cx="1228" cy="326" r="3" fill="#6EE7B7" fill-opacity="0.35"/>
+  </g>
+
+  <!-- Right precision diagnostic emblem -->
+  <g transform="translate(958, 98)">
+    <circle cx="102" cy="102" r="102" stroke="#6EE7B7" stroke-opacity="0.16" stroke-width="1.5"/>
+    <circle cx="102" cy="102" r="78" stroke="#6EE7B7" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <!-- Smartphone outline -->
+    <rect x="64" y="34" width="76" height="136" rx="16" fill="#081C19" fill-opacity="0.88" stroke="#F5F8F6" stroke-opacity="0.85" stroke-width="3.5"/>
+    <line x1="90" y1="50" x2="114" y2="50" stroke="#F5F8F6" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+    <line x1="90" y1="152" x2="114" y2="152" stroke="#6EE7B7" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Scanning lens -->
+    <circle cx="122" cy="112" r="34" fill="#0A2320" stroke="url(#lensGrad)" stroke-width="5"/>
+    <line x1="122" y1="90" x2="122" y2="134" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round"/>
+    <line x1="100" y1="112" x2="144" y2="112" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="122" cy="112" r="4" fill="#F5F8F6"/>
+    <line x1="147" y1="137" x2="170" y2="160" stroke="#6EE7B7" stroke-width="7.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Left brand typography -->
+  <rect x="82" y="88" width="166" height="30" rx="15" fill="#102A28" stroke="#6EE7B7" stroke-opacity="0.45" stroke-width="1.2"/>
+  <circle cx="101" cy="103" r="4.5" fill="#6EE7B7"/>
+  <text x="114" y="108" fill="#6EE7B7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.4">ALPHA · PRIVATE</text>
+
+  <text x="80" y="198" fill="#F5F8F6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="78" font-weight="700" letter-spacing="-2">RepairLens</text>
+  <text x="82" y="242" fill="#6EE7B7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="600" letter-spacing="3.2">INTELLIGENT SMARTPHONE DIAGNOSTICS</text>
+  <line x1="82" y1="266" x2="540" y2="266" stroke="#6EE7B7" stroke-opacity="0.28" stroke-width="1"/>
+  <text x="82" y="302" fill="#D4E2DE" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="400">Multimodal AI  ·  Rule-Based Intelligence  ·  Safety First</text>
+</svg>
