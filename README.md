@@ -117,7 +117,7 @@ ctest --test-dir build --output-on-failure
 | Supabase PostgreSQL Schema & CRUD | ✅ Migrations `001` + `002_content_reviews.sql` applied, live persistence & deletion verified |
 | C++17 Diagnostic Engine (`engine/`) | ✅ Repaired & built (`ctest` `1/1`, `beta_eval_v3.json` `6/6` safety stop, `19/19` top-3 hit, `0` prohibited actions) |
 | Gemini Multimodal Integration | ✅ `gemini-3.5-flash-lite` text & vision verified live; `report_total` p95 optimized to `4.43s` (`< 15s` target) |
-| Physical Device Beta Walkthrough | ⏳ Latest debug APK built; re-verification on `10BD9N1RCN00057` pending USB reconnection |
+| Physical Device Beta Walkthrough | ✅ Verified on `V2321` (`10BD9N1RCN00057`) via `adb reverse` (`Apple iPhone 15` live C++17 + Gemini report) |
 
 ---
 

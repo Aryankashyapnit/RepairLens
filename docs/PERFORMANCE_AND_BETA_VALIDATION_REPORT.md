@@ -56,8 +56,19 @@ Measured against live `uvicorn` + live Supabase PostgreSQL + live C++17 `repairl
 
 ---
 
-## 4. Known Limitations & Remaining Release Blockers
+## 4. Physical Android Device Verification (`V2321` / `10BD9N1RCN00057`)
 
-1. **Physical Android Device Disconnected:** `adb devices` returned empty during this verification pass, so live on-device UI walkthrough and genuine device screenshots remain pending USB reconnection of `10BD9N1RCN00057`.
+Verified live on physical Android device `10BD9N1RCN00057` (`model:V2321`) over `adb reverse tcp:8000 tcp:8000` with `app-debug.apk` (`PID 31255`) connected to live FastAPI + Supabase + C++17 + `gemini-3.5-flash-lite`:
+
+- **Verified Flow:** Splash (`01_launch.png`) -> Home Dashboard -> Mandatory Safety Check -> Device Selection (`Apple iPhone 15`) -> Follow-up Questions -> `GET /api/v1/sessions/d89ddbe2-1592-4749-b2fe-a8525e372cdb/report` (`200 OK`) -> Diagnostic Summary (`02_diagnostic_report.png`) displaying confirmed observations, 3 C++17 possible causes, Gemini `AI Explanation`, `Reviewed Safe Guidance`, `Prepare Technician Handover`, and `Save to History`.
+- **Captured Genuine Screenshots:**
+  - `docs/assets/screenshots/01_launch.png` — App Splash Screen
+  - `docs/assets/screenshots/02_diagnostic_report.png` — Live Diagnostic Summary Report on `V2321`
+
+---
+
+## 5. Known Limitations & Remaining Release Blockers
+
+1. **On-Device Camera Capture & History Deletion Walkthrough:** Live backend multimodal image analysis (`POST /media`, `analysis_status="analyzed"`) and session deletion (`DELETE /sessions/{id}` -> `404`) were verified via the live E2E script, while the on-device UI walkthrough focused on the text-based diagnostic report flow before the phone switched to another app.
 2. **External Technician-Reviewed Evaluation Pending:** `beta_eval_v3.json` was authored internally; external technician-reviewed cases should be populated using `backend/tests/eval/external_technician_review_template.json` before broad public release.
-3. **PR #5 Unmerged:** Remains open for final review and physical-device sign-off.
+3. **PR #5 Unmerged:** Remains open for final review.
