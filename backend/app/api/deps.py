@@ -9,6 +9,7 @@ from app.repositories.session_repository import (
     SessionRepository,
 )
 from app.repositories.supabase_session_repository import SupabaseSessionRepository
+from app.services.ai_service import AIService
 from app.services.diagnostic_service import DiagnosticService
 from app.services.engine_bridge import (
     DiagnosticEngineBridge,
@@ -37,11 +38,24 @@ def get_engine_bridge() -> DiagnosticEngineBridge:
     return UnavailableEngineBridge()
 
 
+def get_ai_service() -> AIService:
+    return AIService(
+        provider=settings.ai_provider,
+        api_key=settings.ai_api_key,
+        model=settings.gemini_model,
+    )
+
+
 def get_diagnostic_service(
     repo: SessionRepository = Depends(get_session_repository),
     engine: DiagnosticEngineBridge = Depends(get_engine_bridge),
+    ai_service: AIService = Depends(get_ai_service),
 ) -> DiagnosticService:
-    return DiagnosticService(repository=repo, engine_bridge=engine)
+    return DiagnosticService(
+        repository=repo,
+        engine_bridge=engine,
+        ai_service=ai_service,
+    )
 
 
 def require_authorized_session(

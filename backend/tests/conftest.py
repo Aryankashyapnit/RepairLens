@@ -1,10 +1,11 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from app.api.deps import get_session_repository
+from app.api.deps import get_engine_bridge, get_session_repository
 from app.core.rate_limit import InMemoryRateLimiter
 from app.main import create_app
 from app.repositories.session_repository import InMemorySessionRepository
+from app.services.engine_bridge import UnavailableEngineBridge
 
 
 @pytest.fixture()
@@ -16,6 +17,7 @@ def repo() -> InMemorySessionRepository:
 def client(repo: InMemorySessionRepository) -> TestClient:
     app = create_app(rate_limiter=InMemoryRateLimiter(max_requests=200, window_seconds=60))
     app.dependency_overrides[get_session_repository] = lambda: repo
+    app.dependency_overrides[get_engine_bridge] = lambda: UnavailableEngineBridge()
     return TestClient(app)
 
 

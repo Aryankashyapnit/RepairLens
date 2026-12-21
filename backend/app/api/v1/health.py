@@ -16,6 +16,6 @@ def health_check() -> HealthResponse:
         integrations={
             "supabase": "configured" if settings.supabase_configured else "not_connected",
             "cpp_engine": "configured" if settings.engine_configured else "not_connected",
-            "ai_gemini": "not_enabled",
+            "ai_gemini": "configured" if settings.ai_configured else "not_enabled",
         },
     )

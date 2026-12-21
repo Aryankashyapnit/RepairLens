@@ -29,6 +29,7 @@ class Settings(BaseSettings):
     supabase_service_key: str = ""
     diagnostic_engine_path: str = ""
     ai_provider: str = ""
+    gemini_model: str = ""
     ai_api_key: str = ""
 
     @property
@@ -42,6 +43,14 @@ class Settings(BaseSettings):
     @property
     def engine_configured(self) -> bool:
         return bool(self.diagnostic_engine_path)
+
+    @property
+    def ai_configured(self) -> bool:
+        return bool(
+            self.ai_provider.lower() == "gemini"
+            and self.gemini_model
+            and self.ai_api_key
+        )
 
 
 settings = Settings()

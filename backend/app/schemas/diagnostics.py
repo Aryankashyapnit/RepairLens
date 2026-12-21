@@ -110,6 +110,8 @@ class DiagnosticReportResponse(BaseModel):
     professional_referral: str
     engine_status: str
     service_notice: str | None = None
+    ai_summary: str | None = None
+    ai_missing_information: list[str] = Field(default_factory=list)
 
 
 class FeedbackRequest(BaseModel):

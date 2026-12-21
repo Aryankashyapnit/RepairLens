@@ -26,6 +26,7 @@ from app.schemas.diagnostics import (
     SymptomSubmissionResponse,
 )
 from app.schemas.engine import EngineSymptomInput
+from app.services.ai_service import AIExplanationRequest, AIService
 from app.services.engine_bridge import DiagnosticEngineBridge
 from app.services.media_service import validate_image_upload
 from app.services.safety_service import (
@@ -70,9 +71,11 @@ class DiagnosticService:
         self,
         repository: SessionRepository,
         engine_bridge: DiagnosticEngineBridge,
+        ai_service: AIService | None = None,
     ) -> None:
         self._repo = repository
         self._engine = engine_bridge
+        self._ai = ai_service or AIService()
 
     def create_session(self, req: SessionCreateRequest) -> SessionCreateResponse:
         token = generate_session_token()
@@ -347,6 +350,24 @@ class DiagnosticService:
         record.status = status_value
         self._repo.save(record)
 
+        guidance = filter_approved_actions(APPROVED_SAFE_GUIDANCE)
+        ai_summary: str | None = None
+        ai_missing: list[str] = []
+        if engine_result.status == "ok" and filtered_findings and self._ai.is_configured():
+            ai_res = self._ai.explain_findings(
+                AIExplanationRequest(
+                    device_model=engine_input.device_model,
+                    user_observations=list(record.observations),
+                    findings=filtered_findings,
+                )
+            )
+            if ai_res.is_available:
+                ai_summary = ai_res.plain_language_summary or None
+                ai_missing = ai_res.missing_information
+                for step in ai_res.safe_next_steps:
+                    if step not in guidance:
+                        guidance.append(step)
+
         return DiagnosticReportResponse(
             report_id=str(uuid4()),
             session_id=record.session_id,
@@ -358,10 +379,12 @@ class DiagnosticService:
             safety_check_passed=record.safety_check_passed,
             confirmed_observations=list(record.observations),
             possible_causes=filtered_findings,
-            approved_guidance=filter_approved_actions(APPROVED_SAFE_GUIDANCE),
+            approved_guidance=guidance,
             professional_referral=PROFESSIONAL_REFERRAL_MESSAGE,
             engine_status=engine_result.status,
             service_notice=engine_result.message,
+            ai_summary=ai_summary,
+            ai_missing_information=ai_missing,
         )
 
     def submit_feedback(
