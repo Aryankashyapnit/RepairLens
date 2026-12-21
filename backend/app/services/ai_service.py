@@ -1,6 +1,7 @@
 """Boundary adapter for optional AI-assisted explanation and triage.
 
-Not yet implemented. Credentials must be supplied via environment variables.
+Gemini / LLM integration is intentionally NOT enabled in V1 backend foundation.
+Credentials must be supplied via environment variables when approved.
 """
 
 

@@ -1,9 +1,21 @@
 from fastapi import APIRouter
 
+from app.core.config import settings
+from app.schemas.common import HealthResponse
+
 router = APIRouter(tags=["health"])
 
 
-@router.get("/health")
-def health_check() -> dict[str, str]:
-    """Liveness endpoint for local verification and monitoring."""
-    return {"status": "ok", "service": "repairlens-backend"}
+@router.get("/health", response_model=HealthResponse)
+def health_check() -> HealthResponse:
+    """Liveness endpoint reporting honest integration status."""
+    return HealthResponse(
+        status="ok",
+        service="repairlens-backend",
+        version=settings.app_version,
+        integrations={
+            "supabase": "configured" if settings.supabase_configured else "not_connected",
+            "cpp_engine": "configured" if settings.engine_configured else "not_connected",
+            "ai_gemini": "not_enabled",
+        },
+    )

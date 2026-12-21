@@ -1,65 +1,140 @@
-# RepairLens
+<div align="center">
 
-Collaborative smartphone diagnostic application combining a **Flutter** mobile app, a **Python FastAPI** backend (with optional AI integration), and a **C++17** rule-based diagnostic engine and knowledge base.
+# 🔍 RepairLens
 
-## Team & Ownership
+**Safety-first, conversation-driven smartphone diagnostic assistant.**
 
-| Area | Path | Owner |
-| --- | --- | --- |
-| Mobile App (Flutter) | `mobile/` | Aryan |
-| Backend API & AI Integration (FastAPI) | `backend/` | Aryan |
-| Diagnostic Engine & Knowledge Base (C++17) | `engine/` | Komal |
-| Documentation & Conventions | `docs/` | Shared |
+Combines a **Flutter V2** conversational mobile app, a **Python FastAPI** backend with **Supabase PostgreSQL**, and a standalone **C++17** rule-based diagnostic engine.
 
-## Repository Structure
+![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?logo=supabase&logoColor=white)
+![C++17](https://img.shields.io/badge/Engine-C%2B%2B17-00599C?logo=cplusplus&logoColor=white)
+![Safety First](https://img.shields.io/badge/Design-Safety--First-176B61)
+
+</div>
+
+---
+
+## ✨ What Makes RepairLens Different
+
+- **Problem-Input-First UX:** Describe your phone issue in plain language, attach an optional photo, or tap a common-issue card (*Battery drain, Won't charge, Screen or touch, Overheating, Speaker or mic, Camera issue*).
+- **Mandatory Safety Gating:** Screens for critical lithium-ion hazards (swelling, smoke, idle overheating, liquid exposure, exposed glass) *before* and *during* troubleshooting — immediately interrupting with a high-contrast **Critical Safety Stop** screen.
+- **No Fake Certainty Scores:** Never fabricates diagnostic accuracy percentages. Clearly separates **confirmed user-reported observations** from **possible causes** and honest service-unavailable states.
+- **Text-Only Parity:** Camera scanning is strictly optional; every diagnostic flow works end-to-end without camera permissions.
+- **Technician Handover Ready:** Generates clean, privacy-safe plain-text summaries for certified repair shops.
+
+---
+
+## 🏗️ Architecture
+
+```text
+Flutter Mobile App (mobile/)          ← Aryan
+   │  Dio REST API + Session Bearer Token
+   ▼
+FastAPI Backend (backend/)            ← Aryan
+   ├── Safety Gate & Action Filter
+   ├── Supabase PostgreSQL + RLS (11 tables)
+   ├── Optional Media Validation (consent + magic bytes)
+   └── Engine Adapter (JSON Contract v1.0.0)
+          ▼
+C++17 Rule-Based Engine (engine/)     ← Komal
+   └── Fault Rules & Knowledge Base
+```
+
+---
+
+## 👥 Team & Ownership
+
+| Area | Directory | Owner | Active Branch |
+| --- | --- | --- | --- |
+| Mobile App (Flutter V2) | `mobile/` | [@Aryankashyapnit](https://github.com/Aryankashyapnit) | `feature/mobile-app` |
+| Backend API & Supabase | `backend/` | [@Aryankashyapnit](https://github.com/Aryankashyapnit) | `feature/backend` |
+| Fullstack Integration | `mobile/`, `backend/` | [@Aryankashyapnit](https://github.com/Aryankashyapnit) | `feature/fullstack-integration` |
+| C++ Diagnostic Engine & KB | `engine/` | [@komalsingh1792007-jpg](https://github.com/komalsingh1792007-jpg) | `feature/diagnostic-engine` |
+
+---
+
+## 📁 Repository Structure
 
 ```text
 RepairLens/
-├── mobile/          # Flutter mobile application (Aryan)
-├── backend/         # Python FastAPI REST API + integration stubs (Aryan)
-├── engine/          # Standalone C++17 rule-based diagnostic engine (Komal)
-├── docs/            # Architecture and Git workflow documentation
+├── mobile/          # Flutter V2 conversation-first app (Riverpod, GoRouter, Dio, Freezed)
+├── backend/         # FastAPI REST API, safety/security middleware, Supabase migrations & scripts
+├── engine/          # Standalone C++17 rule-based diagnostic engine & knowledge base
+├── docs/            # Design system, user journey, engine contract, implementation reports
 ├── .github/         # CODEOWNERS and pull request template
 ├── .env.example     # Environment variable template (never commit .env)
-├── .gitignore       # Root ignore rules for Flutter, Python, C++, IDEs
-├── CONTRIBUTING.md  # Collaboration and branch rules
+├── CONTRIBUTING.md  # Collaboration & commit conventions
 └── README.md
 ```
 
-## Quick Start
+---
 
-1. Copy `.env.example` to `.env` and fill in local values as needed (never commit real API keys).
-2. **Backend (`backend/`)**
-   ```powershell
-   cd backend
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   pip install -r requirements.txt
-   uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
-   ```
-   Verify: open `http://127.0.0.1:8000/api/v1/health` or `http://127.0.0.1:8000/docs`.
-3. **Mobile (`mobile/`)**
-   ```powershell
-   cd mobile
-   flutter pub get
-   flutter test
-   flutter run
-   ```
-4. **C++ Engine (`engine/`)** (requires C++17 compiler + CMake)
-   ```powershell
-   cd engine
-   cmake -S . -B build
-   cmake --build build
-   ctest --test-dir build --output-on-failure
-   ```
+## 🚀 Quick Start
 
-## Documentation
+### 1. Environment Setup
+Copy `.env.example` to `backend/.env` and configure local values. **Never commit `.env`, API keys, or service secrets.**
+
+### 2. Backend (`backend/`)
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+- Health & integration status: `http://127.0.0.1:8000/api/v1/health`
+- Interactive OpenAPI docs: `http://127.0.0.1:8000/docs`
+- Run tests: `pytest -v`
+
+### 3. Mobile (`mobile/`)
+```powershell
+cd mobile
+flutter pub get
+flutter analyze
+flutter test
+flutter run --dart-define=REPAIRLENS_API_BASE_URL=http://127.0.0.1:8000
+```
+> For a physical Android device over USB, run `adb reverse tcp:8000 tcp:8000` before launching.
+
+### 4. C++ Engine (`engine/`)
+```powershell
+cd engine
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+---
+
+## 📊 Current Project Status
+
+| Component | Status |
+| --- | --- |
+| Flutter V2 Conversation-First UI | ✅ Implemented, analyzed (`0` issues), tests passing (`8/8`), Android APK verified |
+| FastAPI Backend Foundation | ✅ Implemented, tests passing (`11/11`), security & safety gates active |
+| Supabase PostgreSQL Schema & CRUD | ✅ 11-table migration applied, RLS enabled, live CRUD verified |
+| Flutter ↔ FastAPI Integration | ✅ Dio API client & session sync wired on `feature/fullstack-integration` |
+| C++ Diagnostic Engine (`engine/`) | 🚧 In progress on `feature/diagnostic-engine` (adapter contract v1.0.0 ready) |
+| Optional AI (Gemini) Explanations | ⏳ Deferred until core engine & PRs are reviewed |
+
+---
+
+## 📚 Documentation
 
 - [Architecture Overview](docs/architecture.md)
+- [V2 Conversation-First Redesign & Journey](docs/redesign-v2-journey.md)
+- [Design System & Tokens](docs/design-system.md)
+- [C++ Engine JSON Contract (v1.0.0)](docs/engine-contract-v1.md)
+- [Fullstack Integration Report](docs/fullstack-integration-report-v1.md)
 - [Git Workflow & Branch Conventions](docs/git-workflow.md)
 - [Contributing Guide](CONTRIBUTING.md)
 
-## Security
+---
 
-- Do **not** commit `.env`, API keys, keystores, or credentials.
-- Use `.env.example` as the single source of truth for required configuration keys.
+## 🔒 Safety & Privacy
+
+- RepairLens provides **informational guidance only** and does not replace certified repair professionals.
+- Never open sealed smartphones or handle damaged lithium-ion batteries.
+- No Supabase service keys, API keys, or `.env` files are stored in the Flutter app or Git history.
