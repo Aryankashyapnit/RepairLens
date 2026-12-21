@@ -105,3 +105,30 @@ def test_approved_action_filter_strips_unsafe_diy_instructions() -> None:
 def test_scan_text_for_hazards_detects_swelling_and_water() -> None:
     hits = scan_text_for_hazards("My screen has lifted and it was dropped in water.")
     assert "Recent liquid exposure" in hits
+
+
+def test_security_headers_and_https_enforcement(monkeypatch) -> None:
+    from app.core.config import settings
+    from app.main import create_app
+
+    monkeypatch.setattr(settings, "enforce_https", True)
+    test_app = create_app(rate_limiter=InMemoryRateLimiter(max_requests=2, window_seconds=60))
+    c = TestClient(test_app)
+
+    # Health endpoint remains accessible for container/load-balancer liveness probes
+    health_res = c.get("/api/v1/health")
+    assert health_res.status_code == 200
+    assert health_res.headers["X-Content-Type-Options"] == "nosniff"
+    assert health_res.headers["X-Frame-Options"] == "DENY"
+
+    # Non-HTTPS requests are rejected when enforce_https=True
+    http_res = c.get("/", headers={"X-Forwarded-Proto": "http"})
+    assert http_res.status_code == 400
+    assert http_res.json()["error"]["code"] == "https_required"
+
+    # HTTPS via reverse proxy header is allowed and rate-limited per X-Forwarded-For IP
+    assert c.get("/", headers={"X-Forwarded-Proto": "https", "X-Forwarded-For": "203.0.113.10"}).status_code == 200
+    assert c.get("/", headers={"X-Forwarded-Proto": "https", "X-Forwarded-For": "203.0.113.10"}).status_code == 200
+    assert c.get("/", headers={"X-Forwarded-Proto": "https", "X-Forwarded-For": "203.0.113.10"}).status_code == 429
+    # Different client IP behind proxy gets its own bucket
+    assert c.get("/", headers={"X-Forwarded-Proto": "https", "X-Forwarded-For": "203.0.113.11"}).status_code == 200

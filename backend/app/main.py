@@ -2,6 +2,7 @@ from uuid import uuid4
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from starlette.middleware.base import RequestResponseEndpoint
 from starlette.responses import Response
 
@@ -20,8 +21,8 @@ def create_app(*, rate_limiter: InMemoryRateLimiter | None = None) -> FastAPI:
         title=settings.app_name,
         version=settings.app_version,
         description=(
-            "Safety-first backend API foundation for RepairLens smartphone diagnostics. "
-            "Gemini AI and live Supabase persistence are intentionally not enabled yet."
+            "Safety-first hybrid smartphone diagnostic API combining deterministic C++17 "
+            "reasoning, Supabase persistence, and optional Gemini multimodal explanations."
         ),
         debug=settings.debug,
         openapi_tags=[
@@ -49,10 +50,25 @@ def create_app(*, rate_limiter: InMemoryRateLimiter | None = None) -> FastAPI:
     async def request_context_middleware(
         request: Request, call_next: RequestResponseEndpoint
     ) -> Response:
+        if settings.enforce_https and request.url.path != "/api/v1/health":
+            proto = request.headers.get("X-Forwarded-Proto", request.url.scheme)
+            if proto.lower() != "https":
+                return JSONResponse(
+                    status_code=400,
+                    content={
+                        "error": {
+                            "code": "https_required",
+                            "message": "HTTPS is required in production.",
+                        }
+                    },
+                )
         request_id = request.headers.get("X-Request-ID") or str(uuid4())
         request.state.request_id = request_id
         response = await call_next(request)
         response.headers["X-Request-ID"] = request_id
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Referrer-Policy"] = "no-referrer"
         logger.info(
             "%s %s -> %s",
             request.method,
