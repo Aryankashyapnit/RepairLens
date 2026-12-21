@@ -28,22 +28,29 @@ _session_repo: SessionRepository = (
 )
 
 
+_engine_bridge: DiagnosticEngineBridge = (
+    SubprocessEngineBridge(settings.diagnostic_engine_path)
+    if settings.diagnostic_engine_path
+    else UnavailableEngineBridge()
+)
+
+_ai_service: AIService = AIService(
+    provider=settings.ai_provider,
+    api_key=settings.ai_api_key,
+    model=settings.gemini_model,
+)
+
+
 def get_session_repository() -> SessionRepository:
     return _session_repo
 
 
 def get_engine_bridge() -> DiagnosticEngineBridge:
-    if settings.diagnostic_engine_path:
-        return SubprocessEngineBridge(settings.diagnostic_engine_path)
-    return UnavailableEngineBridge()
+    return _engine_bridge
 
 
 def get_ai_service() -> AIService:
-    return AIService(
-        provider=settings.ai_provider,
-        api_key=settings.ai_api_key,
-        model=settings.gemini_model,
-    )
+    return _ai_service
 
 
 def get_diagnostic_service(

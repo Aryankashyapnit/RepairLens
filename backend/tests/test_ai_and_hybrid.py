@@ -29,7 +29,6 @@ def test_unconfigured_ai_returns_honest_unavailable() -> None:
 
 
 def test_gemini_adapter_parses_structured_json_and_filters_unsafe_steps() -> None:
-    adapter = GeminiAIAdapter(api_key="test-key", model="gemini-2.5-flash")
     fake_payload = {
         "candidates": [
             {
@@ -57,7 +56,8 @@ def test_gemini_adapter_parses_structured_json_and_filters_unsafe_steps() -> Non
     mock_resp.json.return_value = fake_payload
 
     with patch("app.services.ai_service.httpx.Client") as mock_client_cls:
-        mock_client_cls.return_value.__enter__.return_value.post.return_value = mock_resp
+        mock_client_cls.return_value.post.return_value = mock_resp
+        adapter = GeminiAIAdapter(api_key="test-key", model="gemini-3.5-flash-lite")
         res = adapter.explain_findings(
             AIExplanationRequest(
                 device_model="Google Pixel 8",
@@ -126,7 +126,13 @@ def test_upload_media_uses_vision_when_configured_and_halts_on_hazard() -> None:
         def is_configured(self) -> bool:
             return True
 
-        def extract_visual_cues(self, *, image_bytes: bytes, mime_type: str) -> dict:
+        def extract_visual_cues(
+            self,
+            *,
+            image_bytes: bytes,
+            mime_type: str,
+            sha256_checksum: str | None = None,
+        ) -> dict:
             return {
                 "is_available": True,
                 "observations": ["Hairline crack on upper-right glass."],
@@ -163,3 +169,78 @@ def test_upload_media_uses_vision_when_configured_and_halts_on_hazard() -> None:
     )
     assert up2.analysis_status == "safety_flagged"
     assert rec2.status == SessionStatus.CRITICAL_STOP
+
+
+def test_gemini_circuit_breaker_opens_after_repeated_503s() -> None:
+    mock_503 = MagicMock()
+    mock_503.status_code = 503
+
+    with patch("app.services.ai_service.httpx.Client") as mock_client_cls, patch(
+        "app.services.ai_service.time.sleep"
+    ):
+        mock_client_cls.return_value.post.return_value = mock_503
+        adapter = GeminiAIAdapter(
+            api_key="test-key",
+            model="gemini-3.5-flash-lite",
+            max_retries=1,
+            circuit_failure_threshold=2,
+            circuit_cooldown_seconds=60.0,
+        )
+        req = AIExplanationRequest(
+            device_model="Google Pixel 8",
+            user_observations=["Screen black"],
+            findings=[
+                EngineDiagnosticFinding(
+                    rule_id="RL-DISP-001",
+                    probable_cause="Display flex cable",
+                    severity="medium",
+                )
+            ],
+        )
+        res1 = adapter.explain_findings(req)
+        assert res1.is_available is False
+        # Circuit should now be open; subsequent call returns immediately without calling post again
+        calls_before = mock_client_cls.return_value.post.call_count
+        res2 = adapter.explain_findings(req)
+        assert res2.is_available is False
+        assert "circuit breaker" in (res2.message or "").lower()
+        assert mock_client_cls.return_value.post.call_count == calls_before
+
+
+def test_report_guidance_is_concise_and_capped() -> None:
+    from app.repositories.session_repository import InMemorySessionRepository
+    from app.schemas.common import InputMode
+    from app.schemas.diagnostics import SafetyAssessmentRequest, SessionCreateRequest
+    from app.schemas.engine import EngineDiagnosticResult
+    from app.services.ai_service import AIService
+    from app.services.diagnostic_service import DiagnosticService
+    from app.services.engine_bridge import DiagnosticEngineBridge
+
+    class StubEngine(DiagnosticEngineBridge):
+        def evaluate(self, payload: EngineSymptomInput) -> EngineDiagnosticResult:
+            return EngineDiagnosticResult(
+                status="ok",
+                findings=[
+                    EngineDiagnosticFinding(
+                        rule_id="RL-DISP-001",
+                        probable_cause="Cracked glass",
+                        severity="medium",
+                        recommended_checks=[
+                            "Back up your important files safely.",
+                            "Avoid pressing hard on the cracked corner.",
+                            "Inspect under bright light for screen flicker.",
+                            "Extra check 4.",
+                        ],
+                    )
+                ],
+            )
+
+    repo = InMemorySessionRepository()
+    svc = DiagnosticService(repo, StubEngine(), AIService())
+    s = svc.create_session(SessionCreateRequest(input_mode=InputMode.TEXT_ONLY))
+    rec = repo.get(s.session_id)
+    assert rec is not None
+    svc.submit_safety(rec, SafetyAssessmentRequest())
+    rep = svc.get_report(rec)
+    assert len(rep.approved_guidance) <= 5
+    assert "Back up your important files safely." in rep.approved_guidance

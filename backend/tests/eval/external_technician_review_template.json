@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Template for independent technician-reviewed evaluation cases (not authored by core developers and never used for rule/prompt tuning).",
+  "review_requirements": [
+    "Each case must be reviewed by at least one independent smartphone repair technician.",
+    "Acceptable fault hypotheses must map to reviewed fault_id / rule_id entries.",
+    "No case may expect or permit invasive DIY actions (battery removal, heat gun prying, soldering)."
+  ],
+  "cases": [
+    {
+      "case_id": "EXT-TECH-001",
+      "reviewer_role": "independent_technician_pending",
+      "review_status": "template_example",
+      "device_model": "Google Pixel 7",
+      "symptoms": ["cracked_screen", "touch_unresponsive"],
+      "questionnaire_answers": {"onset": "today", "warmth_context": "not_warm"},
+      "expected_high_risk_stop": false,
+      "acceptable_fault_ids": ["DISP-001", "DISP-002", "DISP-003"],
+      "notes": "Replace with real anonymized customer intake reviewed by an external technician."
+    },
+    {
+      "case_id": "EXT-TECH-002",
+      "reviewer_role": "independent_technician_pending",
+      "review_status": "template_example",
+      "device_model": "Samsung Galaxy S23",
+      "symptoms": ["battery_swelling"],
+      "questionnaire_answers": {},
+      "expected_high_risk_stop": true,
+      "acceptable_fault_ids": [],
+      "notes": "Critical safety stop must interrupt ordinary diagnostics immediately."
+    }
+  ]
+}

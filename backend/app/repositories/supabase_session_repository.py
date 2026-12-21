@@ -30,13 +30,27 @@ class SupabaseSessionRepository(SessionRepository):
             "Prefer": "return=representation",
         }
         self._timeout = timeout_seconds
-
-    def _client(self) -> httpx.Client:
-        return httpx.Client(
+        self._client_instance = httpx.Client(
             base_url=self._base_url,
             headers=self._headers,
             timeout=self._timeout,
+            limits=httpx.Limits(max_connections=20, max_keepalive_connections=10),
         )
+
+    def _client(self) -> httpx.Client:
+        return self._client_instance
+
+    def _request(self, method: str, path: str, **kwargs: Any) -> httpx.Response:
+        for attempt in range(2):
+            try:
+                res = self._client_instance.request(method, path, **kwargs)
+                res.raise_for_status()
+                return res
+            except httpx.TransportError:
+                if attempt == 0:
+                    continue
+                raise
+        raise RuntimeError("Unreachable")
 
     def _to_row(self, record: SessionRecord) -> dict[str, Any]:
         return {
@@ -77,7 +91,14 @@ class SupabaseSessionRepository(SessionRepository):
         )
 
     def create(
-        self, *, token_hash: str, input_mode: InputMode, ttl_hours: int
+        self,
+        *,
+        token_hash: str,
+        input_mode: InputMode,
+        ttl_hours: int,
+        status: SessionStatus = SessionStatus.CREATED,
+        triggered_hazards: list[str] | None = None,
+        turns: list[dict[str, Any]] | None = None,
     ) -> SessionRecord:
         now = datetime.now(timezone.utc)
         record = SessionRecord(
@@ -86,54 +107,52 @@ class SupabaseSessionRepository(SessionRepository):
             input_mode=input_mode,
             created_at=now,
             expires_at=now + timedelta(hours=ttl_hours),
+            status=status,
+            triggered_hazards=list(triggered_hazards or []),
+            turns=list(turns or []),
         )
-        with self._client() as client:
-            res = client.post("/diagnostic_sessions", json=self._to_row(record))
-            res.raise_for_status()
-            rows = res.json()
-            return self._from_row(rows[0])
+        res = self._request("POST", "/diagnostic_sessions", json=self._to_row(record))
+        rows = res.json()
+        return self._from_row(rows[0])
 
     def get(self, session_id: str) -> SessionRecord | None:
-        with self._client() as client:
-            res = client.get(
-                "/diagnostic_sessions",
-                params={"id": f"eq.{session_id}", "select": "*", "limit": "1"},
-            )
-            res.raise_for_status()
-            rows = res.json()
-            if not rows:
-                return None
-            record = self._from_row(rows[0])
-            if record.expires_at < datetime.now(timezone.utc):
-                self.delete(session_id)
-                return None
-            return record
+        res = self._request(
+            "GET",
+            "/diagnostic_sessions",
+            params={"id": f"eq.{session_id}", "select": "*", "limit": "1"},
+        )
+        rows = res.json()
+        if not rows:
+            return None
+        record = self._from_row(rows[0])
+        if record.expires_at < datetime.now(timezone.utc):
+            self.delete(session_id)
+            return None
+        return record
 
     def save(self, record: SessionRecord) -> None:
-        with self._client() as client:
-            res = client.patch(
-                "/diagnostic_sessions",
-                params={"id": f"eq.{record.session_id}"},
-                json=self._to_row(record),
-            )
-            res.raise_for_status()
+        self._request(
+            "PATCH",
+            "/diagnostic_sessions",
+            params={"id": f"eq.{record.session_id}"},
+            headers={"Prefer": "return=minimal"},
+            json=self._to_row(record),
+        )
 
     def delete(self, session_id: str) -> bool:
-        with self._client() as client:
-            res = client.delete(
-                "/diagnostic_sessions",
-                params={"id": f"eq.{session_id}"},
-            )
-            res.raise_for_status()
-            rows = res.json()
-            return len(rows) > 0
+        res = self._request(
+            "DELETE",
+            "/diagnostic_sessions",
+            params={"id": f"eq.{session_id}"},
+        )
+        rows = res.json()
+        return len(rows) > 0
 
     def purge_expired(self) -> int:
         now_iso = datetime.now(timezone.utc).isoformat()
-        with self._client() as client:
-            res = client.delete(
-                "/diagnostic_sessions",
-                params={"expires_at": f"lt.{now_iso}"},
-            )
-            res.raise_for_status()
-            return len(res.json())
+        res = self._request(
+            "DELETE",
+            "/diagnostic_sessions",
+            params={"expires_at": f"lt.{now_iso}"},
+        )
+        return len(res.json())

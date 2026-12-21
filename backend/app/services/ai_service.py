@@ -11,7 +11,9 @@ Design guarantees:
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
+import time
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from threading import Lock
@@ -69,27 +71,54 @@ class UnavailableAIAdapter(AIAdapter):
 
 
 class GeminiAIAdapter(AIAdapter):
-    """Official Gemini GenerateContent REST adapter using httpx."""
+    """Official Gemini GenerateContent REST adapter using persistent httpx pooling."""
 
     def __init__(
         self,
         *,
         api_key: str,
         model: str,
-        timeout_seconds: float = 10.0,
+        timeout_seconds: float = 8.0,
         max_retries: int = 1,
         max_calls_per_process: int = 500,
+        circuit_failure_threshold: int = 3,
+        circuit_cooldown_seconds: float = 30.0,
     ) -> None:
         self._api_key = api_key
         self._model = model
         self._timeout = timeout_seconds
         self._max_retries = max_retries
         self._max_calls = max_calls_per_process
+        self._circuit_threshold = circuit_failure_threshold
+        self._circuit_cooldown = circuit_cooldown_seconds
+        self._consecutive_failures = 0
+        self._circuit_open_until = 0.0
         self._call_count = 0
         self._lock = Lock()
+        self._explanation_cache: dict[tuple[Any, ...], AIExplanationResult] = {}
+        self._vision_cache: dict[str, dict[str, Any]] = {}
+        self._http_client = httpx.Client(
+            timeout=self._timeout,
+            limits=httpx.Limits(max_connections=20, max_keepalive_connections=10),
+        )
 
     def is_configured(self) -> bool:
         return bool(self._api_key and self._model)
+
+    def _is_circuit_open(self) -> bool:
+        with self._lock:
+            return time.monotonic() < self._circuit_open_until
+
+    def _record_success(self) -> None:
+        with self._lock:
+            self._consecutive_failures = 0
+            self._circuit_open_until = 0.0
+
+    def _record_failure(self) -> None:
+        with self._lock:
+            self._consecutive_failures += 1
+            if self._consecutive_failures >= self._circuit_threshold:
+                self._circuit_open_until = time.monotonic() + self._circuit_cooldown
 
     def _consume_budget(self) -> bool:
         with self._lock:
@@ -99,19 +128,29 @@ class GeminiAIAdapter(AIAdapter):
             return True
 
     def _build_prompt(self, req: AIExplanationRequest) -> str:
+        compact_findings = [
+            {
+                "rule_id": f.rule_id,
+                "probable_cause": f.probable_cause,
+                "severity": f.severity,
+                "recommended_checks": f.recommended_checks[:3],
+            }
+            for f in req.findings[:3]
+        ]
         payload = {
             "device_model": req.device_model,
-            "user_observations": req.user_observations,
-            "rule_engine_findings": [f.model_dump() for f in req.findings],
+            "user_observations": req.user_observations[:6],
+            "rule_engine_findings": compact_findings,
             "image_note": req.image_description or "",
         }
         return (
             "You are RepairLens, a safety-first smartphone diagnostic assistant.\n"
-            "Explain ONLY the provided rule-engine findings in calm, plain language.\n"
+            "Explain ONLY the provided rule-engine findings in calm, plain language (2-3 sentences).\n"
             "STRICT RULES:\n"
             "1. Do NOT invent new faults, sources, repair costs, or accuracy percentages.\n"
             "2. Do NOT suggest opening sealed devices, removing batteries, heat guns, or soldering.\n"
-            "3. Respond ONLY with valid JSON matching keys: "
+            "3. Provide at most 3 concise safe_next_steps.\n"
+            "4. Respond ONLY with valid JSON matching keys: "
             '{"plain_language_summary": string, "missing_information": [string], "safe_next_steps": [string]}.\n'
             f"INPUT:\n{json.dumps(payload, ensure_ascii=False)}"
         )
@@ -119,6 +158,26 @@ class GeminiAIAdapter(AIAdapter):
     def explain_findings(self, req: AIExplanationRequest) -> AIExplanationResult:
         if not self.is_configured():
             return UnavailableAIAdapter().explain_findings(req)
+
+        cache_key = (
+            req.device_model,
+            tuple(req.user_observations),
+            tuple((f.rule_id, f.probable_cause) for f in req.findings),
+            req.image_description or "",
+        )
+        with self._lock:
+            cached = self._explanation_cache.get(cache_key)
+        if cached is not None:
+            return cached
+
+        if self._is_circuit_open():
+            return AIExplanationResult(
+                is_available=False,
+                provider="gemini",
+                model=self._model,
+                message="AI provider circuit breaker open; showing validated rule-based report.",
+            )
+
         if not self._consume_budget():
             return AIExplanationResult(
                 is_available=False,
@@ -133,16 +192,23 @@ class GeminiAIAdapter(AIAdapter):
             "generationConfig": {
                 "responseMimeType": "application/json",
                 "temperature": 0.2,
+                "maxOutputTokens": 300,
             },
         }
         headers = {"x-goog-api-key": self._api_key, "Content-Type": "application/json"}
 
-        for _ in range(self._max_retries + 1):
+        for attempt in range(self._max_retries + 1):
             try:
-                with httpx.Client(timeout=self._timeout) as client:
-                    res = client.post(url, headers=headers, json=body)
+                res = self._http_client.post(url, headers=headers, json=body)
+                if res.status_code in (429, 502, 503, 504):
+                    self._record_failure()
+                    if attempt < self._max_retries:
+                        time.sleep(0.35 * (attempt + 1))
+                        continue
+                    break
                 if res.status_code != 200:
-                    continue
+                    self._record_failure()
+                    break
                 data = res.json()
                 text = (
                     data.get("candidates", [{}])[0]
@@ -152,20 +218,29 @@ class GeminiAIAdapter(AIAdapter):
                 )
                 parsed = json.loads(text)
                 raw_steps = parsed.get("safe_next_steps") or []
-                return AIExplanationResult(
+                result = AIExplanationResult(
                     is_available=True,
                     provider="gemini",
                     model=self._model,
                     plain_language_summary=str(parsed.get("plain_language_summary", "")).strip(),
                     missing_information=[
                         str(x) for x in (parsed.get("missing_information") or []) if str(x).strip()
-                    ],
+                    ][:3],
                     safe_next_steps=filter_approved_actions(
                         [str(x) for x in raw_steps if str(x).strip()]
-                    ),
+                    )[:3],
                 )
+                self._record_success()
+                with self._lock:
+                    if len(self._explanation_cache) >= 256:
+                        self._explanation_cache.clear()
+                    self._explanation_cache[cache_key] = result
+                return result
             except (httpx.HTTPError, json.JSONDecodeError, KeyError, IndexError, TypeError):
-                continue
+                self._record_failure()
+                if attempt < self._max_retries:
+                    time.sleep(0.35 * (attempt + 1))
+                    continue
 
         return AIExplanationResult(
             is_available=False,
@@ -194,7 +269,7 @@ class AIService:
         return self._adapter.explain_findings(req)
 
     def extract_visual_cues(
-        self, *, image_bytes: bytes, mime_type: str
+        self, *, image_bytes: bytes, mime_type: str, sha256_checksum: str | None = None
     ) -> dict[str, Any]:
         """Extract strictly observable exterior cues via Gemini multimodal vision."""
         if not self.is_configured():
@@ -203,6 +278,19 @@ class AIService:
                 "observations": [],
                 "message": "Multimodal AI vision is not configured.",
             }
+        digest = sha256_checksum or hashlib.sha256(image_bytes).hexdigest()
+        if isinstance(self._adapter, GeminiAIAdapter):
+            with self._adapter._lock:
+                cached = self._adapter._vision_cache.get(digest)
+            if cached is not None:
+                return dict(cached)
+            if self._adapter._is_circuit_open():
+                return {
+                    "is_available": False,
+                    "observations": [],
+                    "message": "Vision provider circuit breaker open; photo kept locally without analysis.",
+                }
+
         b64 = base64.b64encode(image_bytes).decode("ascii")
         url = (
             f"https://generativelanguage.googleapis.com/v1beta/models/"
@@ -225,13 +313,23 @@ class AIService:
                     ]
                 }
             ],
-            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1},
+            "generationConfig": {
+                "responseMimeType": "application/json",
+                "temperature": 0.1,
+                "maxOutputTokens": 200,
+            },
         }
         headers = {"x-goog-api-key": self._api_key, "Content-Type": "application/json"}
+        http_client = (
+            self._adapter._http_client
+            if isinstance(self._adapter, GeminiAIAdapter)
+            else httpx.Client(timeout=10.0)
+        )
         try:
-            with httpx.Client(timeout=12.0) as client:
-                res = client.post(url, headers=headers, json=body)
+            res = http_client.post(url, headers=headers, json=body)
             if res.status_code != 200:
+                if isinstance(self._adapter, GeminiAIAdapter):
+                    self._adapter._record_failure()
                 return {
                     "is_available": False,
                     "observations": [],
@@ -245,12 +343,21 @@ class AIService:
                 .get("text", "")
             )
             parsed = json.loads(text)
-            return {
+            result = {
                 "is_available": True,
-                "observations": [str(x) for x in (parsed.get("observations") or [])],
+                "observations": [str(x) for x in (parsed.get("observations") or [])][:4],
                 "safety_concern": bool(parsed.get("safety_concern", False)),
             }
+            if isinstance(self._adapter, GeminiAIAdapter):
+                self._adapter._record_success()
+                with self._adapter._lock:
+                    if len(self._adapter._vision_cache) >= 128:
+                        self._adapter._vision_cache.clear()
+                    self._adapter._vision_cache[digest] = dict(result)
+            return result
         except (httpx.HTTPError, json.JSONDecodeError, KeyError, IndexError, TypeError):
+            if isinstance(self._adapter, GeminiAIAdapter):
+                self._adapter._record_failure()
             return {
                 "is_available": False,
                 "observations": [],

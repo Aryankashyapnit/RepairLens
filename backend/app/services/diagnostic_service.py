@@ -79,13 +79,11 @@ class DiagnosticService:
 
     def create_session(self, req: SessionCreateRequest) -> SessionCreateResponse:
         token = generate_session_token()
-        record = self._repo.create(
-            token_hash=hash_token(token),
-            input_mode=req.input_mode,
-            ttl_hours=settings.session_ttl_hours,
-        )
+        initial_turns: list[dict[str, object]] = []
+        initial_hazards: list[str] = []
+        initial_status = SessionStatus.CREATED
         if req.initial_prompt:
-            record.turns.append(
+            initial_turns.append(
                 {
                     "turn_index": 0,
                     "role": "user",
@@ -94,8 +92,17 @@ class DiagnosticService:
             )
             hazards = scan_text_for_hazards(req.initial_prompt)
             if hazards:
-                self._halt_for_safety(record, hazards)
-            self._repo.save(record)
+                initial_hazards = list(dict.fromkeys(hazards))
+                initial_status = SessionStatus.CRITICAL_STOP
+
+        record = self._repo.create(
+            token_hash=hash_token(token),
+            input_mode=req.input_mode,
+            ttl_hours=settings.session_ttl_hours,
+            status=initial_status,
+            triggered_hazards=initial_hazards,
+            turns=initial_turns,
+        )
 
         return SessionCreateResponse(
             session_id=record.session_id,
@@ -248,6 +255,7 @@ class DiagnosticService:
         vision = self._ai.extract_visual_cues(
             image_bytes=data,
             mime_type=validated.content_type,
+            sha256_checksum=validated.sha256_checksum,
         )
         obs = [str(o).strip() for o in vision.get("observations", []) if str(o).strip()]
         for item in obs:
@@ -410,12 +418,24 @@ class DiagnosticService:
             if engine_result.status == "ok"
             else SessionStatus.SERVICE_UNAVAILABLE
         )
-        record.status = status_value
-        self._repo.save(record)
+        if record.status != status_value:
+            record.status = status_value
+            self._repo.save(record)
 
-        guidance = filter_approved_actions(APPROVED_SAFE_GUIDANCE)
+        # Build concise, relevant, deduplicated guidance (capped at 5 steps).
+        guidance: list[str] = []
+        for finding in filtered_findings:
+            for check in finding.recommended_checks:
+                if check not in guidance:
+                    guidance.append(check)
+                if len(guidance) >= 3:
+                    break
+            if len(guidance) >= 3:
+                break
+
         ai_summary: str | None = None
         ai_missing: list[str] = []
+        service_notice = engine_result.message
         if engine_result.status == "ok" and filtered_findings and self._ai.is_configured():
             ai_res = self._ai.explain_findings(
                 AIExplanationRequest(
@@ -428,8 +448,16 @@ class DiagnosticService:
                 ai_summary = ai_res.plain_language_summary or None
                 ai_missing = ai_res.missing_information
                 for step in ai_res.safe_next_steps:
-                    if step not in guidance:
+                    if step not in guidance and len(guidance) < 5:
                         guidance.append(step)
+            elif not service_notice and ai_res.message:
+                service_notice = ai_res.message
+
+        for fallback_step in filter_approved_actions(APPROVED_SAFE_GUIDANCE):
+            if len(guidance) >= 5:
+                break
+            if fallback_step not in guidance:
+                guidance.append(fallback_step)
 
         return DiagnosticReportResponse(
             report_id=str(uuid4()),
@@ -442,10 +470,10 @@ class DiagnosticService:
             safety_check_passed=record.safety_check_passed,
             confirmed_observations=list(record.observations),
             possible_causes=filtered_findings,
-            approved_guidance=guidance,
+            approved_guidance=guidance[:5],
             professional_referral=PROFESSIONAL_REFERRAL_MESSAGE,
             engine_status=engine_result.status,
-            service_notice=engine_result.message,
+            service_notice=service_notice,
             ai_summary=ai_summary,
             ai_missing_information=ai_missing,
         )
