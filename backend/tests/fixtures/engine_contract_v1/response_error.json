@@ -1,0 +1,6 @@
+{
+  "contract_version": "1.0.0",
+  "status": "error",
+  "findings": [],
+  "message": "Failed to execute or parse output from diagnostic engine."
+}

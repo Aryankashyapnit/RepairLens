@@ -1,0 +1,12 @@
+{
+  "contract_version": "1.0.0",
+  "device_model": "Google Pixel 8",
+  "symptoms": [
+    "rapid_battery_drain",
+    "unusually_warm"
+  ],
+  "questionnaire_answers": {
+    "onset": "past_week",
+    "warmth_context": "charging_only"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "contract_version": "1.0.0",
+  "status": "ok",
+  "findings": [
+    {
+      "rule_id": "RL-BATT-001",
+      "probable_cause": "Elevated background power draw or aging lithium-ion cell",
+      "severity": "medium",
+      "recommended_checks": [
+        "Inspect battery usage breakdown in system settings.",
+        "Test charging with a certified cable and adapter."
+      ]
+    }
+  ],
+  "message": null
+}
