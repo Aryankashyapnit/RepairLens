@@ -2,6 +2,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/history/data/history_repository.dart';
+import 'config/app_config.dart';
+import 'network/api_client.dart';
 import 'network/dio_client.dart';
 import 'services/diagnostic_engine_client.dart';
 import 'services/diagnostic_repository.dart';
@@ -19,7 +21,17 @@ final secureStorageProvider = Provider<SecureStorageService>(
   (ref) => SecureStorageService(),
 );
 
-final dioProvider = Provider<Dio>((ref) => createRepairLensDio());
+final dioProvider = Provider<Dio>(
+  (ref) => createRepairLensDio(baseUrl: AppConfig.apiBaseUrl),
+);
+
+final apiClientProvider = Provider<RepairLensApiClient>(
+  (ref) => RepairLensApiClient(dio: ref.watch(dioProvider)),
+);
+
+final backendHealthProvider = FutureProvider<BackendHealth>(
+  (ref) => ref.watch(apiClientProvider).checkHealth(),
+);
 
 final diagnosticEngineClientProvider = Provider<DiagnosticEngineClient>(
   (ref) => const UnavailableDiagnosticEngineClient(),

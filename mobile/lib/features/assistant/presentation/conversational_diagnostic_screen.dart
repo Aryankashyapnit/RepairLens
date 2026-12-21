@@ -45,6 +45,9 @@ class _ConversationalDiagnosticScreenState
     super.initState();
     final state = ref.read(diagnosticControllerProvider);
     _safetyConfirmed = state.safetyCheckPassed;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(diagnosticControllerProvider.notifier).ensureRemoteSession();
+    });
   }
 
   @override
@@ -72,13 +75,14 @@ class _ConversationalDiagnosticScreenState
       notifier.setHazardAnswer(h.id, SafetyHazardAnswer.no);
     }
     setState(() => _safetyConfirmed = true);
+    notifier.syncSafetyToBackend();
     _scrollToBottom();
   }
 
   void _triggerSafetyStop() {
-    ref
-        .read(diagnosticControllerProvider.notifier)
-        .setHazardAnswer('battery_swelling', SafetyHazardAnswer.yes);
+    final notifier = ref.read(diagnosticControllerProvider.notifier);
+    notifier.setHazardAnswer('battery_swelling', SafetyHazardAnswer.yes);
+    notifier.syncSafetyToBackend();
     context.go('/safety/critical');
   }
 
@@ -100,6 +104,7 @@ class _ConversationalDiagnosticScreenState
       _unknownDevice = isUnknown;
       _deviceConfirmed = true;
     });
+    notifier.syncDeviceAndSymptomsToBackend();
     _scrollToBottom();
   }
 
@@ -181,8 +186,13 @@ class _ConversationalDiagnosticScreenState
       triggersCritical: triggersCritical,
       hazardLabel: displayLabel,
     );
+    await notifier.syncTurnToBackend(
+      message: displayLabel,
+      questionId: question.id,
+      selectedOptionId: optionId,
+    );
     if (triggersCritical) {
-      context.go('/safety/critical');
+      if (mounted) context.go('/safety/critical');
       return;
     }
     final state = ref.read(diagnosticControllerProvider);
