@@ -1,0 +1,15 @@
+name: Documentation Issue
+description: Suggest improvements or fixes to RepairLens docs.
+labels: ["documentation"]
+body:
+  - type: input
+    id: file
+    attributes:
+      label: Document Path
+      placeholder: e.g., docs/API_REFERENCE.md
+  - type: textarea
+    id: details
+    attributes:
+      label: What Needs Updating?
+    validations:
+      required: true

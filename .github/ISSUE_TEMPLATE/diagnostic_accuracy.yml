@@ -1,0 +1,25 @@
+name: Diagnostic Accuracy Issue
+description: Report an incorrect, misleading, or missing fault hypothesis or rule mapping.
+labels: ["diagnostic-engine", "testing"]
+body:
+  - type: input
+    id: rule_id
+    attributes:
+      label: Rule ID / Symptom Key
+      placeholder: e.g., BAT-001 / rapid_battery_drain
+  - type: textarea
+    id: observations
+    attributes:
+      label: User Observations & Device Model
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What Was Incorrect or Missing?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Verified Source / Technical Reference

@@ -1,0 +1,28 @@
+name: Feature Request
+description: Propose a new capability or enhancement for RepairLens.
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Primary Area
+      options: [mobile, backend, diagnostic-engine, ai, ui-ux, database]
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Motivation
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety / Privacy Impact
+      placeholder: Does this affect mandatory safety gating, photos, or user data?

@@ -1,0 +1,24 @@
+name: Safety Issue (Critical)
+description: Report any bypassed hazard gate or unsafe DIY repair suggestion.
+labels: ["safety-critical", "security"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Highest priority.** Do not include personal data or secrets."
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Hazard Severity
+      options: [Critical — thermal/battery/fire risk, High — unsafe DIY instruction, Medium — confusing safety wording]
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Exact Screen / Endpoint / Rule & Reproduction Steps
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Recommended Safe Mitigation
