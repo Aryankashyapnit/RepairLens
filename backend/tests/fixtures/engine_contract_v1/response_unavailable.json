@@ -1,0 +1,6 @@
+{
+  "contract_version": "1.0.0",
+  "status": "unavailable",
+  "findings": [],
+  "message": "C++ diagnostic engine is not connected in this environment."
+}
