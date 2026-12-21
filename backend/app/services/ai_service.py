@@ -10,6 +10,7 @@ Design guarantees:
 
 from __future__ import annotations
 
+import base64
 import json
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
@@ -191,3 +192,64 @@ class AIService:
 
     def explain_findings(self, req: AIExplanationRequest) -> AIExplanationResult:
         return self._adapter.explain_findings(req)
+
+    def extract_visual_cues(
+        self, *, image_bytes: bytes, mime_type: str
+    ) -> dict[str, Any]:
+        """Extract strictly observable exterior cues via Gemini multimodal vision."""
+        if not self.is_configured():
+            return {
+                "is_available": False,
+                "observations": [],
+                "message": "Multimodal AI vision is not configured.",
+            }
+        b64 = base64.b64encode(image_bytes).decode("ascii")
+        url = (
+            f"https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{self._model}:generateContent"
+        )
+        prompt = (
+            "Describe ONLY visible exterior smartphone conditions in this image. "
+            "Do NOT diagnose hidden internal faults, invent percentages, or suggest opening the phone. "
+            'Respond ONLY with JSON: {"observations": [string], "safety_concern": boolean}.'
+        )
+        body = {
+            "contents": [
+                {
+                    "parts": [
+                        {"text": prompt},
+                        {"inline_data": {"mime_type": mime_type, "data": b64}},
+                    ]
+                }
+            ],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1},
+        }
+        headers = {"x-goog-api-key": self._api_key, "Content-Type": "application/json"}
+        try:
+            with httpx.Client(timeout=12.0) as client:
+                res = client.post(url, headers=headers, json=body)
+            if res.status_code != 200:
+                return {
+                    "is_available": False,
+                    "observations": [],
+                    "message": f"Vision provider returned HTTP {res.status_code}.",
+                }
+            data = res.json()
+            text = (
+                data.get("candidates", [{}])[0]
+                .get("content", {})
+                .get("parts", [{}])[0]
+                .get("text", "")
+            )
+            parsed = json.loads(text)
+            return {
+                "is_available": True,
+                "observations": [str(x) for x in (parsed.get("observations") or [])],
+                "safety_concern": bool(parsed.get("safety_concern", False)),
+            }
+        except (httpx.HTTPError, json.JSONDecodeError, KeyError, IndexError, TypeError):
+            return {
+                "is_available": False,
+                "observations": [],
+                "message": "Vision provider unavailable; photo kept locally without analysis.",
+            }

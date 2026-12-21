@@ -360,6 +360,7 @@ class RepairLensApiClient {
             )
             .toList(),
         serviceNotice: data['service_notice'] as String?,
+        userNotes: (data['ai_summary'] as String?) ?? '',
       );
     } on DioException catch (e) {
       throw _mapError(e);

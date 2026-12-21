@@ -84,6 +84,30 @@ std::string expandSynonyms(const std::string& combined) {
     if (combined.find("exterior_damage") != std::string::npos) extra += " cracked glass shatter exterior damage ";
     if (combined.find("while_idle") != std::string::npos) extra += " overheating while idle ";
     if (combined.find("bootloop") != std::string::npos) extra += " boot loop restart stuck ";
+    if (combined.find("touchscreen") != std::string::npos || combined.find("phantom") != std::string::npos ||
+        combined.find("erratic") != std::string::npos) extra += " ghost touch erratic tapping ";
+    if (combined.find("lagging") != std::string::npos || combined.find("stuttering") != std::string::npos ||
+        combined.find("freezing") != std::string::npos || combined.find("storage") != std::string::npos) {
+        extra += " slow lag freeze performance storage crash ";
+    }
+    if (combined.find("wifi") != std::string::npos || combined.find("wi-fi") != std::string::npos) {
+        extra += " wifi network signal connection disconnect ";
+    }
+    if (combined.find("turns off") != std::string::npos || combined.find("shuts down") != std::string::npos) {
+        extra += " unexpected shutdown percent battery ";
+    }
+    if (combined.find("pauses charging") != std::string::npos || combined.find("80 percent") != std::string::npos) {
+        extra += " charging stops 80 optimized battery ";
+    }
+    if (combined.find("zero response") != std::string::npos || combined.find("no battery icon") != std::string::npos) {
+        extra += " completely dead charging icon plugged ";
+    }
+    if (combined.find("speaker stops") != std::string::npos || combined.find("volume glitch") != std::string::npos) {
+        extra += " speaker audio silent sound ";
+    }
+    if (combined.find("overnight") != std::string::npos && combined.find("battery") != std::string::npos) {
+        extra += " rapid drain idle ";
+    }
     return combined + extra;
 }
 
@@ -228,6 +252,35 @@ DiagnosticResult DiagnosticEngine::evaluate(const SymptomInput& input, size_t to
     });
 
     if (ranked.size() > top_k) ranked.resize(top_k);
+
+    // Defense in depth: if the top-ranked match is marked mandatory_safety_stop,
+    // escalate immediately to RL-SAFETY-STOP even if phrasing bypassed SafetyClassifier.
+    if (!ranked.empty() &&
+        (ranked.front().record->mandatory_safety_stop || ranked.front().record->risk_tier >= 3)) {
+        const auto& rf = ranked.front();
+        result.status = "ok";
+        result.safety_stop_triggered = true;
+        result.triggered_hazards.push_back(rf.record->category);
+        result.message =
+            "MANDATORY SAFETY STOP: Unplug from power and turn off if safe. "
+            "Place on a non-flammable surface away from heat or bedding. "
+            "Do not open, press, puncture, or charge this device. "
+            "Consult a certified technician immediately.";
+
+        DiagnosticFinding stop_finding;
+        stop_finding.rule_id = "RL-SAFETY-STOP";
+        stop_finding.probable_cause = rf.record->category;
+        stop_finding.severity = "high";
+        stop_finding.risk_tier = 3;
+        stop_finding.mandatory_safety_stop = true;
+        stop_finding.recommended_checks = {
+            "Unplug the phone from power and turn it off if safe to do so.",
+            "Place on a non-flammable surface away from heat or bedding.",
+            "Do not open, press, puncture, or charge this device."
+        };
+        result.findings.push_back(std::move(stop_finding));
+        return result;
+    }
 
     result.status = "ok";
     for (const auto& rf : ranked) {

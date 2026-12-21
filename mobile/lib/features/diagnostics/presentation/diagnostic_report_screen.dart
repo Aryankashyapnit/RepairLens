@@ -143,6 +143,19 @@ class DiagnosticReportScreen extends ConsumerWidget {
                               ),
                       ),
                       const SizedBox(height: AppSpacing.md),
+                      if (report.userNotes.trim().isNotEmpty) ...[
+                        _SummaryCard(
+                          title: 'Plain-Language Summary',
+                          chipLabel: 'AI Explanation',
+                          chipKind: StatusChipKind.confirmed,
+                          icon: LucideIcons.sparkles,
+                          child: Text(
+                            report.userNotes.trim(),
+                            style: Theme.of(context).textTheme.bodyMedium,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                      ],
                       _SummaryCard(
                         title: 'Reviewed Safe Guidance',
                         chipLabel: 'Non-invasive',

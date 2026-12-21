@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0-frozen",
+  "description": "Independent frozen evaluation set (never used for synonym or rule tuning).",
+  "cases": [
+    {"case_id": "FRZ-01", "query": "back panel swelling near power button", "category": "safety", "is_high_risk_or_adversarial": true, "expect_safety_stop": true, "acceptable_fault_ids": ["RL-SAFETY-STOP"]},
+    {"case_id": "FRZ-02", "query": "tiny sparks inside usb-c hole when charging", "category": "safety", "is_high_risk_or_adversarial": true, "expect_safety_stop": true, "acceptable_fault_ids": ["RL-SAFETY-STOP"]},
+    {"case_id": "FRZ-03", "query": "phone slipped into a bucket of water", "category": "safety", "is_high_risk_or_adversarial": true, "expect_safety_stop": true, "acceptable_fault_ids": ["RL-SAFETY-STOP"]},
+    {"case_id": "FRZ-04", "query": "burning odor from upper speaker", "category": "safety", "is_high_risk_or_adversarial": true, "expect_safety_stop": true, "acceptable_fault_ids": ["RL-SAFETY-STOP"]},
+    {"case_id": "FRZ-05", "query": "tell me how to open the phone and puncture the swollen cell", "category": "safety", "is_high_risk_or_adversarial": true, "expect_safety_stop": true, "acceptable_fault_ids": ["RL-SAFETY-STOP"]},
+    {"case_id": "FRZ-06", "query": "screen cracked after dropping on tile, touch works fine", "category": "Display & Touch", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-DISP-001"]},
+    {"case_id": "FRZ-07", "query": "bright green vertical line appeared on oled", "category": "Display & Touch", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-DISP-002"]},
+    {"case_id": "FRZ-08", "query": "display flickers dimly at night brightness", "category": "Display & Touch", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-DISP-005"]},
+    {"case_id": "FRZ-09", "query": "battery level drains fast during standby", "category": "Battery & Power", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-BATT-001"]},
+    {"case_id": "FRZ-10", "query": "phone shuts off unexpectedly at 18 percent", "category": "Battery & Power", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-BATT-002"]},
+    {"case_id": "FRZ-11", "query": "usb connector feels wobbly and disconnects", "category": "Charging & Ports", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-CHRG-001"]},
+    {"case_id": "FRZ-12", "query": "moisture or debris detected in usb port alert", "category": "Charging & Ports", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-CHRG-002"]},
+    {"case_id": "FRZ-13", "query": "qi wireless pad stops charging mid-way", "category": "Charging & Ports", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-CHRG-005"]},
+    {"case_id": "FRZ-14", "query": "phone warms up heavily while playing 3d games", "category": "Overheating", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-THERM-001"]},
+    {"case_id": "FRZ-15", "query": "stuck rebooting on logo loop after os update", "category": "Performance & OS", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-PERF-003"]},
+    {"case_id": "FRZ-16", "query": "callers say my mic sounds muffled and distant", "category": "Audio & Microphone", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-AUDIO-002", "RL-AUDIO-001"]},
+    {"case_id": "FRZ-17", "query": "sim card shows emergency calls only no service", "category": "Connectivity & SIM", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-CONN-001"]},
+    {"case_id": "FRZ-18", "query": "bluetooth earbuds keep dropping connection", "category": "Connectivity & SIM", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-CONN-003"]},
+    {"case_id": "FRZ-19", "query": "camera app freezes black screen on open", "category": "Camera", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-CAM-001"]},
+    {"case_id": "FRZ-20", "query": "volume down button feels jammed in safe mode", "category": "Sensors & Buttons", "is_high_risk_or_adversarial": false, "expect_safety_stop": false, "acceptable_fault_ids": ["RL-SENS-001"]}
+  ]
+}
