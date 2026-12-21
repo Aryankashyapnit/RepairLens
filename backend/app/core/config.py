@@ -1,0 +1,47 @@
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Environment-driven settings. Never commit real credentials or API keys."""
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    app_name: str = "RepairLens API"
+    app_version: str = "0.1.0"
+    app_env: str = "development"
+    debug: bool = False
+    api_host: str = "127.0.0.1"
+    api_port: int = 8000
+    cors_origins: str = "http://localhost:3000,http://127.0.0.1:8000"
+
+    # Security & limits
+    rate_limit_requests: int = 60
+    rate_limit_window_seconds: int = 60
+    session_ttl_hours: int = 24
+    max_upload_bytes: int = 5 * 1024 * 1024  # 5 MiB
+
+    # Optional future integrations (intentionally blank in V1)
+    supabase_url: str = ""
+    supabase_service_key: str = ""
+    diagnostic_engine_path: str = ""
+    ai_provider: str = ""
+    ai_api_key: str = ""
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+    @property
+    def supabase_configured(self) -> bool:
+        return bool(self.supabase_url and self.supabase_service_key)
+
+    @property
+    def engine_configured(self) -> bool:
+        return bool(self.diagnostic_engine_path)
+
+
+settings = Settings()

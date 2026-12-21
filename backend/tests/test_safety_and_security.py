@@ -1,0 +1,107 @@
+from fastapi.testclient import TestClient
+
+from app.core.rate_limit import InMemoryRateLimiter
+from app.main import create_app
+from app.services.safety_service import filter_approved_actions, scan_text_for_hazards
+from tests.conftest import create_session
+
+VALID_JPEG = b"\xff\xd8\xff\xe0" + b"\x00" * 32
+
+
+def test_session_auth_blocks_missing_and_cross_session_tokens(
+    client: TestClient,
+) -> None:
+    session_a, _ = create_session(client)
+    _, headers_b = create_session(client)
+
+    missing = client.get(f"/api/v1/sessions/{session_a}/report")
+    assert missing.status_code == 401
+
+    wrong = client.get(f"/api/v1/sessions/{session_a}/report", headers=headers_b)
+    assert wrong.status_code == 401
+
+
+def test_critical_hazard_interrupts_safety_and_blocks_downstream(
+    client: TestClient,
+) -> None:
+    session_id, headers = create_session(client)
+    res = client.post(
+        f"/api/v1/sessions/{session_id}/safety",
+        json={"battery_swelling": True},
+        headers=headers,
+    )
+    assert res.status_code == 200
+    assert res.json()["status"] == "critical_stop"
+    assert res.json()["safety_check_passed"] is False
+    assert res.json()["next_step"] == "critical_stop"
+    assert len(res.json()["emergency_steps"]) >= 3
+
+    blocked = client.post(
+        f"/api/v1/sessions/{session_id}/symptoms",
+        json={"symptom_ids": ["rapid_battery_drain"]},
+        headers=headers,
+    )
+    assert blocked.status_code == 409
+    assert blocked.json()["error"]["code"] == "critical_safety_stop"
+
+
+def test_free_text_hazard_in_turn_triggers_critical_stop(client: TestClient) -> None:
+    session_id, headers = create_session(client)
+    client.post(f"/api/v1/sessions/{session_id}/safety", json={}, headers=headers)
+    turn = client.post(
+        f"/api/v1/sessions/{session_id}/turns",
+        json={"message": "Actually there is smoke coming out of the phone"},
+        headers=headers,
+    )
+    assert turn.status_code == 200
+    assert turn.json()["status"] == "critical_stop"
+    assert turn.json()["triggered_hazards"]
+
+
+def test_media_upload_requires_consent_and_valid_magic_bytes(
+    client: TestClient,
+) -> None:
+    session_id, headers = create_session(client)
+    client.post(f"/api/v1/sessions/{session_id}/safety", json={}, headers=headers)
+
+    no_consent = client.post(
+        f"/api/v1/sessions/{session_id}/media",
+        files={"file": ("photo.jpg", VALID_JPEG, "image/jpeg")},
+        data={"consent_confirmed": "false"},
+        headers=headers,
+    )
+    assert no_consent.status_code == 422
+    assert no_consent.json()["error"]["code"] == "consent_required"
+
+    spoofed = client.post(
+        f"/api/v1/sessions/{session_id}/media",
+        files={"file": ("evil.jpg", b"not-a-real-jpeg", "image/jpeg")},
+        data={"consent_confirmed": "true"},
+        headers=headers,
+    )
+    assert spoofed.status_code == 422
+    assert spoofed.json()["error"]["code"] == "invalid_image_signature"
+
+
+def test_rate_limiter_returns_429() -> None:
+    app = create_app(rate_limiter=InMemoryRateLimiter(max_requests=2, window_seconds=60))
+    limited_client = TestClient(app)
+    assert limited_client.get("/").status_code == 200
+    assert limited_client.get("/").status_code == 200
+    assert limited_client.get("/").status_code == 429
+
+
+def test_approved_action_filter_strips_unsafe_diy_instructions() -> None:
+    actions = [
+        "Back up your data before visiting a technician.",
+        "Use a heat gun to pry open the back cover and remove the battery.",
+        "Test with a certified charging cable.",
+    ]
+    filtered = filter_approved_actions(actions)
+    assert len(filtered) == 2
+    assert all("pry open" not in item.lower() for item in filtered)
+
+
+def test_scan_text_for_hazards_detects_swelling_and_water() -> None:
+    hits = scan_text_for_hazards("My screen has lifted and it was dropped in water.")
+    assert "Recent liquid exposure" in hits

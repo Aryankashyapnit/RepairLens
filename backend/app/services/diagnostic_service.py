@@ -1,0 +1,389 @@
+"""Application service orchestrating RepairLens V1 conversational diagnostic flow."""
+
+from datetime import datetime, timezone
+from uuid import uuid4
+
+from app.core.config import settings
+from app.core.errors import NotFoundError, SafetyStopError
+from app.core.security import generate_session_token, hash_token
+from app.repositories.session_repository import SessionRecord, SessionRepository
+from app.schemas.common import SessionStatus
+from app.schemas.diagnostics import (
+    ConversationTurnRequest,
+    ConversationTurnResponse,
+    DeleteSessionResponse,
+    DeviceIdentificationRequest,
+    DeviceIdentificationResponse,
+    DiagnosticReportResponse,
+    FeedbackRequest,
+    FeedbackResponse,
+    MediaUploadResponse,
+    SafetyAssessmentRequest,
+    SafetyAssessmentResponse,
+    SessionCreateRequest,
+    SessionCreateResponse,
+    SymptomSubmissionRequest,
+    SymptomSubmissionResponse,
+)
+from app.schemas.engine import EngineSymptomInput
+from app.services.engine_bridge import DiagnosticEngineBridge
+from app.services.media_service import validate_image_upload
+from app.services.safety_service import (
+    APPROVED_SAFE_GUIDANCE,
+    EMERGENCY_STEPS,
+    PROFESSIONAL_REFERRAL_MESSAGE,
+    evaluate_structured_safety,
+    filter_approved_actions,
+    scan_text_for_hazards,
+)
+
+FOLLOW_UP_QUESTIONS: list[dict[str, object]] = [
+    {
+        "id": "onset",
+        "prompt": "When did you first notice the issue?",
+        "options": [
+            {"id": "today", "label": "Today / suddenly"},
+            {"id": "past_week", "label": "Within the past week"},
+            {"id": "gradual", "label": "Gradually over weeks or months"},
+            {"id": "unsure", "label": "Not sure"},
+        ],
+    },
+    {
+        "id": "warmth_context",
+        "prompt": "Does the phone feel warm only while charging, or even when sitting idle?",
+        "options": [
+            {"id": "charging_only", "label": "Only while charging"},
+            {"id": "normal_use", "label": "During normal apps or browsing"},
+            {
+                "id": "while_idle",
+                "label": "Even while idle / screen off",
+                "triggers_critical": True,
+            },
+            {"id": "not_warm", "label": "Doesn't feel warm / not sure"},
+        ],
+    },
+]
+
+
+class DiagnosticService:
+    def __init__(
+        self,
+        repository: SessionRepository,
+        engine_bridge: DiagnosticEngineBridge,
+    ) -> None:
+        self._repo = repository
+        self._engine = engine_bridge
+
+    def create_session(self, req: SessionCreateRequest) -> SessionCreateResponse:
+        token = generate_session_token()
+        record = self._repo.create(
+            token_hash=hash_token(token),
+            input_mode=req.input_mode,
+            ttl_hours=settings.session_ttl_hours,
+        )
+        if req.initial_prompt:
+            record.turns.append(
+                {
+                    "turn_index": 0,
+                    "role": "user",
+                    "content": req.initial_prompt.strip(),
+                }
+            )
+            hazards = scan_text_for_hazards(req.initial_prompt)
+            if hazards:
+                self._halt_for_safety(record, hazards)
+            self._repo.save(record)
+
+        return SessionCreateResponse(
+            session_id=record.session_id,
+            session_token=token,
+            status=record.status,
+            expires_at=record.expires_at,
+            safety_check_required=True,
+        )
+
+    def _halt_for_safety(self, record: SessionRecord, hazards: list[str]) -> None:
+        record.safety_check_passed = False
+        record.status = SessionStatus.CRITICAL_STOP
+        for h in hazards:
+            if h not in record.triggered_hazards:
+                record.triggered_hazards.append(h)
+
+    def _ensure_not_stopped_and_safe(self, record: SessionRecord) -> None:
+        if record.status == SessionStatus.CRITICAL_STOP:
+            raise SafetyStopError()
+        if not record.safety_check_passed:
+            raise SafetyStopError(
+                "Mandatory safety assessment must be completed before continuing."
+            )
+
+    def submit_safety(
+        self, record: SessionRecord, req: SafetyAssessmentRequest
+    ) -> SafetyAssessmentResponse:
+        hazards = evaluate_structured_safety(req)
+        if hazards:
+            self._halt_for_safety(record, hazards)
+            self._repo.save(record)
+            return SafetyAssessmentResponse(
+                session_id=record.session_id,
+                status=record.status,
+                safety_check_passed=False,
+                triggered_hazards=record.triggered_hazards,
+                emergency_steps=EMERGENCY_STEPS,
+                next_step="critical_stop",
+            )
+
+        record.safety_check_passed = True
+        record.status = SessionStatus.SAFETY_PASSED
+        self._repo.save(record)
+        return SafetyAssessmentResponse(
+            session_id=record.session_id,
+            status=record.status,
+            safety_check_passed=True,
+            triggered_hazards=[],
+            emergency_steps=[],
+            next_step="device_identification",
+        )
+
+    def identify_device(
+        self, record: SessionRecord, req: DeviceIdentificationRequest
+    ) -> DeviceIdentificationResponse:
+        self._ensure_not_stopped_and_safe(record)
+        if req.is_unknown_device:
+            record.device_brand = "Unknown"
+            record.device_model = "Unspecified device"
+            record.is_unknown_device = True
+            record.is_manual_device = False
+        else:
+            record.device_brand = req.brand.strip() or "Unknown"
+            record.device_model = req.model.strip() or "Unspecified device"
+            record.is_manual_device = req.is_manual_entry
+            record.is_unknown_device = False
+        record.status = SessionStatus.IN_PROGRESS
+        self._repo.save(record)
+        return DeviceIdentificationResponse(
+            session_id=record.session_id,
+            brand=record.device_brand,
+            model=record.device_model,
+            is_manual_entry=record.is_manual_device,
+            is_unknown_device=record.is_unknown_device,
+        )
+
+    def submit_symptoms(
+        self, record: SessionRecord, req: SymptomSubmissionRequest
+    ) -> SymptomSubmissionResponse:
+        self._ensure_not_stopped_and_safe(record)
+        hazards = scan_text_for_hazards(req.free_text) if req.free_text else []
+        if hazards:
+            self._halt_for_safety(record, hazards)
+            self._repo.save(record)
+            return SymptomSubmissionResponse(
+                session_id=record.session_id,
+                status=record.status,
+                recorded_observations=record.observations,
+                triggered_hazards=record.triggered_hazards,
+                next_question=None,
+            )
+
+        for sid in req.symptom_ids:
+            clean = sid.strip()
+            if clean and clean not in record.symptom_ids:
+                record.symptom_ids.append(clean)
+                record.observations.append(f"{clean} (user-reported)")
+        if req.free_text.strip():
+            record.observations.append(f"{req.free_text.strip()} (user-reported)")
+        record.status = SessionStatus.IN_PROGRESS
+        self._repo.save(record)
+        return SymptomSubmissionResponse(
+            session_id=record.session_id,
+            status=record.status,
+            recorded_observations=record.observations,
+            next_question=FOLLOW_UP_QUESTIONS[0],
+        )
+
+    def upload_media(
+        self,
+        record: SessionRecord,
+        *,
+        data: bytes,
+        declared_content_type: str | None,
+        consent_confirmed: bool,
+    ) -> MediaUploadResponse:
+        self._ensure_not_stopped_and_safe(record)
+        validated = validate_image_upload(
+            data=data,
+            declared_content_type=declared_content_type,
+            consent_confirmed=consent_confirmed,
+        )
+        media_id = str(uuid4())
+        record.media.append(
+            {
+                "media_id": media_id,
+                "content_type": validated.content_type,
+                "size_bytes": validated.size_bytes,
+                "sha256_checksum": validated.sha256_checksum,
+                "consent_confirmed": True,
+            }
+        )
+        record.observations.append("Photo attached with user consent (not analyzed yet)")
+        self._repo.save(record)
+        return MediaUploadResponse(
+            media_id=media_id,
+            session_id=record.session_id,
+            content_type=validated.content_type,
+            size_bytes=validated.size_bytes,
+            consent_confirmed=True,
+            message=(
+                "Image validated and recorded. Live AI vision analysis is not connected yet."
+            ),
+        )
+
+    def add_conversation_turn(
+        self, record: SessionRecord, req: ConversationTurnRequest
+    ) -> ConversationTurnResponse:
+        self._ensure_not_stopped_and_safe(record)
+        hazards = scan_text_for_hazards(req.message)
+        if req.selected_option_id == "while_idle":
+            hazards.append("Overheating while idle")
+        if hazards:
+            self._halt_for_safety(record, hazards)
+            self._repo.save(record)
+            return ConversationTurnResponse(
+                session_id=record.session_id,
+                status=record.status,
+                turn_index=len(record.turns),
+                assistant_message=(
+                    "Critical safety hazard detected. Please stop troubleshooting immediately "
+                    "and review the emergency safety steps."
+                ),
+                triggered_hazards=record.triggered_hazards,
+                ready_for_report=False,
+            )
+
+        turn_index = len(record.turns)
+        record.turns.append(
+            {
+                "turn_index": turn_index,
+                "role": "user",
+                "content": req.message.strip(),
+                "question_id": req.question_id,
+                "selected_option_id": req.selected_option_id,
+            }
+        )
+        if req.question_id and req.selected_option_id:
+            record.questionnaire_answers[req.question_id] = req.selected_option_id
+
+        answered = len(record.questionnaire_answers)
+        if answered < len(FOLLOW_UP_QUESTIONS):
+            next_q = FOLLOW_UP_QUESTIONS[answered]
+            reply = str(next_q["prompt"])
+            ready = False
+        else:
+            next_q = None
+            reply = "Thanks — you have enough details to view your structured diagnostic summary."
+            ready = True
+
+        self._repo.save(record)
+        return ConversationTurnResponse(
+            session_id=record.session_id,
+            status=record.status,
+            turn_index=turn_index,
+            assistant_message=reply,
+            next_question=next_q,
+            ready_for_report=ready,
+        )
+
+    def get_report(self, record: SessionRecord) -> DiagnosticReportResponse:
+        if record.status == SessionStatus.CRITICAL_STOP:
+            return DiagnosticReportResponse(
+                report_id=str(uuid4()),
+                session_id=record.session_id,
+                generated_at=datetime.now(timezone.utc),
+                device_brand=record.device_brand,
+                device_model=record.device_model,
+                input_mode=record.input_mode,
+                status=SessionStatus.CRITICAL_STOP,
+                safety_check_passed=False,
+                confirmed_observations=list(record.triggered_hazards),
+                possible_causes=[],
+                approved_guidance=EMERGENCY_STEPS,
+                professional_referral=PROFESSIONAL_REFERRAL_MESSAGE,
+                engine_status="bypassed_critical_safety_stop",
+                service_notice=(
+                    "Normal diagnostic processing was halted due to a reported critical safety hazard."
+                ),
+            )
+
+        self._ensure_not_stopped_and_safe(record)
+        engine_input = EngineSymptomInput(
+            device_model=(
+                "unknown"
+                if record.is_unknown_device
+                else f"{record.device_brand} {record.device_model}".strip()
+            ),
+            symptoms=list(record.symptom_ids),
+            questionnaire_answers=dict(record.questionnaire_answers),
+        )
+        engine_result = self._engine.evaluate(engine_input)
+
+        # Filter any engine-provided recommended checks through approved-action rules
+        filtered_findings = []
+        for finding in engine_result.findings:
+            filtered_findings.append(
+                finding.model_copy(
+                    update={
+                        "recommended_checks": filter_approved_actions(
+                            finding.recommended_checks
+                        )
+                    }
+                )
+            )
+
+        status_value = (
+            SessionStatus.COMPLETED
+            if engine_result.status == "ok"
+            else SessionStatus.SERVICE_UNAVAILABLE
+        )
+        record.status = status_value
+        self._repo.save(record)
+
+        return DiagnosticReportResponse(
+            report_id=str(uuid4()),
+            session_id=record.session_id,
+            generated_at=datetime.now(timezone.utc),
+            device_brand=record.device_brand,
+            device_model=record.device_model,
+            input_mode=record.input_mode,
+            status=status_value,
+            safety_check_passed=record.safety_check_passed,
+            confirmed_observations=list(record.observations),
+            possible_causes=filtered_findings,
+            approved_guidance=filter_approved_actions(APPROVED_SAFE_GUIDANCE),
+            professional_referral=PROFESSIONAL_REFERRAL_MESSAGE,
+            engine_status=engine_result.status,
+            service_notice=engine_result.message,
+        )
+
+    def submit_feedback(
+        self, record: SessionRecord, req: FeedbackRequest
+    ) -> FeedbackResponse:
+        feedback_id = str(uuid4())
+        record.feedback.append(
+            {
+                "feedback_id": feedback_id,
+                "helpful": req.helpful,
+                "comment": req.comment.strip(),
+            }
+        )
+        self._repo.save(record)
+        return FeedbackResponse(
+            feedback_id=feedback_id,
+            session_id=record.session_id,
+            recorded=True,
+        )
+
+    def delete_session(self, session_id: str) -> DeleteSessionResponse:
+        deleted = self._repo.delete(session_id)
+        if not deleted:
+            raise NotFoundError("Diagnostic session not found.")
+        return DeleteSessionResponse(session_id=session_id, deleted=True)
