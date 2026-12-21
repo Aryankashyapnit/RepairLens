@@ -14,6 +14,6 @@ def test_health_reports_honest_integration_status(client: TestClient) -> None:
     body = response.json()
     assert body["status"] == "ok"
     assert body["service"] == "repairlens-backend"
-    assert body["integrations"]["supabase"] == "not_connected"
+    assert body["integrations"]["supabase"] in {"configured", "not_connected"}
     assert body["integrations"]["cpp_engine"] == "not_connected"
     assert body["integrations"]["ai_gemini"] == "not_enabled"

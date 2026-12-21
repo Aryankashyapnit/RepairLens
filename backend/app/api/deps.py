@@ -8,6 +8,7 @@ from app.repositories.session_repository import (
     SessionRecord,
     SessionRepository,
 )
+from app.repositories.supabase_session_repository import SupabaseSessionRepository
 from app.services.diagnostic_service import DiagnosticService
 from app.services.engine_bridge import (
     DiagnosticEngineBridge,
@@ -15,8 +16,15 @@ from app.services.engine_bridge import (
     UnavailableEngineBridge,
 )
 
-# Singleton in-memory store for V1 local development & testing
-_session_repo: SessionRepository = InMemorySessionRepository()
+# Choose Supabase repository automatically when server-side credentials are configured.
+_session_repo: SessionRepository = (
+    SupabaseSessionRepository(
+        supabase_url=settings.supabase_url,
+        service_key=settings.supabase_service_key,
+    )
+    if settings.supabase_configured
+    else InMemorySessionRepository()
+)
 
 
 def get_session_repository() -> SessionRepository:
