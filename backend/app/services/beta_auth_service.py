@@ -7,11 +7,14 @@ expiring, usage-capped invitation codes stored as SHA-256 hashes.
 from __future__ import annotations
 
 import hashlib
+import logging
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from threading import Lock
 
 import httpx
+
+logger = logging.getLogger("repairlens.beta_auth")
 
 
 def hash_invite_code(code: str) -> str:
@@ -39,8 +42,8 @@ class BetaAuthService:
     ) -> None:
         self._invites: dict[str, BetaInvitationRecord] = {}
         self._lock = Lock()
-        self._supabase_url = supabase_url.rstrip("/")
-        self._service_key = service_key
+        self._supabase_url = supabase_url.strip().rstrip("/")
+        self._service_key = service_key.strip()
         self._client = (
             httpx.Client(
                 base_url=self._supabase_url,
@@ -103,7 +106,9 @@ class BetaAuthService:
                     "/rest/v1/beta_invitations",
                     params={"invite_code_hash": f"eq.{h}", "select": "*", "limit": "1"},
                 )
-                if res.status_code == 200 and res.json():
+                if res.status_code != 200:
+                    logger.warning("Supabase beta_invitations lookup returned HTTP %s", res.status_code)
+                elif res.json():
                     row = res.json()[0]
                     if row.get("is_revoked"):
                         return False, "This private beta invitation has been revoked."
@@ -122,6 +127,6 @@ class BetaAuthService:
                         json={"sessions_used": used + 1},
                     )
                     return True, str(row.get("tester_label") or "beta_tester")
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.warning("Supabase beta_invitations lookup failed: %s", exc.__class__.__name__)
         return False, "Invalid private beta invitation code."
