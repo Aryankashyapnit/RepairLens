@@ -57,11 +57,24 @@ class _CameraScannerScreenState extends ConsumerState<CameraScannerScreen> {
     if (_localPreviewPath == null) return;
     setState(() => _isUploading = true);
     final notifier = ref.read(diagnosticControllerProvider.notifier);
-    notifier.resetSession(inputMode: DiagnosticInputMode.cameraAndText);
+    notifier.resetSession(
+      inputMode: DiagnosticInputMode.cameraAndText,
+      scanMode: widget.initialMode,
+    );
     notifier.setCapturedImage(_localPreviewPath);
-    notifier.setCustomSymptomText('Attached smartphone photo for exterior scan');
+    notifier.setCustomSymptomText(
+      widget.initialMode == 'error_code'
+          ? 'Attached error code photo for inspection'
+          : widget.initialMode == 'nameplate'
+              ? 'Attached model label photo for identification'
+              : 'Attached device photo for exterior scan',
+    );
     await notifier.ensureRemoteSession(
-      initialPrompt: 'Attached smartphone photo for exterior scan',
+      initialPrompt: widget.initialMode == 'error_code'
+          ? 'Attached error code photo for inspection'
+          : widget.initialMode == 'nameplate'
+              ? 'Attached model label photo for identification'
+              : 'Attached device photo for exterior scan',
     );
     if (!mounted) return;
     setState(() => _isUploading = false);

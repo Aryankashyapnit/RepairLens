@@ -22,6 +22,7 @@ class DiagnosticSessionState {
     this.customSymptomText = '',
     this.inputMode = DiagnosticInputMode.textOnly,
     this.capturedImagePath,
+    this.scanMode = 'device',
     this.imageNote = '',
     this.questionnaireAnswers = const {},
     this.currentQuestionIndex = 0,
@@ -46,6 +47,7 @@ class DiagnosticSessionState {
   final String customSymptomText;
   final DiagnosticInputMode inputMode;
   final String? capturedImagePath;
+  final String scanMode;
   final String imageNote;
   final Map<String, String> questionnaireAnswers;
   final int currentQuestionIndex;
@@ -108,6 +110,7 @@ class DiagnosticSessionState {
     DiagnosticInputMode? inputMode,
     String? capturedImagePath,
     bool clearImagePath = false,
+    String? scanMode,
     String? imageNote,
     Map<String, String>? questionnaireAnswers,
     int? currentQuestionIndex,
@@ -139,6 +142,7 @@ class DiagnosticSessionState {
       capturedImagePath: clearImagePath
           ? null
           : (capturedImagePath ?? this.capturedImagePath),
+      scanMode: scanMode ?? this.scanMode,
       imageNote: imageNote ?? this.imageNote,
       questionnaireAnswers: questionnaireAnswers ?? this.questionnaireAnswers,
       currentQuestionIndex: currentQuestionIndex ?? this.currentQuestionIndex,
@@ -161,10 +165,12 @@ class DiagnosticController extends Notifier<DiagnosticSessionState> {
   void resetSession({
     DiagnosticInputMode inputMode = DiagnosticInputMode.textOnly,
     String category = 'auto',
+    String scanMode = 'device',
   }) {
     state = DiagnosticSessionState(
       inputMode: inputMode,
       selectedCategory: category,
+      scanMode: scanMode,
     );
   }
 
@@ -348,6 +354,7 @@ class DiagnosticController extends Notifier<DiagnosticSessionState> {
             sessionToken: state.backendSessionToken!,
             filePath: state.capturedImagePath!,
             consentConfirmed: true,
+            scanMode: state.scanMode,
           );
     } on ApiException catch (e) {
       if (e.isSafetyStop) {

@@ -753,7 +753,7 @@
       ],
       "possible_causes": "Freezer temp set too low freezing the door-hinge water tube",
       "diagnostic_questions": "Does the dispenser hum when pressed, with no water coming out?",
-      "safe_troubleshooting_steps": "Raise freezer temp slightly to -18C (0F); allow door line to thaw safely; avoid hot water/heat guns",
+      "safe_troubleshooting_steps": "Raise freezer temp slightly to -18C (0F); allow door line to thaw safely; avoid hot water or external heating tools",
       "approved_action_ids": [
         "ACT-REF-028"
       ],

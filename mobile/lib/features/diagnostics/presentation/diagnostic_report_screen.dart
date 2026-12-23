@@ -208,7 +208,15 @@ class _DiagnosticReportScreenState
                   palette: palette,
                   child: report.possibleFaults.isEmpty
                       ? Text(
-                          'Not enough specific evidence yet. Add details or consult a technician for an in-person check.',
+                          (report.serviceNotice != null &&
+                                  (report.serviceNotice!
+                                          .toLowerCase()
+                                          .contains('experimental') ||
+                                      report.serviceNotice!
+                                          .toLowerCase()
+                                          .contains('unsupported')))
+                              ? 'This device category is currently in safety-first beta review. Follow the safe steps and consult a qualified technician below.'
+                              : 'Not enough specific evidence yet. Add details or consult a technician for an in-person check.',
                           style: Theme.of(context).textTheme.bodyMedium,
                         )
                       : Column(

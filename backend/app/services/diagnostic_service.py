@@ -485,7 +485,16 @@ class DiagnosticService:
 
         ai_summary: str | None = None
         ai_missing: list[str] = []
-        service_notice = engine_result.message
+        from app.services.category_registry import get_category
+
+        cat_meta = get_category(record.device_category)
+        if cat_meta is not None and cat_meta.support_status == "unsupported" and not filtered_findings:
+            service_notice = (
+                f"{cat_meta.display_name} is currently unsupported for automated fault diagnosis. "
+                "Mandatory safety triage and qualified technician referral are provided."
+            )
+        else:
+            service_notice = engine_result.message
         if engine_result.status == "ok" and filtered_findings and self._ai.is_configured():
             ai_res = self._ai.explain_findings(
                 AIExplanationRequest(

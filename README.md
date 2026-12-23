@@ -123,6 +123,7 @@ ctest --test-dir build --output-on-failure
 
 ## 📚 Documentation
 
+- [Controlled Private Beta Release Readiness Report](docs/REPAIRLENS_BETA_RELEASE_READINESS.md)
 - [Universal Enhancements Validation Report](docs/ENHANCEMENTS_VALIDATION_REPORT.md)
 - [Real-World Multi-Device Test Report](docs/REAL_WORLD_DEVICE_TEST_REPORT.md)
 - [Universal Platform Validation Report](docs/UNIVERSAL_PLATFORM_VALIDATION_REPORT.md)

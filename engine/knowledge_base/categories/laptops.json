@@ -466,7 +466,7 @@
       ],
       "possible_causes": "Lithium-ion battery gas buildup (critical thermal/fire risk)",
       "diagnostic_questions": "Is the bottom case or keyboard visibly bulging?",
-      "safe_troubleshooting_steps": "Stop using and unplug immediately; place on a non-flammable surface; never puncture or press",
+      "safe_troubleshooting_steps": "Stop using and unplug immediately; place on a non-flammable surface; never compress or damage the battery",
       "approved_action_ids": [
         "ACT-LAP-017"
       ],
