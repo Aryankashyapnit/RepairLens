@@ -1,6 +1,8 @@
-from fastapi import APIRouter, Depends, File, Form, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, Header, UploadFile, status
 
 from app.api.deps import get_diagnostic_service, require_authorized_session
+from app.core.config import settings
+from app.core.errors import UnauthorizedError, ValidationError
 from app.repositories.session_repository import SessionRecord
 from app.schemas.diagnostics import (
     ConversationTurnRequest,
@@ -34,8 +36,11 @@ router = APIRouter(prefix="/sessions", tags=["diagnostics"])
 )
 def create_session(
     payload: SessionCreateRequest,
+    x_beta_invite: str | None = Header(default=None, alias="X-Beta-Invite"),
     service: DiagnosticService = Depends(get_diagnostic_service),
 ) -> SessionCreateResponse:
+    if settings.beta_access_code and (x_beta_invite or "").strip() != settings.beta_access_code:
+        raise UnauthorizedError("Valid private beta invitation code is required.")
     return service.create_session(payload)
 
 
@@ -91,7 +96,20 @@ async def upload_media(
     session: SessionRecord = Depends(require_authorized_session),
     service: DiagnosticService = Depends(get_diagnostic_service),
 ) -> MediaUploadResponse:
-    content = await file.read()
+    chunks: list[bytes] = []
+    total = 0
+    while True:
+        chunk = await file.read(65536)
+        if not chunk:
+            break
+        total += len(chunk)
+        if total > settings.max_upload_bytes:
+            raise ValidationError(
+                f"Uploaded file exceeds maximum allowed size of {settings.max_upload_bytes} bytes.",
+                code="file_too_large",
+            )
+        chunks.append(chunk)
+    content = b"".join(chunks)
     return service.upload_media(
         session,
         data=content,

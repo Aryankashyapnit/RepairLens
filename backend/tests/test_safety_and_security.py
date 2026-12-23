@@ -146,3 +146,21 @@ def test_security_headers_and_https_enforcement(monkeypatch) -> None:
     ready_res = c.get("/api/v1/ready")
     assert ready_res.status_code in (200, 503)
     assert "checks" in ready_res.json()
+
+
+def test_private_beta_invite_gate_blocks_missing_code(monkeypatch) -> None:
+    from app.core.config import settings
+    from app.main import create_app
+
+    monkeypatch.setattr(settings, "beta_access_code", "beta-secret-2026")
+    c = TestClient(create_app())
+
+    denied = c.post("/api/v1/sessions", json={"input_mode": "text_only"})
+    assert denied.status_code == 401
+
+    allowed = c.post(
+        "/api/v1/sessions",
+        headers={"X-Beta-Invite": "beta-secret-2026"},
+        json={"input_mode": "text_only"},
+    )
+    assert allowed.status_code == 201

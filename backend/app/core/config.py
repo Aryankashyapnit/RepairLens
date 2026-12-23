@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     rate_limit_window_seconds: int = 60
     session_ttl_hours: int = 24
     max_upload_bytes: int = 5 * 1024 * 1024  # 5 MiB
+    beta_access_code: str = ""  # Optional invite code for private beta sessions
 
     # Optional future integrations (intentionally blank in V1)
     supabase_url: str = ""

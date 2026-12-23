@@ -157,6 +157,13 @@ class RepairLensApiClient {
     String deviceCategory = 'auto',
     String? initialPrompt,
   }) async {
+    if (!AppConfig.isCloudConfigured) {
+      throw const ApiException(
+        message:
+            'Release build requires --dart-define=REPAIRLENS_API_BASE_URL=https://...',
+        code: 'cloud_url_required',
+      );
+    }
     try {
       final res = await _dio.post<Map<String, dynamic>>(
         '/api/v1/sessions',
@@ -168,6 +175,9 @@ class RepairLensApiClient {
           if (initialPrompt != null && initialPrompt.trim().isNotEmpty)
             'initial_prompt': initialPrompt.trim(),
         },
+        options: AppConfig.betaInviteCode.isNotEmpty
+            ? Options(headers: {'X-Beta-Invite': AppConfig.betaInviteCode})
+            : null,
       );
       final data = res.data!;
       return BackendSessionCreated(

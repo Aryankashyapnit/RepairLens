@@ -1,0 +1,64 @@
+name: RepairLens CI
+
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  cpp-engine-linux:
+    name: C++17 Engine (Ubuntu Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install CMake and g++
+        run: sudo apt-get update && sudo apt-get install -y cmake g++
+      - name: Configure and Build C++17 Engine
+        run: |
+          cmake -S engine -B engine/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build engine/build
+      - name: Run CTest (182 KB records & safety gate)
+        run: ctest --test-dir engine/build --output-on-failure
+      - name: Upload Linux Engine Binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: repairlens-engine-linux
+          path: engine/build/repairlens_engine
+
+  backend-python-linux:
+    name: FastAPI Backend + Native Engine (Ubuntu Linux)
+    runs-on: ubuntu-latest
+    needs: cpp-engine-linux
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: repairlens-engine-linux
+          path: engine/build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Backend Dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Verify Linux Engine & Run Pytest
+        env:
+          DIAGNOSTIC_ENGINE_PATH: ${{ github.workspace }}/engine/build/repairlens_engine
+        run: |
+          chmod +x "$DIAGNOSTIC_ENGINE_PATH"
+          pytest backend/tests -v
+
+  flutter-mobile:
+    name: Flutter Analyze & Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Pub Get, Analyze & Test
+        working-directory: mobile
+        run: |
+          flutter pub get
+          flutter analyze --no-pub
+          flutter test --no-pub
