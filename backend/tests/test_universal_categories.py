@@ -133,3 +133,34 @@ def test_review_status_gate_blocks_ai_draft_pending_review_in_report() -> None:
     svc.submit_safety(rec, SafetyAssessmentRequest())
     rep = svc.get_report(rec)
     assert rep.possible_causes == []
+
+
+def test_unauthorized_client_cannot_enable_include_unreviewed_via_api() -> None:
+    client = TestClient(app)
+    s_res = client.post(
+        "/api/v1/sessions",
+        json={
+            "input_mode": "text_only",
+            "device_category": "air_conditioners",
+            "include_unreviewed": True,
+            "initial_prompt": "AC blowing warm air",
+        },
+    )
+    assert s_res.status_code == 201
+    sid = s_res.json()["session_id"]
+    hdr = {"Authorization": f"Bearer {s_res.json()['session_token']}"}
+    try:
+        assert client.post(f"/api/v1/sessions/{sid}/safety", headers=hdr, json={}).status_code == 200
+        assert (
+            client.post(
+                f"/api/v1/sessions/{sid}/symptoms",
+                headers=hdr,
+                json={"symptom_ids": [], "free_text": "AC blowing warm air", "include_unreviewed": True},
+            ).status_code
+            == 200
+        )
+        rep = client.get(f"/api/v1/sessions/{sid}/report?include_unreviewed=true", headers=hdr)
+        assert rep.status_code == 200
+        assert rep.json()["possible_causes"] == []
+    finally:
+        client.delete(f"/api/v1/sessions/{sid}", headers=hdr)
