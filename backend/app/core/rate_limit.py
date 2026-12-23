@@ -45,7 +45,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
     async def dispatch(
         self, request: Request, call_next: RequestResponseEndpoint
     ) -> Response:
-        if request.url.path == "/api/v1/health":
+        if request.url.path in ("/api/v1/health", "/api/v1/ready"):
             return await call_next(request)
         forwarded_for = request.headers.get("X-Forwarded-For", "")
         if forwarded_for:

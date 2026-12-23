@@ -132,3 +132,17 @@ def test_security_headers_and_https_enforcement(monkeypatch) -> None:
     assert c.get("/", headers={"X-Forwarded-Proto": "https", "X-Forwarded-For": "203.0.113.10"}).status_code == 429
     # Different client IP behind proxy gets its own bucket
     assert c.get("/", headers={"X-Forwarded-Proto": "https", "X-Forwarded-For": "203.0.113.11"}).status_code == 200
+
+    # Oversized Content-Length is rejected with 413
+    big_res = c.post(
+        "/api/v1/sessions",
+        headers={"X-Forwarded-Proto": "https", "X-Forwarded-For": "203.0.113.12", "Content-Length": "99999999"},
+        content=b"{}",
+    )
+    assert big_res.status_code == 413
+    assert big_res.json()["error"]["code"] == "payload_too_large"
+
+    # Readiness endpoint reports 503 when engine binary / Supabase are not configured in test env
+    ready_res = c.get("/api/v1/ready")
+    assert ready_res.status_code in (200, 503)
+    assert "checks" in ready_res.json()

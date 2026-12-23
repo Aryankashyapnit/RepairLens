@@ -19,9 +19,11 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY backend/app ./app
 COPY --from=engine-builder /src/engine/build/repairlens_engine /opt/repairlens/repairlens_engine
-COPY engine/knowledge_base/repairlens_faults.json /app/knowledge_base/repairlens_faults.json
+COPY engine/knowledge_base /app/knowledge_base
 
-RUN useradd --create-home appuser && chown -R appuser:appuser /app /opt/repairlens
+RUN chmod +x /opt/repairlens/repairlens_engine \
+    && useradd --create-home appuser \
+    && chown -R appuser:appuser /app /opt/repairlens
 USER appuser
 
 EXPOSE 8000

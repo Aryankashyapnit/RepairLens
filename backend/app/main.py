@@ -51,7 +51,10 @@ def create_app(*, rate_limiter: InMemoryRateLimiter | None = None) -> FastAPI:
     async def request_context_middleware(
         request: Request, call_next: RequestResponseEndpoint
     ) -> Response:
-        if settings.enforce_https and request.url.path != "/api/v1/health":
+        if settings.enforce_https and request.url.path not in (
+            "/api/v1/health",
+            "/api/v1/ready",
+        ):
             proto = request.headers.get("X-Forwarded-Proto", request.url.scheme)
             if proto.lower() != "https":
                 return JSONResponse(
@@ -63,6 +66,18 @@ def create_app(*, rate_limiter: InMemoryRateLimiter | None = None) -> FastAPI:
                         }
                     },
                 )
+        max_body = settings.max_upload_bytes + (1024 * 1024)
+        content_len = request.headers.get("Content-Length")
+        if content_len and content_len.isdigit() and int(content_len) > max_body:
+            return JSONResponse(
+                status_code=413,
+                content={
+                    "error": {
+                        "code": "payload_too_large",
+                        "message": "Request body exceeds maximum allowed size.",
+                    }
+                },
+            )
         request_id = request.headers.get("X-Request-ID") or str(uuid4())
         request.state.request_id = request_id
         response = await call_next(request)
