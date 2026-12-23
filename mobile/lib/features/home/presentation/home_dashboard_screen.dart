@@ -3,15 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/repair_lens_bottom_nav.dart';
+import '../../../core/widgets/smartphone_illustration.dart';
 import '../../diagnostics/application/diagnostic_controller.dart';
 import '../../diagnostics/domain/diagnostic_models.dart';
 
-/// V2 Screen 1: Problem-Input-First Home Dashboard.
 class HomeDashboardScreen extends ConsumerStatefulWidget {
   const HomeDashboardScreen({super.key});
 
@@ -21,460 +20,538 @@ class HomeDashboardScreen extends ConsumerStatefulWidget {
 }
 
 class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
-  final _composerCtrl = TextEditingController();
+  final _composerController = TextEditingController();
   final _picker = ImagePicker();
 
-  static const _commonIssues = [
+  static const _deviceCategoryTiles = [
     (
-      icon: LucideIcons.batteryCharging,
-      label: 'Battery drain',
-      prompt: 'My battery drains much faster than normal.',
-      symptomId: 'rapid_battery_drain',
-    ),
-    (
-      icon: LucideIcons.zap,
-      label: "Won't charge",
-      prompt: "My phone won't charge or charges intermittently.",
-      symptomId: 'charging_intermittent',
-    ),
-    (
+      id: 'smartphones',
+      title: 'Smartphones',
+      badge: 'Supported',
       icon: LucideIcons.smartphone,
-      label: 'Screen or touch',
-      prompt: 'My screen flickers or touch is unresponsive.',
-      symptomId: 'screen_flicker',
+      tint: Color(0xFFC34F24),
     ),
     (
-      icon: LucideIcons.thermometer,
-      label: 'Overheating',
-      prompt: 'My phone feels unusually warm.',
-      symptomId: 'unusually_warm',
+      id: 'laptops',
+      title: 'Computers',
+      badge: 'Beta',
+      icon: LucideIcons.laptop,
+      tint: Color(0xFFB45309),
     ),
     (
-      icon: LucideIcons.volume2,
-      label: 'Speaker or mic',
-      prompt: 'There is no sound from my speaker or microphone.',
-      symptomId: 'audio_failure',
+      id: 'air_conditioners',
+      title: 'AC',
+      badge: 'Beta',
+      icon: LucideIcons.wind,
+      tint: Color(0xFF0369A1),
     ),
     (
-      icon: LucideIcons.aperture,
-      label: 'Camera issue',
-      prompt: 'My camera is blurry, black, or not opening.',
-      symptomId: 'exterior_damage',
+      id: 'refrigerators',
+      title: 'Refrigerator',
+      badge: 'Beta',
+      icon: LucideIcons.snowflake,
+      tint: Color(0xFF0F766E),
+    ),
+    (
+      id: 'washing_machines',
+      title: 'Washing machine',
+      badge: 'Beta',
+      icon: LucideIcons.waves,
+      tint: Color(0xFF4338CA),
+    ),
+    (
+      id: 'televisions',
+      title: 'TV',
+      badge: 'Beta',
+      icon: LucideIcons.tv,
+      tint: Color(0xFF7C2D12),
+    ),
+    (
+      id: 'kitchen_appliances',
+      title: 'Kitchen appliances',
+      badge: 'Safety',
+      icon: LucideIcons.flame,
+      tint: Color(0xFFB91C1C),
+    ),
+    (
+      id: 'electrical_equipment',
+      title: 'Electrical equipment',
+      badge: 'Safety',
+      icon: LucideIcons.zap,
+      tint: Color(0xFFD97706),
+    ),
+    (
+      id: 'auto',
+      title: 'All devices',
+      badge: 'Auto',
+      icon: LucideIcons.cpu,
+      tint: Color(0xFF57534E),
     ),
   ];
 
+  bool _looksHazardous(String text) {
+    final lower = text.toLowerCase();
+    return lower.contains('swollen') ||
+        lower.contains('bulging') ||
+        lower.contains('smoke') ||
+        lower.contains('burning') ||
+        lower.contains('spark') ||
+        lower.contains('shock') ||
+        lower.contains('gas leak') ||
+        lower.contains('refrigerant') ||
+        lower.contains('water') ||
+        lower.contains('liquid');
+  }
+
   @override
   void dispose() {
-    _composerCtrl.dispose();
+    _composerController.dispose();
     super.dispose();
   }
 
-  void _startConversation({
-    required String prompt,
-    String? symptomId,
-    String? imagePath,
-  }) {
+  void _startWithPrompt() {
+    final text = _composerController.text.trim();
+    if (text.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Describe what is happening or pick an issue below.'),
+        ),
+      );
+      return;
+    }
     final notifier = ref.read(diagnosticControllerProvider.notifier);
-    notifier.resetSession(
-      inputMode: imagePath != null
-          ? DiagnosticInputMode.cameraAndText
-          : DiagnosticInputMode.textOnly,
-    );
-    notifier.setCustomSymptomText(prompt.trim());
-    if (symptomId != null) {
-      notifier.toggleSymptom(symptomId);
-    }
-    if (imagePath != null) {
-      notifier.setCapturedImage(imagePath);
-    }
-    _composerCtrl.clear();
+    notifier.resetSession(inputMode: DiagnosticInputMode.textOnly);
+    notifier.setCustomSymptomText(text);
+    notifier.ensureRemoteSession(initialPrompt: text);
+    _composerController.clear();
     context.push('/assistant');
   }
 
-  Future<void> _attachFromCamera() async {
+  void _startCategory(String categoryId, String title) {
+    final notifier = ref.read(diagnosticControllerProvider.notifier);
+    notifier.resetSession(
+      inputMode: DiagnosticInputMode.textOnly,
+      category: categoryId,
+    );
+    if (categoryId != 'auto') {
+      notifier.setCustomSymptomText('Checking $title issue');
+    }
+    notifier.ensureRemoteSession(
+      initialPrompt: categoryId == 'auto' ? null : 'Checking $title issue',
+    );
+    context.push('/assistant');
+  }
+
+  Future<void> _pickFromGallery() async {
     try {
-      final status = await Permission.camera.request();
-      if (!status.isGranted) {
-        if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-              'Camera permission denied. You can describe the issue in text instead.',
-            ),
-          ),
-        );
-        return;
-      }
-      final file = await _picker.pickImage(source: ImageSource.camera);
-      if (!mounted || file == null) return;
-      _startConversation(
-        prompt: _composerCtrl.text.trim().isEmpty
-            ? 'I attached a photo of the phone issue.'
-            : _composerCtrl.text.trim(),
-        imagePath: file.path,
+      final file = await _picker.pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 1600,
+        imageQuality: 85,
       );
+      if (file == null || !mounted) return;
+      final notifier = ref.read(diagnosticControllerProvider.notifier);
+      notifier.resetSession(inputMode: DiagnosticInputMode.cameraAndText);
+      notifier.setCapturedImage(file.path);
+      if (_composerController.text.trim().isNotEmpty) {
+        notifier.setCustomSymptomText(_composerController.text.trim());
+      }
+      notifier.ensureRemoteSession(
+        initialPrompt: _composerController.text.trim().isNotEmpty
+            ? _composerController.text.trim()
+            : 'Attached smartphone photo for exterior inspection',
+      );
+      _composerController.clear();
+      context.push('/assistant');
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Camera unavailable right now. You can describe the issue in text.',
-          ),
-        ),
+        const SnackBar(content: Text('Could not access gallery right now.')),
       );
     }
   }
 
-  Future<void> _attachFromGallery() async {
-    try {
-      final file = await _picker.pickImage(source: ImageSource.gallery);
-      if (!mounted || file == null) return;
-      _startConversation(
-        prompt: _composerCtrl.text.trim().isEmpty
-            ? 'I attached a photo from my gallery.'
-            : _composerCtrl.text.trim(),
-        imagePath: file.path,
-      );
-    } catch (_) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Gallery unavailable right now. You can describe the issue in text.',
+  void _showSafetyHelpSheet() {
+    final palette = context.palette;
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: palette.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadii.xl)),
+      ),
+      builder: (_) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.xl),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(LucideIcons.shieldAlert, color: palette.critical),
+                  const SizedBox(width: AppSpacing.sm),
+                  Text(
+                    'When to stop immediately',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.md),
+              Text(
+                'Do not charge, press, or open a phone showing battery swelling, smoke, sparks, burning odor, extreme idle heat, or recent liquid immersion. Move it to a non-flammable surface and seek certified repair.',
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    context.push('/safety/critical');
+                  },
+                  style: FilledButton.styleFrom(
+                    backgroundColor: palette.critical,
+                  ),
+                  child: const Text('View emergency safety steps'),
+                ),
+              ),
+            ],
           ),
         ),
-      );
-    }
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final session = ref.watch(diagnosticControllerProvider);
+    final liveText = _composerController.text;
+    final showInlineHazardAlert = _looksHazardous(liveText);
 
     return Scaffold(
-      backgroundColor: palette.background,
       body: SafeArea(
-        child: ListView(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(
             AppSpacing.screenHorizontal,
             AppSpacing.md,
             AppSpacing.screenHorizontal,
-            AppSpacing.xl,
+            AppSpacing.xxl,
           ),
-          children: [
-            Row(
-              children: [
-                Container(
-                  width: 36,
-                  height: 36,
-                  decoration: BoxDecoration(
-                    color: palette.primarySoft,
-                    borderRadius: BorderRadius.circular(10),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Clean brand header + top-right Safety Help & Settings
+              Row(
+                children: [
+                  const RepairLensLogoMark(size: 34),
+                  const SizedBox(width: AppSpacing.sm),
+                  Text(
+                    'RepairLens',
+                    style: Theme.of(context).textTheme.titleLarge,
                   ),
-                  child: Icon(
-                    LucideIcons.scanSearch,
-                    size: 20,
-                    color: palette.primary,
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.sm + 2),
-                Text(
-                  'RepairLens',
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const Spacer(),
-                Material(
-                  color: palette.surface,
-                  shape: CircleBorder(side: BorderSide(color: palette.border)),
-                  child: IconButton(
+                  const Spacer(),
+                  IconButton(
+                    tooltip: 'Safety help',
+                    onPressed: _showSafetyHelpSheet,
                     icon: Icon(
-                      LucideIcons.settings,
-                      size: 19,
-                      color: palette.textPrimary,
+                      LucideIcons.shieldAlert,
+                      size: 20,
+                      color: palette.textSecondary,
                     ),
+                  ),
+                  IconButton(
                     tooltip: 'Settings & Privacy',
                     onPressed: () => context.push('/settings'),
+                    icon: Icon(
+                      LucideIcons.settings,
+                      size: 20,
+                      color: palette.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.md),
+
+              // Original smartphone diagnostic illustration
+              const SmartphoneDiagnosticIllustration(height: 92),
+              const SizedBox(height: AppSpacing.sm),
+
+              // Consumer AI hero heading
+              Center(
+                child: Text(
+                  "What's not working?",
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.displaySmall,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              Center(
+                child: Text(
+                  'Scan Anything. Understand the Problem.',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xl),
+
+              // Resume session pill when applicable
+              if (session.hasActiveSession) ...[
+                InkWell(
+                  onTap: () => context.push('/assistant'),
+                  borderRadius: BorderRadius.circular(AppRadii.lg),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.lg,
+                      vertical: AppSpacing.md,
+                    ),
+                    decoration: BoxDecoration(
+                      color: palette.primarySoft,
+                      borderRadius: BorderRadius.circular(AppRadii.lg),
+                      border: Border.all(
+                        color: palette.primary.withValues(alpha: 0.25),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          LucideIcons.messageSquareDot,
+                          size: 18,
+                          color: palette.primary,
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: Text(
+                            session.isDeviceSelected
+                                ? 'Resume ${session.selectedBrand} ${session.selectedModel} check'
+                                : 'Resume your active diagnostic check',
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelLarge
+                                ?.copyWith(color: palette.primaryPressed),
+                          ),
+                        ),
+                        Icon(
+                          LucideIcons.arrowRight,
+                          size: 16,
+                          color: palette.primary,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
+                const SizedBox(height: AppSpacing.md),
               ],
-            ),
-            const SizedBox(height: AppSpacing.xxl),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.md,
-                  vertical: AppSpacing.xs + 2,
-                ),
+
+              // Natural-language composer card
+              Container(
+                padding: const EdgeInsets.all(AppSpacing.md),
                 decoration: BoxDecoration(
-                  color: palette.primarySoft,
-                  borderRadius: BorderRadius.circular(AppRadii.pill),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      LucideIcons.shieldCheck,
-                      size: 14,
-                      color: palette.primary,
+                  color: palette.surface,
+                  borderRadius: BorderRadius.circular(AppRadii.xl),
+                  border: Border.all(color: palette.border),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.04),
+                      blurRadius: 18,
+                      offset: const Offset(0, 6),
                     ),
-                    const SizedBox(width: 6),
-                    Text(
-                      'Safe smartphone assistant',
-                      style: Theme.of(context).textTheme.labelMedium
-                          ?.copyWith(color: palette.primary),
+                  ],
+                ),
+                child: Column(
+                  children: [
+                    TextField(
+                      controller: _composerController,
+                      minLines: 2,
+                      maxLines: 4,
+                      onChanged: (_) => setState(() {}),
+                      textInputAction: TextInputAction.send,
+                      onSubmitted: (_) => _startWithPrompt(),
+                      decoration: const InputDecoration(
+                        hintText: 'Describe your device problem or upload a photo.',
+                        border: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        filled: false,
+                        contentPadding: EdgeInsets.symmetric(
+                          horizontal: AppSpacing.sm,
+                          vertical: AppSpacing.xs,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    Row(
+                      children: [
+                        IconButton(
+                          tooltip: 'Open camera scan',
+                          onPressed: () => context.go('/scan'),
+                          icon: Icon(
+                            LucideIcons.camera,
+                            size: 20,
+                            color: palette.textSecondary,
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: 'Attach gallery photo',
+                          onPressed: _pickFromGallery,
+                          icon: Icon(
+                            LucideIcons.image,
+                            size: 20,
+                            color: palette.textSecondary,
+                          ),
+                        ),
+                        const Spacer(),
+                        Semantics(
+                          button: true,
+                          label: 'Start diagnosis',
+                          child: InkWell(
+                            onTap: _startWithPrompt,
+                            borderRadius: BorderRadius.circular(AppRadii.pill),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: AppSpacing.lg,
+                                vertical: 10,
+                              ),
+                              decoration: BoxDecoration(
+                                color: palette.primary,
+                                borderRadius:
+                                    BorderRadius.circular(AppRadii.pill),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    'Start',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelLarge
+                                        ?.copyWith(
+                                          color: Theme.of(context).brightness ==
+                                                  Brightness.dark
+                                              ? const Color(0xFF151311)
+                                              : Colors.white,
+                                        ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Icon(
+                                    LucideIcons.arrowUp,
+                                    size: 16,
+                                    color: Theme.of(context).brightness ==
+                                            Brightness.dark
+                                        ? const Color(0xFF151311)
+                                        : Colors.white,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
-            ),
-            const SizedBox(height: AppSpacing.md),
-            Text(
-              "What's happening with your phone?",
-              style: Theme.of(context).textTheme.displaySmall
-                  ?.copyWith(fontSize: 26, height: 1.2),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(
-              "Describe the issue in plain words or attach a photo. We'll check safety first.",
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-            const SizedBox(height: AppSpacing.xl),
-            Container(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.lg,
-                AppSpacing.md,
-                AppSpacing.md,
-                AppSpacing.md,
-              ),
-              decoration: BoxDecoration(
-                color: palette.surface,
-                borderRadius: BorderRadius.circular(AppRadii.xl),
-                border: Border.all(
-                  color: palette.primary.withValues(alpha: 0.7),
-                  width: 1.5,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: palette.primary.withValues(alpha: 0.06),
-                    blurRadius: 16,
-                    offset: const Offset(0, 6),
-                  ),
-                ],
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  TextField(
-                    controller: _composerCtrl,
-                    minLines: 2,
-                    maxLines: 4,
-                    textInputAction: TextInputAction.send,
-                    onSubmitted: (value) {
-                      if (value.trim().isNotEmpty) {
-                        _startConversation(prompt: value);
-                      }
-                    },
-                    decoration: InputDecoration(
-                      hintText: 'e.g., My battery drops 30% overnight and gets warm while charging...',
-                      filled: false,
-                      border: InputBorder.none,
-                      enabledBorder: InputBorder.none,
-                      focusedBorder: InputBorder.none,
-                      contentPadding: EdgeInsets.zero,
+
+              // Context-sensitive immediate safety warning
+              if (showInlineHazardAlert) ...[
+                const SizedBox(height: AppSpacing.md),
+                Container(
+                  padding: const EdgeInsets.all(AppSpacing.md),
+                  decoration: BoxDecoration(
+                    color: palette.criticalSurface,
+                    borderRadius: BorderRadius.circular(AppRadii.lg),
+                    border: Border.all(
+                      color: palette.critical.withValues(alpha: 0.35),
                     ),
                   ),
-                  const SizedBox(height: AppSpacing.md),
-                  Row(
+                  child: Row(
                     children: [
-                      _AttachmentPill(
-                        icon: LucideIcons.camera,
-                        label: 'Camera',
-                        onTap: _attachFromCamera,
+                      Icon(
+                        LucideIcons.triangleAlert,
+                        size: 20,
+                        color: palette.critical,
                       ),
                       const SizedBox(width: AppSpacing.sm),
-                      _AttachmentPill(
-                        icon: LucideIcons.image,
-                        label: 'Gallery',
-                        onTap: _attachFromGallery,
-                      ),
-                      const Spacer(),
-                      Material(
-                        color: palette.primary,
-                        shape: const CircleBorder(),
-                        child: IconButton(
-                          icon: Icon(
-                            LucideIcons.arrowUp,
-                            size: 20,
-                            color:
-                                Theme.of(context).brightness == Brightness.dark
-                                ? const Color(0xFF07211E)
-                                : Colors.white,
-                          ),
-                          tooltip: 'Start diagnostic chat',
-                          onPressed: () {
-                            final text = _composerCtrl.text.trim();
-                            _startConversation(
-                              prompt: text.isEmpty
-                                  ? 'Help me check an issue with my phone.'
-                                  : text,
-                            );
-                          },
+                      Expanded(
+                        child: Text(
+                          'Possible safety hazard mentioned. Unplug the phone and tap Diagnose for emergency steps.',
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodySmall
+                              ?.copyWith(color: palette.criticalOnSurface),
                         ),
                       ),
                     ],
                   ),
-                ],
-              ),
-            ),
-            const SizedBox(height: AppSpacing.md),
-            InkWell(
-              onTap: () => context.push('/safety/critical'),
-              borderRadius: BorderRadius.circular(AppRadii.md),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.xs,
-                  vertical: AppSpacing.xs,
                 ),
-                child: Row(
-                  children: [
-                    Icon(
-                      LucideIcons.shieldAlert,
-                      size: 16,
-                      color: palette.warning,
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: Text(
-                        'Swollen battery, smoke, or liquid? Tap for urgent safety steps.',
-                        style: Theme.of(context).textTheme.bodySmall
-                            ?.copyWith(color: palette.textSecondary),
-                      ),
-                    ),
-                    Icon(
-                      LucideIcons.chevronRight,
-                      size: 16,
-                      color: palette.textMuted,
-                    ),
-                  ],
+              ],
+
+              const SizedBox(height: AppSpacing.xl),
+              Text(
+                'Device categories',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: AppSpacing.md),
+
+              // 9-tile universal device category grid
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: _deviceCategoryTiles.length,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 3,
+                  mainAxisSpacing: AppSpacing.sm,
+                  crossAxisSpacing: AppSpacing.sm,
+                  childAspectRatio: 1.05,
                 ),
-              ),
-            ),
-            const SizedBox(height: AppSpacing.xxl),
-            Text(
-              'Common issues',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: AppSpacing.md),
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: _commonIssues.length,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                mainAxisSpacing: AppSpacing.md,
-                crossAxisSpacing: AppSpacing.md,
-                childAspectRatio: 1.55,
-              ),
-              itemBuilder: (context, index) {
-                final issue = _commonIssues[index];
-                return Material(
-                  color: palette.surface,
-                  borderRadius: BorderRadius.circular(AppRadii.lg),
-                  child: InkWell(
-                    onTap: () => _startConversation(
-                      prompt: issue.prompt,
-                      symptomId: issue.symptomId,
-                    ),
+                itemBuilder: (context, index) {
+                  final item = _deviceCategoryTiles[index];
+                  return InkWell(
+                    onTap: () => _startCategory(item.id, item.title),
                     borderRadius: BorderRadius.circular(AppRadii.lg),
                     child: Container(
-                      padding: const EdgeInsets.all(AppSpacing.lg),
+                      padding: const EdgeInsets.all(AppSpacing.sm),
                       decoration: BoxDecoration(
+                        color: palette.surface,
                         borderRadius: BorderRadius.circular(AppRadii.lg),
                         border: Border.all(color: palette.border),
                       ),
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Container(
                             width: 36,
                             height: 36,
                             decoration: BoxDecoration(
-                              color: palette.primarySoft,
-                              shape: BoxShape.circle,
+                              color: item.tint.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(AppRadii.sm),
                             ),
-                            child: Icon(
-                              issue.icon,
-                              size: 18,
-                              color: palette.primary,
-                            ),
+                            child: Icon(item.icon, size: 18, color: item.tint),
                           ),
+                          const SizedBox(height: 6),
                           Text(
-                            issue.label,
-                            style: Theme.of(context).textTheme.labelLarge,
+                            item.title,
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.labelMedium,
                           ),
                         ],
                       ),
                     ),
-                  ),
-                );
-              },
-            ),
-          ],
+                  );
+                },
+              ),
+            ],
+          ),
         ),
       ),
       bottomNavigationBar: RepairLensBottomNav(
         currentIndex: 0,
-        onTap: (index) {
-          switch (index) {
-            case 0:
-              context.go('/home');
-            case 1:
-              context.go('/scan');
-            case 2:
-              context.go('/history');
-          }
+        onTap: (idx) {
+          if (idx == 1) context.go('/scan');
+          if (idx == 2) context.go('/history');
         },
-      ),
-    );
-  }
-}
-
-class _AttachmentPill extends StatelessWidget {
-  const _AttachmentPill({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.palette;
-    return Material(
-      color: palette.surfaceElevated,
-      borderRadius: BorderRadius.circular(AppRadii.pill),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppRadii.pill),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.md,
-            vertical: AppSpacing.sm,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 15, color: palette.textPrimary),
-              const SizedBox(width: 6),
-              Text(label, style: Theme.of(context).textTheme.labelMedium),
-            ],
-          ),
-        ),
       ),
     );
   }

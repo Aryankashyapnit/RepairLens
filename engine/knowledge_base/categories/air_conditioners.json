@@ -1,0 +1,832 @@
+{
+  "schema_version": "1.0.0",
+  "device_category": "air_conditioners",
+  "records": [
+    {
+      "fault_id": "AC-001",
+      "device_category": "air_conditioners",
+      "category": "Cooling Performance",
+      "symptoms": "AC blows air that is not cold / room stays warm",
+      "symptom_keywords": [
+        "not cooling",
+        "warm air",
+        "no cold air"
+      ],
+      "contradictory_signals": [
+        "ice cold air"
+      ],
+      "possible_causes": "Clogged air filters, dirty condenser coils, low refrigerant, or compressor not engaging",
+      "diagnostic_questions": "Is the outdoor unit fan and compressor running?",
+      "safe_troubleshooting_steps": "Set thermostat 5 degrees below room temp in Cool mode; clean washable indoor air filters; ensure outdoor unit has clear airflow",
+      "approved_action_ids": [
+        "ACT-AC-001"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-002",
+      "device_category": "air_conditioners",
+      "category": "Cooling Performance",
+      "symptoms": "Ice or frost forming on indoor evaporator coil or copper pipes",
+      "symptom_keywords": [
+        "ice on ac",
+        "frozen coil",
+        "frost on pipes"
+      ],
+      "contradictory_signals": [
+        "normal condensation"
+      ],
+      "possible_causes": "Restricted airflow from dirty filter, failed indoor blower, or low refrigerant charge",
+      "diagnostic_questions": "Is airflow from the indoor vents very weak?",
+      "safe_troubleshooting_steps": "Turn AC off (or Fan-only mode) to let ice melt safely; clean indoor filter; if ice returns, call HVAC technician",
+      "approved_action_ids": [
+        "ACT-AC-002"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-003",
+      "device_category": "air_conditioners",
+      "category": "Water & Drainage",
+      "symptoms": "Indoor AC unit dripping or leaking water down the wall",
+      "symptom_keywords": [
+        "leaking water",
+        "dripping indoor",
+        "water leak"
+      ],
+      "contradictory_signals": [
+        "dry wall"
+      ],
+      "possible_causes": "Blocked condensate drain line, algae buildup, or tilted drain pan",
+      "diagnostic_questions": "Is water coming from the front indoor unit rather than outdoors?",
+      "safe_troubleshooting_steps": "Turn off AC; check that the outdoor drain hose is not kinked or submerged in a bucket; schedule drain-line flush",
+      "approved_action_ids": [
+        "ACT-AC-003"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-004",
+      "device_category": "air_conditioners",
+      "category": "Power & Electrical",
+      "symptoms": "AC will not turn on at all (no display, no beep)",
+      "symptom_keywords": [
+        "ac dead",
+        "won't turn on",
+        "no display"
+      ],
+      "contradictory_signals": [
+        "display lights"
+      ],
+      "possible_causes": "Tripped home circuit breaker, blown plug fuse, or dead remote batteries",
+      "diagnostic_questions": "Did the wall circuit breaker or stabilizer trip?",
+      "safe_troubleshooting_steps": "Check home MCB/breaker once (do not repeatedly reset if it trips again); test remote batteries; check power outlet",
+      "approved_action_ids": [
+        "ACT-AC-004"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-005",
+      "device_category": "air_conditioners",
+      "category": "Power & Electrical",
+      "symptoms": "AC trips the circuit breaker immediately when compressor starts",
+      "symptom_keywords": [
+        "trips breaker",
+        "mcb trips",
+        "breaker trips"
+      ],
+      "contradictory_signals": [
+        "stays powered"
+      ],
+      "possible_causes": "Shorted compressor winding, seized fan motor, or overloaded circuit",
+      "diagnostic_questions": "Does the breaker trip immediately or after 3 minutes when cooling starts?",
+      "safe_troubleshooting_steps": "Do not keep resetting the tripped breaker; leave unit off and contact a licensed electrician/HVAC technician",
+      "approved_action_ids": [
+        "ACT-AC-005"
+      ],
+      "risk_tier": 3,
+      "risk_label": "Critical Safety Stop",
+      "mandatory_safety_stop": true,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-006",
+      "device_category": "air_conditioners",
+      "category": "Odor & Air Quality",
+      "symptoms": "Musty or moldy smell coming from AC vents",
+      "symptom_keywords": [
+        "musty smell",
+        "mold smell",
+        "bad odor"
+      ],
+      "contradictory_signals": [
+        "fresh air"
+      ],
+      "possible_causes": "Biofilm/mold growth on damp evaporator fins or standing water in drain pan",
+      "diagnostic_questions": "Does the smell worsen right after turning the unit on?",
+      "safe_troubleshooting_steps": "Wash removable dust filters with mild soap and dry completely; run Fan mode 30 mins after cooling; schedule deep coil cleaning",
+      "approved_action_ids": [
+        "ACT-AC-006"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-007",
+      "device_category": "air_conditioners",
+      "category": "Noise & Vibration",
+      "symptoms": "Loud rattling or buzzing noise from indoor or outdoor unit",
+      "symptom_keywords": [
+        "loud rattling",
+        "buzzing ac",
+        "vibrating"
+      ],
+      "contradictory_signals": [
+        "quiet running"
+      ],
+      "possible_causes": "Loose front panel/mounting screws, debris in fan shroud, or failing fan bearing",
+      "diagnostic_questions": "Is the noise coming from the indoor blower or outdoor condenser?",
+      "safe_troubleshooting_steps": "Check that the indoor front cover is latched securely; clear visible leaves outside the outdoor grille while powered off",
+      "approved_action_ids": [
+        "ACT-AC-007"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-008",
+      "device_category": "air_conditioners",
+      "category": "Controls & Sensors",
+      "symptoms": "AC remote control unresponsive or display blank",
+      "symptom_keywords": [
+        "remote not working",
+        "blank remote"
+      ],
+      "contradictory_signals": [
+        "ac responds"
+      ],
+      "possible_causes": "Depleted remote batteries, corroded battery contacts, or blocked IR receiver",
+      "diagnostic_questions": "Does the AC turn on using the manual power button on the indoor unit?",
+      "safe_troubleshooting_steps": "Replace remote batteries; point phone camera at IR emitter to check blink; test manual unit button",
+      "approved_action_ids": [
+        "ACT-AC-008"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-009",
+      "device_category": "air_conditioners",
+      "category": "Cooling Performance",
+      "symptoms": "AC turns on and off every few minutes (short cycling)",
+      "symptom_keywords": [
+        "short cycling",
+        "stops every few minutes"
+      ],
+      "contradictory_signals": [
+        "steady cooling"
+      ],
+      "possible_causes": "Dirty condenser coil, oversized unit, or faulty room temperature thermistor",
+      "diagnostic_questions": "Does the room reach the target temperature before it shuts off?",
+      "safe_troubleshooting_steps": "Clean indoor air filters and ensure curtains/furniture do not block the unit; schedule thermistor/pressure check",
+      "approved_action_ids": [
+        "ACT-AC-009"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-010",
+      "device_category": "air_conditioners",
+      "category": "Error Codes",
+      "symptoms": "AC indoor display blinking an error code (E1, E4, CH, P1)",
+      "symptom_keywords": [
+        "error code",
+        "blinking light",
+        "e1",
+        "e4"
+      ],
+      "contradictory_signals": [
+        "normal temp display"
+      ],
+      "possible_causes": "Communication fault, thermistor error, or inverter protection lock",
+      "diagnostic_questions": "Which exact alphanumeric code is blinking on the panel?",
+      "safe_troubleshooting_steps": "Note the exact code and model number; power off at breaker for 3 minutes once; share code with technician",
+      "approved_action_ids": [
+        "ACT-AC-010"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-011",
+      "device_category": "air_conditioners",
+      "category": "Refrigerant & Safety",
+      "symptoms": "Hissing sound and chemical/sweet smell from AC pipes",
+      "symptom_keywords": [
+        "hissing",
+        "refrigerant leak",
+        "chemical smell",
+        "freon"
+      ],
+      "contradictory_signals": [
+        "silent pipes"
+      ],
+      "possible_causes": "Pressurized refrigerant leak from cracked flare nut or corroded coil",
+      "diagnostic_questions": "Do you hear continuous hissing near the indoor or outdoor copper lines?",
+      "safe_troubleshooting_steps": "Turn off AC, ventilate the room, avoid open flames, and call a certified HVAC technician",
+      "approved_action_ids": [
+        "ACT-AC-011"
+      ],
+      "risk_tier": 3,
+      "risk_label": "Critical Safety Stop",
+      "mandatory_safety_stop": true,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-012",
+      "device_category": "air_conditioners",
+      "category": "Electrical & Safety",
+      "symptoms": "Burning plastic smell or smoke from AC unit or wall socket",
+      "symptom_keywords": [
+        "burning smell",
+        "smoke",
+        "melted plug"
+      ],
+      "contradictory_signals": [
+        "no odor"
+      ],
+      "possible_causes": "Overheated terminal block, arcing relay, or melted power plug",
+      "diagnostic_questions": "Is the wall plug or isolator switch warm or discolored?",
+      "safe_troubleshooting_steps": "Switch off power at the main breaker if safe; do not restart; arrange urgent electrical inspection",
+      "approved_action_ids": [
+        "ACT-AC-012"
+      ],
+      "risk_tier": 3,
+      "risk_label": "Critical Safety Stop",
+      "mandatory_safety_stop": true,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-013",
+      "device_category": "air_conditioners",
+      "category": "Cooling Performance",
+      "symptoms": "Outdoor AC fan is not spinning while compressor hums",
+      "symptom_keywords": [
+        "outdoor fan stopped",
+        "fan not spinning"
+      ],
+      "contradictory_signals": [
+        "fan spinning"
+      ],
+      "possible_causes": "Failing outdoor fan capacitor, seized fan motor, or obstructed blade",
+      "diagnostic_questions": "Can you see the outdoor fan blades stationary while the unit hums?",
+      "safe_troubleshooting_steps": "Turn off the AC to prevent compressor overheating; do not poke blades with power on; call HVAC service",
+      "approved_action_ids": [
+        "ACT-AC-013"
+      ],
+      "risk_tier": 2,
+      "risk_label": "Priority Warning",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-014",
+      "device_category": "air_conditioners",
+      "category": "Cooling Performance",
+      "symptoms": "Weak airflow from indoor AC vents even on High fan speed",
+      "symptom_keywords": [
+        "weak airflow",
+        "low air",
+        "barely blowing"
+      ],
+      "contradictory_signals": [
+        "strong airflow"
+      ],
+      "possible_causes": "Severely clogged air filter, dusty blower wheel, or iced-over coil",
+      "diagnostic_questions": "Have the washable filters been cleaned in the last month?",
+      "safe_troubleshooting_steps": "Power off and wash the indoor dust filters; allow to dry completely before reinstalling",
+      "approved_action_ids": [
+        "ACT-AC-014"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-015",
+      "device_category": "air_conditioners",
+      "category": "Controls & Sensors",
+      "symptoms": "AC louvers/swing blades stuck and will not oscillate",
+      "symptom_keywords": [
+        "louvers stuck",
+        "swing not working"
+      ],
+      "contradictory_signals": [
+        "louvers move"
+      ],
+      "possible_causes": "Disengaged louver clip or failed stepper swing motor",
+      "diagnostic_questions": "Did someone manually push the horizontal vane?",
+      "safe_troubleshooting_steps": "Do not force the plastic vane by hand; toggle Swing on remote; consult service if stripped",
+      "approved_action_ids": [
+        "ACT-AC-015"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-016",
+      "device_category": "air_conditioners",
+      "category": "Water & Drainage",
+      "symptoms": "Outdoor AC unit dripping water continuously in summer",
+      "symptom_keywords": [
+        "outdoor dripping",
+        "water outside"
+      ],
+      "contradictory_signals": [
+        "normal drain"
+      ],
+      "possible_causes": "Normal condensate drainage (or condensation on uninsulated suction line)",
+      "diagnostic_questions": "Is the water coming cleanly from the drain pipe?",
+      "safe_troubleshooting_steps": "Verify drain pipe is routed away from walkways; normal during humid cooling",
+      "approved_action_ids": [
+        "ACT-AC-016"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-017",
+      "device_category": "air_conditioners",
+      "category": "Cooling Performance",
+      "symptoms": "Inverter AC struggles to cool during peak afternoon heat",
+      "symptom_keywords": [
+        "weak cooling afternoon",
+        "hot afternoon"
+      ],
+      "contradictory_signals": [
+        "cools at night"
+      ],
+      "possible_causes": "Direct sunlight on outdoor condenser, dirty outdoor fins, or undersized capacity",
+      "diagnostic_questions": "Is the outdoor unit installed in an enclosed/unventilated shaft?",
+      "safe_troubleshooting_steps": "Clean indoor filters; ensure outdoor unit has >30cm clearance; close blinds in sunlit rooms",
+      "approved_action_ids": [
+        "ACT-AC-017"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-018",
+      "device_category": "air_conditioners",
+      "category": "Power & Electrical",
+      "symptoms": "Voltage stabilizer clicking repeatedly or showing High/Low cut",
+      "symptom_keywords": [
+        "stabilizer clicking",
+        "low voltage",
+        "high voltage"
+      ],
+      "contradictory_signals": [
+        "steady green"
+      ],
+      "possible_causes": "Unstable mains grid voltage outside AC operating window",
+      "diagnostic_questions": "Do room lights also dim or flicker when the stabilizer clicks?",
+      "safe_troubleshooting_steps": "Keep AC off until mains voltage stabilizes; have an electrician check home supply",
+      "approved_action_ids": [
+        "ACT-AC-018"
+      ],
+      "risk_tier": 2,
+      "risk_label": "Priority Warning",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-019",
+      "device_category": "air_conditioners",
+      "category": "Noise & Vibration",
+      "symptoms": "Gurgling or bubbling sound from indoor AC unit",
+      "symptom_keywords": [
+        "gurgling",
+        "bubbling sound"
+      ],
+      "contradictory_signals": [
+        "quiet airflow"
+      ],
+      "possible_causes": "Normal refrigerant expansion or partial condensate drain trap airlock",
+      "diagnostic_questions": "Does the sound happen mostly right after startup or shutdown?",
+      "safe_troubleshooting_steps": "Check that the outdoor drain hose end is not submerged in water",
+      "approved_action_ids": [
+        "ACT-AC-019"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-020",
+      "device_category": "air_conditioners",
+      "category": "Connectivity",
+      "symptoms": "Smart Wi-Fi AC app cannot connect or control the unit",
+      "symptom_keywords": [
+        "wifi ac",
+        "app offline",
+        "smart ac"
+      ],
+      "contradictory_signals": [
+        "app works"
+      ],
+      "possible_causes": "2.4 GHz Wi-Fi router change or lost pairing mode",
+      "diagnostic_questions": "Did your home Wi-Fi password or router change recently?",
+      "safe_troubleshooting_steps": "Confirm 2.4 GHz Wi-Fi network is active; re-run Wi-Fi pairing per manufacturer manual",
+      "approved_action_ids": [
+        "ACT-AC-020"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-021",
+      "device_category": "air_conditioners",
+      "category": "Cooling Performance",
+      "symptoms": "Room cools unevenly; cold near AC but warm across room",
+      "symptom_keywords": [
+        "uneven cooling",
+        "only cold near ac"
+      ],
+      "contradictory_signals": [
+        "even room temp"
+      ],
+      "possible_causes": "Incorrect vane angle, blocked return air, or room doors left open",
+      "diagnostic_questions": "Are ceiling fans running to circulate cool air?",
+      "safe_troubleshooting_steps": "Adjust horizontal louvers upward for cool air dispersion; keep doors/windows closed",
+      "approved_action_ids": [
+        "ACT-AC-021"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-022",
+      "device_category": "air_conditioners",
+      "category": "Water & Drainage",
+      "symptoms": "AC spitting tiny water droplets out of the air vent",
+      "symptom_keywords": [
+        "spitting water",
+        "spraying water"
+      ],
+      "contradictory_signals": [
+        "dry air"
+      ],
+      "possible_causes": "High humidity with clogged filter, dirty blower wheel, or blocked drain",
+      "diagnostic_questions": "Is the room humidity very high or are windows open?",
+      "safe_troubleshooting_steps": "Close windows, clean indoor filters, and run Fan speed Medium/High; schedule coil/drain service if persistent",
+      "approved_action_ids": [
+        "ACT-AC-022"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-023",
+      "device_category": "air_conditioners",
+      "category": "Noise & Vibration",
+      "symptoms": "High-pitched squealing sound from AC indoor fan",
+      "symptom_keywords": [
+        "squealing",
+        "whining fan"
+      ],
+      "contradictory_signals": [
+        "smooth sound"
+      ],
+      "possible_causes": "Dry indoor blower sleeve bearing or misaligned fan bushing",
+      "diagnostic_questions": "Does the squeal change pitch with fan speed?",
+      "safe_troubleshooting_steps": "Schedule technician inspection to lubricate or replace the indoor blower bearing",
+      "approved_action_ids": [
+        "ACT-AC-023"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-024",
+      "device_category": "air_conditioners",
+      "category": "Power & Electrical",
+      "symptoms": "AC turns on by itself or beeps randomly",
+      "symptom_keywords": [
+        "turns on by itself",
+        "random beep"
+      ],
+      "contradictory_signals": [
+        "normal control"
+      ],
+      "possible_causes": "Timer schedule active, stuck manual button, or nearby IR remote interference",
+      "diagnostic_questions": "Is a Timer icon shown on the remote or indoor panel?",
+      "safe_troubleshooting_steps": "Cancel all timers on remote; cover remote temporarily to rule out stuck remote buttons",
+      "approved_action_ids": [
+        "ACT-AC-024"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-025",
+      "device_category": "air_conditioners",
+      "category": "Cooling Performance",
+      "symptoms": "AC heater/heat-pump mode blows cold air in winter",
+      "symptom_keywords": [
+        "heat mode cold",
+        "not heating"
+      ],
+      "contradictory_signals": [
+        "warm heat"
+      ],
+      "possible_causes": "Normal defrost cycle (takes 5-10 min) or faulty reversing valve",
+      "diagnostic_questions": "Is the outdoor unit frosted over during winter operation?",
+      "safe_troubleshooting_steps": "Wait 10 minutes for automatic defrost cycle to finish; check outdoor unit for ice buildup",
+      "approved_action_ids": [
+        "ACT-AC-025"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-026",
+      "device_category": "air_conditioners",
+      "category": "Electrical & Safety",
+      "symptoms": "Tingling electric shock when touching AC metal casing",
+      "symptom_keywords": [
+        "electric shock",
+        "tingling",
+        "shock on casing"
+      ],
+      "contradictory_signals": [
+        "no shock"
+      ],
+      "possible_causes": "Missing earth/ground connection or live wire insulation fault",
+      "diagnostic_questions": "Do you feel a shock when touching the outdoor brackets or indoor chassis?",
+      "safe_troubleshooting_steps": "Stop touching the unit, switch off the AC breaker immediately, and call a licensed electrician",
+      "approved_action_ids": [
+        "ACT-AC-026"
+      ],
+      "risk_tier": 3,
+      "risk_label": "Critical Safety Stop",
+      "mandatory_safety_stop": true,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-027",
+      "device_category": "air_conditioners",
+      "category": "Odor & Air Quality",
+      "symptoms": "Sour or vinegar-like smell from AC vents",
+      "symptom_keywords": [
+        "sour smell",
+        "vinegar smell"
+      ],
+      "contradictory_signals": [
+        "clean air"
+      ],
+      "possible_causes": "Stagnant condensate water or dirty evaporator coil",
+      "diagnostic_questions": "Has the AC been unused for several months?",
+      "safe_troubleshooting_steps": "Wash filters and run Fan-only mode for 30 minutes; schedule coil sanitation",
+      "approved_action_ids": [
+        "ACT-AC-027"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-028",
+      "device_category": "air_conditioners",
+      "category": "Noise & Vibration",
+      "symptoms": "Outdoor AC unit shakes wall or balcony railing",
+      "symptom_keywords": [
+        "outdoor shaking",
+        "wall vibrating"
+      ],
+      "contradictory_signals": [
+        "steady mount"
+      ],
+      "possible_causes": "Worn rubber anti-vibration pads or unbalanced outdoor fan blade",
+      "diagnostic_questions": "Did the vibration start after a storm or impact?",
+      "safe_troubleshooting_steps": "Inspect mounting brackets visually from a safe distance; schedule technician to replace rubber isolation pads",
+      "approved_action_ids": [
+        "ACT-AC-028"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-029",
+      "device_category": "air_conditioners",
+      "category": "Cooling Performance",
+      "symptoms": "AC runs continuously without ever reaching set temperature",
+      "symptom_keywords": [
+        "runs non stop",
+        "never reaches temp"
+      ],
+      "contradictory_signals": [
+        "cycles normally"
+      ],
+      "possible_causes": "Open windows/heat load, dirty coils, or low refrigerant efficiency",
+      "diagnostic_questions": "Is the set temperature realistic (24C / 75F) or set to 16C?",
+      "safe_troubleshooting_steps": "Set thermostat to 24C, close doors/windows, clean filters; call HVAC tech if still unable to cool",
+      "approved_action_ids": [
+        "ACT-AC-029"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "AC-030",
+      "device_category": "air_conditioners",
+      "category": "Controls & Sensors",
+      "symptoms": "Window/split AC displays room temperature wildly inaccurately",
+      "symptom_keywords": [
+        "wrong temperature",
+        "sensor off"
+      ],
+      "contradictory_signals": [
+        "accurate temp"
+      ],
+      "possible_causes": "Intake thermistor touching cold coil or positioned in direct sunlight",
+      "diagnostic_questions": "Does the unit shut off too early or run too long?",
+      "safe_troubleshooting_steps": "Keep curtains closed if sun hits unit; have technician reposition or replace intake thermistor",
+      "approved_action_ids": [
+        "ACT-AC-030"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.lg.com/us/support/help-library",
+      "device_applicability": "Split, window, and inverter air conditioners",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    }
+  ]
+}

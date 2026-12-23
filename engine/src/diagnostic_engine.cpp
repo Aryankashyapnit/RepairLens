@@ -120,8 +120,23 @@ struct RankedFault {
 
 DiagnosticEngine::DiagnosticEngine(std::string knowledge_base_path)
     : knowledge_base_path_(std::move(knowledge_base_path)) {
+    static const std::vector<std::string> kCategoryFiles = {
+        "laptops.json",
+        "air_conditioners.json",
+        "refrigerators.json",
+        "washing_machines.json",
+        "televisions.json",
+    };
+
     if (!knowledge_base_path_.empty()) {
         kb_.loadFromFile(knowledge_base_path_, &last_error_);
+        const size_t slash = knowledge_base_path_.find_last_of("/\\");
+        const std::string base_dir =
+            slash == std::string::npos ? "." : knowledge_base_path_.substr(0, slash);
+        for (const auto& cf : kCategoryFiles) {
+            std::string ignored;
+            kb_.appendFromFile(base_dir + "/categories/" + cf, &ignored);
+        }
     } else {
         const std::vector<std::string> candidates = {
             "engine/knowledge_base/repairlens_faults.json",
@@ -134,6 +149,13 @@ DiagnosticEngine::DiagnosticEngine(std::string knowledge_base_path)
             if (kb_.loadFromFile(candidate, &err)) {
                 knowledge_base_path_ = candidate;
                 last_error_.clear();
+                const size_t slash = candidate.find_last_of("/\\");
+                const std::string base_dir =
+                    slash == std::string::npos ? "." : candidate.substr(0, slash);
+                for (const auto& cf : kCategoryFiles) {
+                    std::string ignored;
+                    kb_.appendFromFile(base_dir + "/categories/" + cf, &ignored);
+                }
                 return;
             }
             last_error_ = err;
@@ -172,9 +194,9 @@ DiagnosticResult DiagnosticEngine::evaluate(const SymptomInput& input, size_t to
         stop_finding.risk_tier = 3;
         stop_finding.mandatory_safety_stop = true;
         stop_finding.recommended_checks = {
-            "Unplug the phone from power and turn it off if safe to do so.",
-            "Place on a non-flammable surface away from heat or bedding.",
-            "Do not open, press, puncture, or charge this device."
+            "Unplug or disconnect the device from power if safe to do so.",
+            "Move away from heat, smoke, water, or flammable materials.",
+            "Do not open the enclosure, touch internal wiring, or bypass safety switches."
         };
         result.findings.push_back(std::move(stop_finding));
         return result;
@@ -196,8 +218,15 @@ DiagnosticResult DiagnosticEngine::evaluate(const SymptomInput& input, size_t to
         return result;
     }
 
+    const std::string requested_cat = toLower(trim(input.device_category));
+    const bool filter_by_category =
+        !requested_cat.empty() && requested_cat != "auto" && requested_cat != "all";
+
     std::vector<RankedFault> ranked;
     for (const auto& rec : kb_.records()) {
+        if (filter_by_category && toLower(rec.device_category) != requested_cat) {
+            continue;
+        }
         double score = 0.0;
         const std::string sym_lower = toLower(rec.symptoms);
         const std::string cat_lower = toLower(rec.category);
@@ -274,9 +303,9 @@ DiagnosticResult DiagnosticEngine::evaluate(const SymptomInput& input, size_t to
         stop_finding.risk_tier = 3;
         stop_finding.mandatory_safety_stop = true;
         stop_finding.recommended_checks = {
-            "Unplug the phone from power and turn it off if safe to do so.",
-            "Place on a non-flammable surface away from heat or bedding.",
-            "Do not open, press, puncture, or charge this device."
+            "Unplug or disconnect the device from power if safe to do so.",
+            "Move away from heat, smoke, water, or flammable materials.",
+            "Do not open the enclosure, touch internal wiring, or bypass safety switches."
         };
         result.findings.push_back(std::move(stop_finding));
         return result;

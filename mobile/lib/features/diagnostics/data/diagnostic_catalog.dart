@@ -42,14 +42,187 @@ class QuestionnaireQuestion {
   final List<QuestionnaireOption> options;
 }
 
+class DeviceCategoryMeta {
+  const DeviceCategoryMeta({
+    required this.id,
+    required this.label,
+    required this.supportStatus,
+    required this.brandsAndModels,
+  });
+
+  final String id;
+  final String label;
+  final String supportStatus; // 'supported' | 'experimental' | 'unsupported'
+  final Map<String, List<String>> brandsAndModels;
+}
+
 abstract final class DiagnosticCatalog {
+  static const List<DeviceCategoryMeta> deviceCategories = [
+    DeviceCategoryMeta(
+      id: 'smartphones',
+      label: 'Smartphones',
+      supportStatus: 'supported',
+      brandsAndModels: brandsAndModels,
+    ),
+    DeviceCategoryMeta(
+      id: 'laptops',
+      label: 'Computers',
+      supportStatus: 'experimental',
+      brandsAndModels: {
+        'Apple': ['MacBook Air M3', 'MacBook Pro 14', 'iMac'],
+        'Dell': ['XPS 13', 'Inspiron 15', 'Latitude 5440'],
+        'HP': ['Pavilion 15', 'Envy x360', 'Victus 16'],
+        'Lenovo': ['ThinkPad X1', 'IdeaPad Slim 5', 'Legion 5'],
+        'Asus': ['Zenbook 14', 'ROG Strix', 'VivoBook 16'],
+      },
+    ),
+    DeviceCategoryMeta(
+      id: 'air_conditioners',
+      label: 'AC',
+      supportStatus: 'experimental',
+      brandsAndModels: {
+        'LG': ['Dual Inverter Split AC', 'Window Inverter AC'],
+        'Daikin': ['Split Inverter 1.5T', 'Standard Split AC'],
+        'Voltas': ['1.5T Inverter Split', 'Window AC'],
+        'Samsung': ['WindFree Split AC', 'Convertible 5-in-1'],
+        'Blue Star': ['Inverter Split AC', 'Fixed Speed Split'],
+      },
+    ),
+    DeviceCategoryMeta(
+      id: 'refrigerators',
+      label: 'Refrigerator',
+      supportStatus: 'experimental',
+      brandsAndModels: {
+        'LG': ['Frost-Free Double Door', 'Side-by-Side', 'Single Door'],
+        'Samsung': ['Digital Inverter Double Door', 'French Door'],
+        'Whirlpool': ['Intellifresh Double Door', 'Single Door'],
+        'Haier': ['Bottom Mounted Fridge', 'Side-by-Side'],
+      },
+    ),
+    DeviceCategoryMeta(
+      id: 'washing_machines',
+      label: 'Washing machine',
+      supportStatus: 'experimental',
+      brandsAndModels: {
+        'LG': ['Direct Drive Front Load', 'Top Load Smart Inverter'],
+        'Samsung': ['EcoBubble Front Load', 'Wobble Top Load'],
+        'Bosch': ['Serie 6 Front Load', 'Serie 4 Front Load'],
+        'IFB': ['Senator Front Load', 'Executive Top Load'],
+        'Whirlpool': ['360 Bloomwash Top Load', 'FreshCare Front Load'],
+      },
+    ),
+    DeviceCategoryMeta(
+      id: 'televisions',
+      label: 'TV',
+      supportStatus: 'experimental',
+      brandsAndModels: {
+        'Sony': ['Bravia OLED', 'Bravia 4K LED'],
+        'LG': ['OLED C-Series', '4K UHD Smart TV'],
+        'Samsung': ['QLED 4K', 'Crystal UHD'],
+        'Xiaomi': ['Smart TV X Series', 'OLED Vision'],
+      },
+    ),
+    DeviceCategoryMeta(
+      id: 'kitchen_appliances',
+      label: 'Kitchen appliances',
+      supportStatus: 'unsupported',
+      brandsAndModels: {},
+    ),
+    DeviceCategoryMeta(
+      id: 'electrical_equipment',
+      label: 'Electrical equipment',
+      supportStatus: 'unsupported',
+      brandsAndModels: {},
+    ),
+    DeviceCategoryMeta(
+      id: 'auto',
+      label: 'All devices',
+      supportStatus: 'experimental',
+      brandsAndModels: brandsAndModels,
+    ),
+  ];
+
+  static Map<String, List<String>> brandsForCategory(String categoryId) {
+    for (final c in deviceCategories) {
+      if (c.id == categoryId && c.brandsAndModels.isNotEmpty) {
+        return c.brandsAndModels;
+      }
+    }
+    return brandsAndModels;
+  }
+
+  static List<SafetyHazardItem> safetyHazardsForCategory(String categoryId) {
+    if (categoryId == 'auto' ||
+        categoryId == 'smartphones' ||
+        categoryId == 'laptops') {
+      return safetyHazards;
+    }
+    if (categoryId == 'air_conditioners' || categoryId == 'refrigerators') {
+      return const [
+        SafetyHazardItem(
+          id: 'electrical_shock',
+          title: 'Electric shock or tingling on casing',
+          subtitle: 'Shock when touching metal frame or plug',
+          isCritical: true,
+        ),
+        SafetyHazardItem(
+          id: 'smoke_or_sparks',
+          title: 'Smoke, burning smell, or sparks',
+          subtitle: 'Active electrical or melted plug hazard',
+          isCritical: true,
+        ),
+        SafetyHazardItem(
+          id: 'gas_or_refrigerant',
+          title: 'Hissing pipe or chemical/gas odor',
+          subtitle: 'Possible refrigerant or gas leak',
+          isCritical: true,
+        ),
+        SafetyHazardItem(
+          id: 'liquid_exposure',
+          title: 'Water leaking onto live plug or wiring',
+          subtitle: 'Mains electricity near standing water',
+          isCritical: true,
+        ),
+      ];
+    }
+    return const [
+      SafetyHazardItem(
+        id: 'electrical_shock',
+        title: 'Electric shock or tripping breaker',
+        subtitle: 'Tingling on metal body or MCB tripping repeatedly',
+        isCritical: true,
+      ),
+      SafetyHazardItem(
+        id: 'smoke_or_sparks',
+        title: 'Smoke, burning smell, or sparks',
+        subtitle: 'Active electrical or thermal hazard',
+        isCritical: true,
+      ),
+      SafetyHazardItem(
+        id: 'liquid_exposure',
+        title: 'Water contacting power cord or controls',
+        subtitle: 'Water and mains electricity exposure',
+        isCritical: true,
+      ),
+      SafetyHazardItem(
+        id: 'moving_parts',
+        title: 'Exposed moving parts or damaged enclosure',
+        subtitle: 'Broken guard, latch, or sharp exposed components',
+        isCritical: true,
+      ),
+    ];
+  }
+
   static const Map<String, List<String>> brandsAndModels = {
+    'Vivo': ['Vivo X200', 'Vivo V40 Pro', 'Vivo T3 5G', 'Vivo Y200'],
+    'Oppo': ['Oppo Find X8', 'Oppo Reno 12 Pro', 'Oppo F27 Pro+', 'Oppo A3 Pro'],
+    'Realme': ['Realme GT 6', 'Realme 13 Pro+', 'Realme Narzo 70', 'Realme P1 5G'],
+    'Xiaomi': ['Xiaomi 14', 'Redmi Note 13 Pro', 'POCO F6', 'Redmi 13 5G'],
+    'Samsung': ['Galaxy S24 Ultra', 'Galaxy S23', 'Galaxy A55', 'Galaxy M35'],
+    'Motorola': ['Edge 50 Pro', 'Moto G85', 'Razr 50', 'Moto G64'],
+    'OnePlus': ['OnePlus 13', 'OnePlus 12', 'OnePlus Nord 4', 'OnePlus Nord CE 4'],
     'Apple': ['iPhone 16 Pro', 'iPhone 15', 'iPhone 14', 'iPhone 13'],
-    'Samsung': ['Galaxy S24 Ultra', 'Galaxy S23', 'Galaxy A55', 'Galaxy S22'],
-    'Google': ['Pixel 9 Pro', 'Pixel 8', 'Pixel 7a', 'Pixel 6'],
-    'OnePlus': ['OnePlus 13', 'OnePlus 12', 'OnePlus Nord 4', 'OnePlus 11'],
-    'Xiaomi': ['Xiaomi 14', 'Redmi Note 13 Pro', 'POCO F6', 'Xiaomi 13'],
-    'Motorola': ['Edge 50 Pro', 'Moto G85', 'Razr 50', 'Edge 40'],
+    'Google': ['Pixel 9 Pro', 'Pixel 8', 'Pixel 7a', 'Pixel 6a'],
   };
 
   static const List<SafetyHazardItem> safetyHazards = [

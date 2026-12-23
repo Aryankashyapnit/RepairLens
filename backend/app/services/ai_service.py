@@ -297,12 +297,18 @@ class AIService:
             f"{self._model}:generateContent"
         )
         prompt = (
-            "Describe ONLY visible exterior smartphone conditions in this image. "
-            "Do NOT diagnose hidden internal faults, invent percentages, or suggest opening the phone. "
-            "Set safety_concern to true ONLY for severe hazards (bulging/swollen battery or lifted back/screen, "
-            "smoke, burn/char marks, exposed internal components/battery, or heavy liquid immersion), "
-            "and false for ordinary cosmetic wear or minor hairline screen cracks. "
-            'Respond ONLY with JSON: {"observations": [string], "safety_concern": boolean}.'
+            "You are inspecting an electrical or electronic device photo. Do NOT assume it is a smartphone.\n"
+            "Describe ONLY visible exterior conditions. Do NOT infer hidden internal electrical faults, "
+            "invent percentages, or suggest opening enclosures, touching live circuits, capacitors, or refrigerants.\n"
+            "Set safety_concern to true ONLY for severe hazards (swollen/bulging battery, smoke, burn/char marks, "
+            "exposed live wiring, frayed mains cord, heavy water immersion on mains equipment, or broken safety interlock), "
+            "and false for ordinary cosmetic wear or minor surface marks.\n"
+            "Respond ONLY with valid JSON matching keys:\n"
+            '{"device_category": "smartphones|laptops|air_conditioners|refrigerators|washing_machines|televisions|kitchen_appliances|electrical_equipment|unknown", '
+            '"possible_device_type": string, "visible_brand_or_model": string, '
+            '"observations": [string], "visible_damage": [string], '
+            '"image_quality": "clear|blurry|dark|partial", "missing_information": [string], '
+            '"safety_concern": boolean}.'
         )
         body = {
             "contents": [
@@ -316,7 +322,7 @@ class AIService:
             "generationConfig": {
                 "responseMimeType": "application/json",
                 "temperature": 0.1,
-                "maxOutputTokens": 200,
+                "maxOutputTokens": 320,
             },
         }
         headers = {"x-goog-api-key": self._api_key, "Content-Type": "application/json"}
@@ -343,9 +349,17 @@ class AIService:
                 .get("text", "")
             )
             parsed = json.loads(text)
+            obs = [str(x) for x in (parsed.get("observations") or [])][:4]
+            dmg = [str(x) for x in (parsed.get("visible_damage") or [])][:3]
+            combined_obs = obs + [d for d in dmg if d not in obs]
             result = {
                 "is_available": True,
-                "observations": [str(x) for x in (parsed.get("observations") or [])][:4],
+                "device_category": str(parsed.get("device_category") or "unknown"),
+                "possible_device_type": str(parsed.get("possible_device_type") or ""),
+                "visible_brand_or_model": str(parsed.get("visible_brand_or_model") or ""),
+                "image_quality": str(parsed.get("image_quality") or "clear"),
+                "observations": combined_obs[:5],
+                "missing_information": [str(x) for x in (parsed.get("missing_information") or [])][:3],
                 "safety_concern": bool(parsed.get("safety_concern", False)),
             }
             if isinstance(self._adapter, GeminiAIAdapter):

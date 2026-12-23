@@ -4,7 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 
 TextTheme buildRepairLensTextTheme(RepairLensPalette palette) {
-  final fontFamily = GoogleFonts.inter().fontFamily;
+  final fontFamily = GoogleFonts.plusJakartaSans().fontFamily;
   final base = ThemeData(
     brightness: palette == RepairLensPalette.dark
         ? Brightness.dark
@@ -14,26 +14,26 @@ TextTheme buildRepairLensTextTheme(RepairLensPalette palette) {
   return base.copyWith(
     displaySmall: base.displaySmall?.copyWith(
       fontFamily: fontFamily,
-      fontSize: 24,
-      fontWeight: FontWeight.w700,
-      height: 1.25,
-      letterSpacing: -0.48,
+      fontSize: 28,
+      fontWeight: FontWeight.w800,
+      height: 1.18,
+      letterSpacing: -0.6,
       color: palette.textPrimary,
     ),
     headlineSmall: base.headlineSmall?.copyWith(
       fontFamily: fontFamily,
       fontSize: 22,
       fontWeight: FontWeight.w700,
-      height: 1.28,
-      letterSpacing: -0.44,
+      height: 1.25,
+      letterSpacing: -0.4,
       color: palette.textPrimary,
     ),
     titleLarge: base.titleLarge?.copyWith(
       fontFamily: fontFamily,
       fontSize: 18,
-      fontWeight: FontWeight.w600,
+      fontWeight: FontWeight.w700,
       height: 1.3,
-      letterSpacing: -0.18,
+      letterSpacing: -0.2,
       color: palette.textPrimary,
     ),
     titleMedium: base.titleMedium?.copyWith(
@@ -41,7 +41,7 @@ TextTheme buildRepairLensTextTheme(RepairLensPalette palette) {
       fontSize: 16,
       fontWeight: FontWeight.w600,
       height: 1.35,
-      letterSpacing: -0.16,
+      letterSpacing: -0.15,
       color: palette.textPrimary,
     ),
     bodyMedium: base.bodyMedium?.copyWith(
@@ -70,7 +70,7 @@ TextTheme buildRepairLensTextTheme(RepairLensPalette palette) {
       fontSize: 12,
       fontWeight: FontWeight.w600,
       height: 1.2,
-      letterSpacing: 0.12,
+      letterSpacing: 0.1,
       color: palette.textPrimary,
     ),
     labelSmall: base.labelSmall?.copyWith(
@@ -78,7 +78,7 @@ TextTheme buildRepairLensTextTheme(RepairLensPalette palette) {
       fontSize: 11,
       fontWeight: FontWeight.w600,
       height: 1.25,
-      letterSpacing: 0.66,
+      letterSpacing: 0.5,
       color: palette.textMuted,
     ),
   );

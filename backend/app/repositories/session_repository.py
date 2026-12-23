@@ -17,6 +17,7 @@ class SessionRecord:
     expires_at: datetime
     status: SessionStatus = SessionStatus.CREATED
     safety_check_passed: bool = False
+    device_category: str = "auto"
     device_brand: str = "Unknown"
     device_model: str = "Unspecified device"
     is_manual_device: bool = False

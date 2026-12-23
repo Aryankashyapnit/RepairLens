@@ -1,0 +1,824 @@
+{
+  "schema_version": "1.0.0",
+  "device_category": "refrigerators",
+  "records": [
+    {
+      "fault_id": "REF-001",
+      "device_category": "refrigerators",
+      "category": "Cooling Performance",
+      "symptoms": "Refrigerator fresh-food section is warm while freezer is cold",
+      "symptom_keywords": [
+        "fridge warm freezer cold",
+        "fresh section warm"
+      ],
+      "contradictory_signals": [
+        "both cold"
+      ],
+      "possible_causes": "Blocked air damper/vent, frosted evaporator fan, or failed evaporator fan motor",
+      "diagnostic_questions": "Can you hear the fan running inside the freezer when the door switch is pressed?",
+      "safe_troubleshooting_steps": "Ensure food packages are not blocking air vents; check temperature setting; if frost covers back freezer wall, defrost safely or call service",
+      "approved_action_ids": [
+        "ACT-REF-001"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-002",
+      "device_category": "refrigerators",
+      "category": "Cooling Performance",
+      "symptoms": "Both refrigerator and freezer compartments are warm",
+      "symptom_keywords": [
+        "not cooling",
+        "both warm",
+        "fridge warm"
+      ],
+      "contradictory_signals": [
+        "cold inside"
+      ],
+      "possible_causes": "Demo/Shop mode enabled, dirty condenser coils, failed start relay, or compressor fault",
+      "diagnostic_questions": "Are the interior lights on while the compressor is completely silent?",
+      "safe_troubleshooting_steps": "Verify Demo/Cooling Off mode is not active; check power cord; ensure 5cm clearance behind fridge for airflow",
+      "approved_action_ids": [
+        "ACT-REF-002"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-003",
+      "device_category": "refrigerators",
+      "category": "Cooling Performance",
+      "symptoms": "Food in the fresh-food crisper drawer is freezing",
+      "symptom_keywords": [
+        "freezing food",
+        "milk frozen",
+        "veggies frozen"
+      ],
+      "contradictory_signals": [
+        "chilled properly"
+      ],
+      "possible_causes": "Thermostat set too cold, stuck air damper, or faulty temperature thermistor",
+      "diagnostic_questions": "Is the temperature dial/display set to the coldest level?",
+      "safe_troubleshooting_steps": "Adjust fridge target to 3-4C (37-39F); move liquids away from the rear cold-air vent",
+      "approved_action_ids": [
+        "ACT-REF-003"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-004",
+      "device_category": "refrigerators",
+      "category": "Frost & Defrost",
+      "symptoms": "Heavy frost or ice buildup on freezer back wall",
+      "symptom_keywords": [
+        "frost buildup",
+        "ice in freezer",
+        "icy back wall"
+      ],
+      "contradictory_signals": [
+        "frost free"
+      ],
+      "possible_causes": "Door left ajar, torn door gasket, or failed defrost heater/thermostat",
+      "diagnostic_questions": "Does the freezer door close and seal tightly all the way around?",
+      "safe_troubleshooting_steps": "Check that no food bins prevent the door from closing; clean door gasket with warm soapy water",
+      "approved_action_ids": [
+        "ACT-REF-004"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-005",
+      "device_category": "refrigerators",
+      "category": "Water & Leaks",
+      "symptoms": "Water pooling under crisper drawers inside refrigerator",
+      "symptom_keywords": [
+        "water inside fridge",
+        "puddle under drawers"
+      ],
+      "contradictory_signals": [
+        "dry bottom"
+      ],
+      "possible_causes": "Clogged defrost drain tube causing meltwater to overflow inside cabinet",
+      "diagnostic_questions": "Is there a sheet of ice at the bottom of the freezer?",
+      "safe_troubleshooting_steps": "Mop up standing water; check door seal; schedule technician to clear the rear defrost drain",
+      "approved_action_ids": [
+        "ACT-REF-005"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-006",
+      "device_category": "refrigerators",
+      "category": "Water & Leaks",
+      "symptoms": "Water leaking onto the kitchen floor under the fridge",
+      "symptom_keywords": [
+        "water on floor",
+        "fridge leaking"
+      ],
+      "contradictory_signals": [
+        "dry floor"
+      ],
+      "possible_causes": "Overflowing drain pan, cracked water-filter housing, or loose dispenser supply line",
+      "diagnostic_questions": "Does your refrigerator have an ice maker or water dispenser?",
+      "safe_troubleshooting_steps": "Check if water filter is twisted in securely; inspect visible rear drain pan if accessible while unplugged",
+      "approved_action_ids": [
+        "ACT-REF-006"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-007",
+      "device_category": "refrigerators",
+      "category": "Ice & Water",
+      "symptoms": "Ice maker stopped producing ice",
+      "symptom_keywords": [
+        "no ice",
+        "ice maker stopped"
+      ],
+      "contradictory_signals": [
+        "makes ice"
+      ],
+      "possible_causes": "Ice maker arm turned off, frozen fill tube, clogged water filter, or low water pressure",
+      "diagnostic_questions": "Is the ice maker switch/bail arm in the ON position?",
+      "safe_troubleshooting_steps": "Verify water supply valve is open; check if water filter needs replacement (every 6 months); ensure freezer is below -15C",
+      "approved_action_ids": [
+        "ACT-REF-007"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-008",
+      "device_category": "refrigerators",
+      "category": "Ice & Water",
+      "symptoms": "Water dispenser flow is very slow or dripping",
+      "symptom_keywords": [
+        "slow water",
+        "dispenser drip"
+      ],
+      "contradictory_signals": [
+        "strong stream"
+      ],
+      "possible_causes": "Clogged inline water filter or air trapped in new water line",
+      "diagnostic_questions": "Did the flow slow down gradually over months?",
+      "safe_troubleshooting_steps": "Replace water filter with genuine cartridge and flush 2-3 gallons to purge air",
+      "approved_action_ids": [
+        "ACT-REF-008"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-009",
+      "device_category": "refrigerators",
+      "category": "Noise & Vibration",
+      "symptoms": "Loud buzzing, humming, or knocking from back of fridge",
+      "symptom_keywords": [
+        "loud humming",
+        "knocking noise",
+        "buzzing fridge"
+      ],
+      "contradictory_signals": [
+        "quiet hum"
+      ],
+      "possible_causes": "Fridge not level, touching kitchen cabinets, or failing condenser fan/compressor mount",
+      "diagnostic_questions": "Does the noise stop when you press gently on the side of the fridge?",
+      "safe_troubleshooting_steps": "Ensure fridge is level on all four feet and not touching walls or water pipes",
+      "approved_action_ids": [
+        "ACT-REF-009"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-010",
+      "device_category": "refrigerators",
+      "category": "Noise & Vibration",
+      "symptoms": "Clicking sound every few minutes from rear without cooling",
+      "symptom_keywords": [
+        "clicking sound",
+        "clicks every few minutes"
+      ],
+      "contradictory_signals": [
+        "smooth start"
+      ],
+      "possible_causes": "Failing compressor PTC start relay/overload protector or locked compressor",
+      "diagnostic_questions": "Does the fridge click for 5 seconds and go silent repeatedly?",
+      "safe_troubleshooting_steps": "Unplug for 10 minutes and check wall outlet voltage; if clicking continues, unplug and call appliance technician",
+      "approved_action_ids": [
+        "ACT-REF-010"
+      ],
+      "risk_tier": 2,
+      "risk_label": "Priority Warning",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-011",
+      "device_category": "refrigerators",
+      "category": "Door & Seals",
+      "symptoms": "Refrigerator door does not stay shut or gasket is torn",
+      "symptom_keywords": [
+        "door won't close",
+        "torn gasket",
+        "seal gap"
+      ],
+      "contradictory_signals": [
+        "tight seal"
+      ],
+      "possible_causes": "Overloaded door shelves, unlevel front feet, or warped/torn magnetic gasket",
+      "diagnostic_questions": "Does a piece of paper slide out easily when closed in the door?",
+      "safe_troubleshooting_steps": "Remove heavy items blocking door closure; clean gasket; replace worn magnetic door seal",
+      "approved_action_ids": [
+        "ACT-REF-011"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-012",
+      "device_category": "refrigerators",
+      "category": "Power & Electrical",
+      "symptoms": "Refrigerator interior light is off and compressor is dead",
+      "symptom_keywords": [
+        "fridge dead",
+        "no light no cooling"
+      ],
+      "contradictory_signals": [
+        "light on"
+      ],
+      "possible_causes": "Tripped GFCI/wall outlet, loose plug, or blown main control board",
+      "diagnostic_questions": "Does another appliance work in the same wall outlet?",
+      "safe_troubleshooting_steps": "Test wall outlet with a lamp; check home circuit breaker once; do not use damaged extension cords",
+      "approved_action_ids": [
+        "ACT-REF-012"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-013",
+      "device_category": "refrigerators",
+      "category": "Power & Electrical",
+      "symptoms": "Interior LED light does not turn on when door opens",
+      "symptom_keywords": [
+        "light out",
+        "dark inside"
+      ],
+      "contradictory_signals": [
+        "light works"
+      ],
+      "possible_causes": "Failed LED light module or stuck mechanical door switch",
+      "diagnostic_questions": "Does the display still work and does the fridge still cool?",
+      "safe_troubleshooting_steps": "Press and release the door frame switch gently to check if stuck; schedule LED module replacement",
+      "approved_action_ids": [
+        "ACT-REF-013"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-014",
+      "device_category": "refrigerators",
+      "category": "Odor & Hygiene",
+      "symptoms": "Persistent foul odor inside refrigerator",
+      "symptom_keywords": [
+        "bad smell",
+        "smelly fridge"
+      ],
+      "contradictory_signals": [
+        "fresh inside"
+      ],
+      "possible_causes": "Spoiled food spill in drain trough or expired/unsealed items",
+      "diagnostic_questions": "Did milk or meat juice spill onto the bottom shelf recently?",
+      "safe_troubleshooting_steps": "Discard spoiled items, wash removable shelves with baking soda solution, replace carbon odor filter",
+      "approved_action_ids": [
+        "ACT-REF-014"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-015",
+      "device_category": "refrigerators",
+      "category": "Thermal & Cabinet",
+      "symptoms": "Side walls or center divider between doors feel very hot",
+      "symptom_keywords": [
+        "hot sides",
+        "warm divider"
+      ],
+      "contradictory_signals": [
+        "slightly warm"
+      ],
+      "possible_causes": "Normal condenser/anti-sweat loop heat, or obstructed side clearance/dirty coils",
+      "diagnostic_questions": "Are the side walls hot enough to burn skin or just noticeably warm?",
+      "safe_troubleshooting_steps": "Ensure 5cm clearance on sides/back; clean dust from rear/bottom grille while unplugged; if burning hot, call service",
+      "approved_action_ids": [
+        "ACT-REF-015"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-016",
+      "device_category": "refrigerators",
+      "category": "Electrical & Safety",
+      "symptoms": "Electric shock or tingling when touching fridge door handle",
+      "symptom_keywords": [
+        "electric shock",
+        "tingling handle",
+        "shock"
+      ],
+      "contradictory_signals": [
+        "no shock"
+      ],
+      "possible_causes": "Missing ground/earthing on outlet or internal insulation fault",
+      "diagnostic_questions": "Do you feel a tingle when touching metal trim barefoot?",
+      "safe_troubleshooting_steps": "Stop touching metal parts, switch off outlet breaker, and have a licensed electrician check earthing",
+      "approved_action_ids": [
+        "ACT-REF-016"
+      ],
+      "risk_tier": 3,
+      "risk_label": "Critical Safety Stop",
+      "mandatory_safety_stop": true,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-017",
+      "device_category": "refrigerators",
+      "category": "Electrical & Safety",
+      "symptoms": "Burning smell or smoke coming from behind refrigerator",
+      "symptom_keywords": [
+        "burning smell",
+        "smoke behind fridge"
+      ],
+      "contradictory_signals": [
+        "no odor"
+      ],
+      "possible_causes": "Overheated start relay, shorted wiring harness, or melted defrost component",
+      "diagnostic_questions": "Do you smell burning plastic or see smoke?",
+      "safe_troubleshooting_steps": "Unplug or switch off circuit breaker immediately if safe; move combustibles away; call urgent service",
+      "approved_action_ids": [
+        "ACT-REF-017"
+      ],
+      "risk_tier": 3,
+      "risk_label": "Critical Safety Stop",
+      "mandatory_safety_stop": true,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-018",
+      "device_category": "refrigerators",
+      "category": "Refrigerant & Safety",
+      "symptoms": "Pungent chemical smell after puncturing freezer wall with knife",
+      "symptom_keywords": [
+        "punctured freezer",
+        "chemical smell",
+        "hissing freezer"
+      ],
+      "contradictory_signals": [
+        "intact liner"
+      ],
+      "possible_causes": "Punctured evaporator refrigerant line (flammable R600a risk on modern fridges)",
+      "diagnostic_questions": "Did someone use a sharp tool to chip ice inside the freezer?",
+      "safe_troubleshooting_steps": "Unplug at wall immediately (avoid sparks), open windows for ventilation, and call certified technician",
+      "approved_action_ids": [
+        "ACT-REF-018"
+      ],
+      "risk_tier": 3,
+      "risk_label": "Critical Safety Stop",
+      "mandatory_safety_stop": true,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-019",
+      "device_category": "refrigerators",
+      "category": "Error Codes",
+      "symptoms": "Fridge front panel blinking error code or Door Open alarm stuck",
+      "symptom_keywords": [
+        "error code",
+        "alarm beeping",
+        "door alarm"
+      ],
+      "contradictory_signals": [
+        "normal display"
+      ],
+      "possible_causes": "Door not fully shut, stuck door magnet sensor, or thermistor fault",
+      "diagnostic_questions": "Do all doors close flush without hitting shelves?",
+      "safe_troubleshooting_steps": "Check door alignment and clean magnetic switch area; note exact error code for technician",
+      "approved_action_ids": [
+        "ACT-REF-019"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-020",
+      "device_category": "refrigerators",
+      "category": "Cooling Performance",
+      "symptoms": "Compressor runs continuously without shutting off",
+      "symptom_keywords": [
+        "runs constantly",
+        "never stops"
+      ],
+      "contradictory_signals": [
+        "cycles off"
+      ],
+      "possible_causes": "Warm room, frequent door openings, dirty condenser, or low refrigerant",
+      "diagnostic_questions": "Is the kitchen very hot or are door gaskets leaking air?",
+      "safe_troubleshooting_steps": "Clean condenser vents while unplugged; check door seals; call technician if compressor never rests",
+      "approved_action_ids": [
+        "ACT-REF-020"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-021",
+      "device_category": "refrigerators",
+      "category": "Ice & Water",
+      "symptoms": "Ice cubes taste bad or look cloudy/flaky",
+      "symptom_keywords": [
+        "bad tasting ice",
+        "cloudy ice"
+      ],
+      "contradictory_signals": [
+        "clear ice"
+      ],
+      "possible_causes": "Old water filter or stale ice absorbing freezer odors",
+      "diagnostic_questions": "When was the water filter last replaced?",
+      "safe_troubleshooting_steps": "Empty old ice bin, wash bin with mild soap, replace water filter",
+      "approved_action_ids": [
+        "ACT-REF-021"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-022",
+      "device_category": "refrigerators",
+      "category": "Ice & Water",
+      "symptoms": "Ice dispenser chute jammed or auger motor hums without dispensing",
+      "symptom_keywords": [
+        "ice jam",
+        "won't dispense ice"
+      ],
+      "contradictory_signals": [
+        "dispenses smoothly"
+      ],
+      "possible_causes": "Fused ice clumps in bin from partial thaw/refreeze",
+      "diagnostic_questions": "Can you see ice cubes frozen together into a solid block?",
+      "safe_troubleshooting_steps": "Remove ice bin, discard clumped ice, dry bin completely before reinstalling",
+      "approved_action_ids": [
+        "ACT-REF-022"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-023",
+      "device_category": "refrigerators",
+      "category": "Noise & Vibration",
+      "symptoms": "Popping or cracking sounds occasionally from inside freezer",
+      "symptom_keywords": [
+        "popping sound",
+        "cracking sound"
+      ],
+      "contradictory_signals": [
+        "quiet"
+      ],
+      "possible_causes": "Normal thermal expansion of plastic liner during defrost cycle",
+      "diagnostic_questions": "Does it happen once or twice a day without affecting cooling?",
+      "safe_troubleshooting_steps": "Normal thermal contraction/expansion; no repair needed if cooling is normal",
+      "approved_action_ids": [
+        "ACT-REF-023"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-024",
+      "device_category": "refrigerators",
+      "category": "Door & Seals",
+      "symptoms": "Condensation or sweat droplets forming on outside of fridge door",
+      "symptom_keywords": [
+        "sweating fridge",
+        "condensation outside"
+      ],
+      "contradictory_signals": [
+        "dry exterior"
+      ],
+      "possible_causes": "High kitchen humidity, door seal gap, or energy-saver anti-sweat heater off",
+      "diagnostic_questions": "Is the weather very humid right now?",
+      "safe_troubleshooting_steps": "Check door gasket seal; turn off Energy Saver mode temporarily if supported",
+      "approved_action_ids": [
+        "ACT-REF-024"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-025",
+      "device_category": "refrigerators",
+      "category": "Power & Electrical",
+      "symptoms": "Refrigerator trips GFCI outlet intermittently",
+      "symptom_keywords": [
+        "trips gfci",
+        "gfci trips"
+      ],
+      "contradictory_signals": [
+        "stays on"
+      ],
+      "possible_causes": "Defrost heater moisture leakage or compressor ground fault",
+      "diagnostic_questions": "Does it trip roughly once or twice a day (during defrost)?",
+      "safe_troubleshooting_steps": "Do not bypass GFCI; have an appliance technician test defrost heater insulation",
+      "approved_action_ids": [
+        "ACT-REF-025"
+      ],
+      "risk_tier": 2,
+      "risk_label": "Priority Warning",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-026",
+      "device_category": "refrigerators",
+      "category": "Connectivity",
+      "symptoms": "Smart refrigerator Wi-Fi or family screen unresponsive",
+      "symptom_keywords": [
+        "screen frozen",
+        "wifi disconnected"
+      ],
+      "contradictory_signals": [
+        "responsive"
+      ],
+      "possible_causes": "Firmware lockup or home Wi-Fi change",
+      "diagnostic_questions": "Does the cooling still work normally?",
+      "safe_troubleshooting_steps": "Use panel soft-reset button per manual; verify 2.4 GHz Wi-Fi",
+      "approved_action_ids": [
+        "ACT-REF-026"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-027",
+      "device_category": "refrigerators",
+      "category": "Cooling Performance",
+      "symptoms": "Vegetable crisper drawer wilting produce too quickly",
+      "symptom_keywords": [
+        "veggies wilting",
+        "dry crisper"
+      ],
+      "contradictory_signals": [
+        "crisp produce"
+      ],
+      "possible_causes": "Crisper humidity slider set to Low (open) instead of High (closed)",
+      "diagnostic_questions": "Is the humidity slider on the crisper drawer open?",
+      "safe_troubleshooting_steps": "Close the crisper humidity vent for leafy greens; avoid storing ethylene-producing fruit with greens",
+      "approved_action_ids": [
+        "ACT-REF-027"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-028",
+      "device_category": "refrigerators",
+      "category": "Water & Leaks",
+      "symptoms": "Frost or ice blocking the water dispenser line in door",
+      "symptom_keywords": [
+        "frozen water line",
+        "no water cold"
+      ],
+      "contradictory_signals": [
+        "water flows"
+      ],
+      "possible_causes": "Freezer temp set too low freezing the door-hinge water tube",
+      "diagnostic_questions": "Does the dispenser hum when pressed, with no water coming out?",
+      "safe_troubleshooting_steps": "Raise freezer temp slightly to -18C (0F); allow door line to thaw safely; avoid hot water/heat guns",
+      "approved_action_ids": [
+        "ACT-REF-028"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-029",
+      "device_category": "refrigerators",
+      "category": "Door & Seals",
+      "symptoms": "French-door center mullion flapper not folding flat",
+      "symptom_keywords": [
+        "mullion stuck",
+        "flapper stuck"
+      ],
+      "contradictory_signals": [
+        "folds smoothly"
+      ],
+      "possible_causes": "Missing spring return or misaligned door hinge height",
+      "diagnostic_questions": "Does the flapper catch when closing the left door?",
+      "safe_troubleshooting_steps": "Check hinge alignment visually; do not force door shut; schedule hinge adjustment",
+      "approved_action_ids": [
+        "ACT-REF-029"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "REF-030",
+      "device_category": "refrigerators",
+      "category": "Thermal & Cabinet",
+      "symptoms": "Condenser coils on back/bottom heavily matted with pet hair and dust",
+      "symptom_keywords": [
+        "dusty coils",
+        "pet hair coils"
+      ],
+      "contradictory_signals": [
+        "clean coils"
+      ],
+      "possible_causes": "Restricted heat rejection causing high energy use and warm fridge",
+      "diagnostic_questions": "Has it been over a year since coils were vacuumed?",
+      "safe_troubleshooting_steps": "Unplug refrigerator, gently vacuum accessible rear/bottom grille with brush attachment",
+      "approved_action_ids": [
+        "ACT-REF-030"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.samsung.com/us/support/home-appliances/refrigerators/",
+      "device_applicability": "Single-door, double-door, side-by-side, and French-door refrigerators",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    }
+  ]
+}

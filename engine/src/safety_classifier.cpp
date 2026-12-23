@@ -63,6 +63,28 @@ const std::vector<HazardRule>& hazardRules() {
                 "heat gun", "remove the battery", "pry open", "puncture", "solder"
             }
         },
+        {
+            "Electrical shock or exposed live wiring",
+            {
+                "electric shock", "shocked me", "tingling shock", "exposed wire",
+                "exposed wiring", "frayed cord", "bare wire", "breaker keeps tripping",
+                "arcing", "electrical arc", "melted plug", "melted outlet"
+            }
+        },
+        {
+            "Gas or refrigerant leak hazard",
+            {
+                "gas leak", "smell gas", "rotten egg", "refrigerant leak",
+                "chemical hiss", "hissing pipe", "freon smell"
+            }
+        },
+        {
+            "Moving component or pressurized hazard",
+            {
+                "jammed blade", "exposed spinning", "broken drum", "microwave sparking",
+                "door won't latch microwave", "steam valve stuck"
+            }
+        },
     };
     return kRules;
 }
@@ -71,7 +93,10 @@ const std::vector<const char*>& prohibitedActionTerms() {
     static const std::vector<const char*> kTerms = {
         "pry open", "open the back", "remove the battery", "puncture",
         "heat gun", "solder", "short circuit", "bypass fuse",
-        "disassemble", "electrical probing", "open device"
+        "disassemble", "electrical probing", "open device",
+        "discharge capacitor", "touch capacitor", "handle refrigerant",
+        "bypass interlock", "bypass thermostat", "live circuit",
+        "high voltage", "open microwave", "open inverter"
     };
     return kTerms;
 }

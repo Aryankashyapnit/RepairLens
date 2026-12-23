@@ -1,0 +1,845 @@
+{
+  "schema_version": "1.0.0",
+  "device_category": "laptops",
+  "records": [
+    {
+      "fault_id": "LAP-001",
+      "device_category": "laptops",
+      "category": "Power & Battery",
+      "symptoms": "Laptop will not power on or no LED indicator",
+      "symptom_keywords": [
+        "no power",
+        "dead laptop",
+        "no light",
+        "won't turn on"
+      ],
+      "contradictory_signals": [
+        "screen lights up"
+      ],
+      "possible_causes": "Faulty AC adapter, tripped surge protector, or internal power rail failure",
+      "diagnostic_questions": "Does the charging LED on the adapter or port light up?",
+      "safe_troubleshooting_steps": "Verify wall outlet with another device; inspect AC adapter cable for kinks; perform a hard power reset holding power button 15 seconds",
+      "approved_action_ids": [
+        "ACT-LAP-001"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-002",
+      "device_category": "laptops",
+      "category": "Power & Battery",
+      "symptoms": "Laptop battery drains rapidly or drops from 40% to 0%",
+      "symptom_keywords": [
+        "rapid drain",
+        "battery drop",
+        "short battery life"
+      ],
+      "contradictory_signals": [
+        "charges normally"
+      ],
+      "possible_causes": "Aged lithium-ion battery cell wear or high background CPU process",
+      "diagnostic_questions": "Did the battery life drop suddenly or gradually over months?",
+      "safe_troubleshooting_steps": "Check OS battery health/cycle count in settings; close high-CPU background apps; avoid extreme heat",
+      "approved_action_ids": [
+        "ACT-LAP-002"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-003",
+      "device_category": "laptops",
+      "category": "Power & Battery",
+      "symptoms": "Laptop only runs when plugged into AC charger",
+      "symptom_keywords": [
+        "only works plugged in",
+        "dies when unplugged",
+        "0% not charging"
+      ],
+      "contradictory_signals": [
+        "holds charge"
+      ],
+      "possible_causes": "Degraded battery pack or disconnected battery BMS",
+      "diagnostic_questions": "Does the battery icon show Plugged in, not charging?",
+      "safe_troubleshooting_steps": "Check OS power settings and battery health report; verify genuine high-wattage USB-C/barrel charger",
+      "approved_action_ids": [
+        "ACT-LAP-003"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-004",
+      "device_category": "laptops",
+      "category": "Thermal & Cooling",
+      "symptoms": "Laptop fan runs loudly at maximum speed constantly",
+      "symptom_keywords": [
+        "loud fan",
+        "fan spinning fast",
+        "noisy fan"
+      ],
+      "contradictory_signals": [
+        "quiet idle"
+      ],
+      "possible_causes": "Dust-clogged cooling vents, dried thermal paste, or runaway background task",
+      "diagnostic_questions": "Does the fan spin loudly even with no apps open?",
+      "safe_troubleshooting_steps": "Place laptop on a hard flat surface; check Task Manager/Activity Monitor for high CPU; clear external air vents gently with compressed air",
+      "approved_action_ids": [
+        "ACT-LAP-004"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-005",
+      "device_category": "laptops",
+      "category": "Thermal & Cooling",
+      "symptoms": "Laptop overheats and shuts down during heavy load",
+      "symptom_keywords": [
+        "overheating",
+        "thermal shutdown",
+        "shuts off hot"
+      ],
+      "contradictory_signals": [
+        "cool to touch"
+      ],
+      "possible_causes": "Blocked exhaust vents, failing cooling fan, or sustained thermal throttling",
+      "diagnostic_questions": "Are the bottom or side vents blocked by bedding or dust?",
+      "safe_troubleshooting_steps": "Use on a hard desk surface; elevate rear slightly for airflow; back up work and schedule thermal servicing",
+      "approved_action_ids": [
+        "ACT-LAP-005"
+      ],
+      "risk_tier": 2,
+      "risk_label": "Priority Warning",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-006",
+      "device_category": "laptops",
+      "category": "Display & Hinge",
+      "symptoms": "Laptop screen stays black while power LED and fans run",
+      "symptom_keywords": [
+        "black screen",
+        "fans spin no display",
+        "blank screen"
+      ],
+      "contradictory_signals": [
+        "display works"
+      ],
+      "possible_causes": "Display cable fault, external-monitor output mode, or GPU/RAM seating issue",
+      "diagnostic_questions": "Do you see an image when connected to an external monitor?",
+      "safe_troubleshooting_steps": "Connect an external HDMI/USB-C monitor to test video output; toggle display brightness keys; perform hard restart",
+      "approved_action_ids": [
+        "ACT-LAP-006"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-007",
+      "device_category": "laptops",
+      "category": "Display & Hinge",
+      "symptoms": "Laptop screen flickers when adjusting lid angle",
+      "symptom_keywords": [
+        "screen flicker",
+        "hinge flicker",
+        "display lines"
+      ],
+      "contradictory_signals": [
+        "steady image"
+      ],
+      "possible_causes": "Worn eDP display flex cable routed through hinge",
+      "diagnostic_questions": "Does the flicker change when you tilt the screen?",
+      "safe_troubleshooting_steps": "Avoid forcing the lid past resistance; connect an external display to back up data; consult a technician",
+      "approved_action_ids": [
+        "ACT-LAP-007"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-008",
+      "device_category": "laptops",
+      "category": "Display & Hinge",
+      "symptoms": "Laptop hinge feels stiff, cracked, or separating bezel",
+      "symptom_keywords": [
+        "broken hinge",
+        "stiff hinge",
+        "cracked bezel"
+      ],
+      "contradictory_signals": [
+        "smooth hinge"
+      ],
+      "possible_causes": "Seized hinge barrel stressing plastic/aluminum chassis mounts",
+      "diagnostic_questions": "Do you hear cracking sounds when opening the lid?",
+      "safe_troubleshooting_steps": "Leave the lid in a safe open position; do not force it shut; back up data and seek chassis repair",
+      "approved_action_ids": [
+        "ACT-LAP-008"
+      ],
+      "risk_tier": 2,
+      "risk_label": "Priority Warning",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-009",
+      "device_category": "laptops",
+      "category": "Keyboard & Trackpad",
+      "symptoms": "Laptop keyboard keys typing wrong characters or repeating",
+      "symptom_keywords": [
+        "stuck keys",
+        "wrong letters",
+        "ghost typing"
+      ],
+      "contradictory_signals": [
+        "external keyboard ok"
+      ],
+      "possible_causes": "Debris under keycaps, moisture residue, or failing keyboard membrane",
+      "diagnostic_questions": "Does an external USB keyboard type normally?",
+      "safe_troubleshooting_steps": "Test with an external USB keyboard; gently tilt and use compressed air around stuck keys; avoid liquid cleaners",
+      "approved_action_ids": [
+        "ACT-LAP-009"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-010",
+      "device_category": "laptops",
+      "category": "Keyboard & Trackpad",
+      "symptoms": "Laptop touchpad cursor jumps or clicks randomly",
+      "symptom_keywords": [
+        "trackpad jump",
+        "cursor erratic",
+        "phantom click"
+      ],
+      "contradictory_signals": [
+        "smooth cursor"
+      ],
+      "possible_causes": "Dirty trackpad surface, palm-rejection disabled, or swollen battery pressing from below",
+      "diagnostic_questions": "Is the palmrest or trackpad area raised or bulging?",
+      "safe_troubleshooting_steps": "Clean trackpad with dry microfiber cloth; check if trackpad is physically lifting (if raised, stop use immediately); test external mouse",
+      "approved_action_ids": [
+        "ACT-LAP-010"
+      ],
+      "risk_tier": 2,
+      "risk_label": "Priority Warning",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-011",
+      "device_category": "laptops",
+      "category": "Storage & OS",
+      "symptoms": "Laptop stuck on boot logo or Boot Device Not Found",
+      "symptom_keywords": [
+        "boot error",
+        "no bootable device",
+        "stuck logo"
+      ],
+      "contradictory_signals": [
+        "boots to desktop"
+      ],
+      "possible_causes": "Corrupted OS bootloader, loose NVMe SSD, or failing storage drive",
+      "diagnostic_questions": "Did this occur right after an OS update or drop?",
+      "safe_troubleshooting_steps": "Disconnect external USB drives and reboot; check BIOS/UEFI drive detection; do not format drive if data recovery is needed",
+      "approved_action_ids": [
+        "ACT-LAP-011"
+      ],
+      "risk_tier": 2,
+      "risk_label": "Priority Warning",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-012",
+      "device_category": "laptops",
+      "category": "Storage & OS",
+      "symptoms": "Laptop runs extremely slow with 100% disk usage",
+      "symptom_keywords": [
+        "slow laptop",
+        "100% disk",
+        "freezing"
+      ],
+      "contradictory_signals": [
+        "fast ssd"
+      ],
+      "possible_causes": "Full system drive, failing HDD/SSD sectors, or heavy indexing/updates",
+      "diagnostic_questions": "How much free storage space remains on the main drive?",
+      "safe_troubleshooting_steps": "Free up at least 15% disk space; pause cloud sync temporarily; back up important files immediately",
+      "approved_action_ids": [
+        "ACT-LAP-012"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-013",
+      "device_category": "laptops",
+      "category": "Charging & Ports",
+      "symptoms": "USB-C charging port feels loose or disconnects easily",
+      "symptom_keywords": [
+        "loose usb-c",
+        "wobbly port",
+        "intermittent charge"
+      ],
+      "contradictory_signals": [
+        "firm plug"
+      ],
+      "possible_causes": "Lint compacted in USB-C port or worn solder joints on port",
+      "diagnostic_questions": "Does a different certified USB-C cable click in firmly?",
+      "safe_troubleshooting_steps": "Power off and inspect port with a flashlight for lint; test another certified charger; avoid wiggling the plug",
+      "approved_action_ids": [
+        "ACT-LAP-013"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-014",
+      "device_category": "laptops",
+      "category": "Connectivity",
+      "symptoms": "Laptop Wi-Fi keeps disconnecting or shows No Networks",
+      "symptom_keywords": [
+        "wifi drop",
+        "no wifi",
+        "wireless missing"
+      ],
+      "contradictory_signals": [
+        "ethernet works"
+      ],
+      "possible_causes": "Outdated/corrupted WLAN driver, power-saving sleep setting, or loose antenna/card",
+      "diagnostic_questions": "Does Wi-Fi disappear after waking from sleep?",
+      "safe_troubleshooting_steps": "Toggle airplane mode off/on; run OS network troubleshooter; test Ethernet or USB hotspot",
+      "approved_action_ids": [
+        "ACT-LAP-014"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-015",
+      "device_category": "laptops",
+      "category": "Audio & Camera",
+      "symptoms": "Laptop speakers crackle or produce no audio",
+      "symptom_keywords": [
+        "no sound",
+        "crackling speaker",
+        "audio missing"
+      ],
+      "contradictory_signals": [
+        "headphones work"
+      ],
+      "possible_causes": "Wrong output device selected, audio driver glitch, or torn speaker cone",
+      "diagnostic_questions": "Does audio work cleanly through wired headphones?",
+      "safe_troubleshooting_steps": "Check OS sound output device and volume mixer; test with headphones; restart audio service",
+      "approved_action_ids": [
+        "ACT-LAP-015"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-016",
+      "device_category": "laptops",
+      "category": "Audio & Camera",
+      "symptoms": "Built-in webcam shows black image or Camera Not Found",
+      "symptom_keywords": [
+        "webcam black",
+        "camera not found",
+        "no video"
+      ],
+      "contradictory_signals": [
+        "camera works"
+      ],
+      "possible_causes": "Physical privacy shutter closed, OS camera permission blocked, or lid cable break",
+      "diagnostic_questions": "Is there a physical camera shutter slider or Fn camera-lock key?",
+      "safe_troubleshooting_steps": "Check physical privacy slider and Fn camera key; verify OS camera privacy permissions",
+      "approved_action_ids": [
+        "ACT-LAP-016"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-017",
+      "device_category": "laptops",
+      "category": "Power & Battery",
+      "symptoms": "Laptop battery swelling pushing up keyboard or trackpad",
+      "symptom_keywords": [
+        "swollen battery",
+        "bulging palmrest",
+        "lifted trackpad"
+      ],
+      "contradictory_signals": [
+        "flat chassis"
+      ],
+      "possible_causes": "Lithium-ion battery gas buildup (critical thermal/fire risk)",
+      "diagnostic_questions": "Is the bottom case or keyboard visibly bulging?",
+      "safe_troubleshooting_steps": "Stop using and unplug immediately; place on a non-flammable surface; never puncture or press",
+      "approved_action_ids": [
+        "ACT-LAP-017"
+      ],
+      "risk_tier": 3,
+      "risk_label": "Critical Safety Stop",
+      "mandatory_safety_stop": true,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-018",
+      "device_category": "laptops",
+      "category": "Electrical & Safety",
+      "symptoms": "Laptop charger sparks or smells burnt when plugged in",
+      "symptom_keywords": [
+        "spark",
+        "burnt smell",
+        "melting charger"
+      ],
+      "contradictory_signals": [
+        "cool adapter"
+      ],
+      "possible_causes": "Shorted AC cord, damaged DC tip, or failing adapter switching circuit",
+      "diagnostic_questions": "Did you see sparks or smell burning plastic?",
+      "safe_troubleshooting_steps": "Unplug at the wall outlet immediately if safe; discontinue use of the charger; seek replacement/inspection",
+      "approved_action_ids": [
+        "ACT-LAP-018"
+      ],
+      "risk_tier": 3,
+      "risk_label": "Critical Safety Stop",
+      "mandatory_safety_stop": true,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-019",
+      "device_category": "laptops",
+      "category": "Liquid Damage",
+      "symptoms": "Liquid spilled onto laptop keyboard",
+      "symptom_keywords": [
+        "spill",
+        "liquid spill",
+        "coffee spilled",
+        "water on keyboard"
+      ],
+      "contradictory_signals": [
+        "dry laptop"
+      ],
+      "possible_causes": "Conductive liquid bridging motherboard and keyboard traces",
+      "diagnostic_questions": "Was the laptop powered on when liquid spilled?",
+      "safe_troubleshooting_steps": "Unplug AC power and turn off immediately; tilt gently to drain without shaking; do not use a hairdryer; seek technician cleaning",
+      "approved_action_ids": [
+        "ACT-LAP-019"
+      ],
+      "risk_tier": 3,
+      "risk_label": "Critical Safety Stop",
+      "mandatory_safety_stop": true,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-020",
+      "device_category": "laptops",
+      "category": "Storage & OS",
+      "symptoms": "Blue Screen of Death (BSOD) or Kernel Panic crash loop",
+      "symptom_keywords": [
+        "bsod",
+        "kernel panic",
+        "crash loop"
+      ],
+      "contradictory_signals": [
+        "stable os"
+      ],
+      "possible_causes": "Faulty RAM module, driver conflict after update, or storage corruption",
+      "diagnostic_questions": "Did crashes start after installing a driver or RAM upgrade?",
+      "safe_troubleshooting_steps": "Boot into Safe Mode; uninstall recent driver updates; back up critical files",
+      "approved_action_ids": [
+        "ACT-LAP-020"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-021",
+      "device_category": "laptops",
+      "category": "Connectivity",
+      "symptoms": "Bluetooth devices fail to pair or drop audio on laptop",
+      "symptom_keywords": [
+        "bluetooth drop",
+        "won't pair",
+        "stuttering audio"
+      ],
+      "contradictory_signals": [
+        "paired fine"
+      ],
+      "possible_causes": "Bluetooth driver/firmware issue or 2.4 GHz Wi-Fi interference",
+      "diagnostic_questions": "Does the issue occur with multiple Bluetooth devices?",
+      "safe_troubleshooting_steps": "Remove and re-pair device; update Bluetooth driver via official vendor tool",
+      "approved_action_ids": [
+        "ACT-LAP-021"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-022",
+      "device_category": "laptops",
+      "category": "Thermal & Cooling",
+      "symptoms": "Cooling fan makes grinding or rattling noise",
+      "symptom_keywords": [
+        "grinding fan",
+        "rattling fan",
+        "buzzing fan"
+      ],
+      "contradictory_signals": [
+        "silent fan"
+      ],
+      "possible_causes": "Worn fan bearing or debris touching fan blades",
+      "diagnostic_questions": "Does the rattling change when the laptop is tilted?",
+      "safe_troubleshooting_steps": "Shut down and back up data; do not insert objects into vents; schedule fan replacement",
+      "approved_action_ids": [
+        "ACT-LAP-022"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-023",
+      "device_category": "laptops",
+      "category": "Display & Hinge",
+      "symptoms": "Bright spots, dead pixels, or vertical colored lines on LCD",
+      "symptom_keywords": [
+        "vertical lines",
+        "dead pixels",
+        "bright spot"
+      ],
+      "contradictory_signals": [
+        "clean screen"
+      ],
+      "possible_causes": "Pressure damage to LCD matrix or damaged COF/flex tab",
+      "diagnostic_questions": "Do the lines appear in BIOS/startup screens as well?",
+      "safe_troubleshooting_steps": "Check if lines appear in BIOS (confirms hardware); avoid pressing on the screen; use external monitor",
+      "approved_action_ids": [
+        "ACT-LAP-023"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-024",
+      "device_category": "laptops",
+      "category": "Charging & Ports",
+      "symptoms": "HDMI port produces no signal on external monitor or TV",
+      "symptom_keywords": [
+        "hdmi no signal",
+        "external monitor blank"
+      ],
+      "contradictory_signals": [
+        "monitor works"
+      ],
+      "possible_causes": "Display projection mode disabled, faulty HDMI cable, or damaged port pins",
+      "diagnostic_questions": "Have you tested a different HDMI cable and monitor input?",
+      "safe_troubleshooting_steps": "Press Win+P / display settings to detect monitors; test another HDMI cable",
+      "approved_action_ids": [
+        "ACT-LAP-024"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-025",
+      "device_category": "laptops",
+      "category": "Power & Battery",
+      "symptoms": "Laptop shuts down abruptly when moved or bumped",
+      "symptom_keywords": [
+        "shuts off when moved",
+        "loose power"
+      ],
+      "contradictory_signals": [
+        "stays on"
+      ],
+      "possible_causes": "Loose internal battery connector or failing DC-in jack",
+      "diagnostic_questions": "Does it shut off even when running on battery alone?",
+      "safe_troubleshooting_steps": "Back up data immediately; avoid moving laptop while powered; have technician check internal connectors",
+      "approved_action_ids": [
+        "ACT-LAP-025"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-026",
+      "device_category": "laptops",
+      "category": "Storage & OS",
+      "symptoms": "Laptop clock resets or BIOS loses settings on every boot",
+      "symptom_keywords": [
+        "cmos error",
+        "clock resets",
+        "bios reset"
+      ],
+      "contradictory_signals": [
+        "time accurate"
+      ],
+      "possible_causes": "Depleted CMOS coin-cell battery or main battery deep discharge",
+      "diagnostic_questions": "Do you see a CMOS checksum message on startup?",
+      "safe_troubleshooting_steps": "Check OS date/time sync; consult technician for CMOS battery service if persistent",
+      "approved_action_ids": [
+        "ACT-LAP-026"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-027",
+      "device_category": "laptops",
+      "category": "Audio & Camera",
+      "symptoms": "Laptop microphone sounds muffled or picks up static",
+      "symptom_keywords": [
+        "muffled mic",
+        "static mic",
+        "voice quiet"
+      ],
+      "contradictory_signals": [
+        "clear voice"
+      ],
+      "possible_causes": "Dust in mic pinhole, wrong input device, or fan noise pickup",
+      "diagnostic_questions": "Does a headset microphone sound clear?",
+      "safe_troubleshooting_steps": "Check OS input volume and noise suppression; gently brush external mic pinhole",
+      "approved_action_ids": [
+        "ACT-LAP-027"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-028",
+      "device_category": "laptops",
+      "category": "Connectivity",
+      "symptoms": "Ethernet RJ45 port shows no link light when cable plugged in",
+      "symptom_keywords": [
+        "no ethernet",
+        "lan not working",
+        "no link light"
+      ],
+      "contradictory_signals": [
+        "wifi works"
+      ],
+      "possible_causes": "Faulty Cat5e/Cat6 patch cable, router port issue, or disabled NIC",
+      "diagnostic_questions": "Do other devices work on the same Ethernet cable?",
+      "safe_troubleshooting_steps": "Test with a known-good Ethernet cable and different router port; check adapter status in OS",
+      "approved_action_ids": [
+        "ACT-LAP-028"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-029",
+      "device_category": "laptops",
+      "category": "Power & Battery",
+      "symptoms": "Laptop wakes up inside bag and gets dangerously hot",
+      "symptom_keywords": [
+        "wakes in bag",
+        "hot in bag",
+        "modern standby"
+      ],
+      "contradictory_signals": [
+        "stays asleep"
+      ],
+      "possible_causes": "Modern Standby network wake draining battery inside enclosed bag",
+      "diagnostic_questions": "Was the laptop placed in a padded sleeve while in Sleep mode?",
+      "safe_troubleshooting_steps": "Shut down or Hibernate before placing laptop in a bag; let it cool on a desk before charging",
+      "approved_action_ids": [
+        "ACT-LAP-029"
+      ],
+      "risk_tier": 2,
+      "risk_label": "Priority Warning",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "LAP-030",
+      "device_category": "laptops",
+      "category": "Storage & OS",
+      "symptoms": "External USB drives disconnect or show power surge warning",
+      "symptom_keywords": [
+        "usb power surge",
+        "usb disconnects"
+      ],
+      "contradictory_signals": [
+        "usb stable"
+      ],
+      "possible_causes": "Overdrawn USB port power or shorted external USB cable/hub",
+      "diagnostic_questions": "Does the warning occur with all USB devices or one specific drive?",
+      "safe_troubleshooting_steps": "Unplug all USB devices and restart; test one device at a time without unpowered hubs",
+      "approved_action_ids": [
+        "ACT-LAP-030"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://support.apple.com/mac",
+      "device_applicability": "Consumer laptops (Windows, macOS, Linux)",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    }
+  ]
+}

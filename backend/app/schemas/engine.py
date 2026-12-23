@@ -12,6 +12,11 @@ class EngineSymptomInput(BaseModel):
     """
 
     contract_version: str = Field(default=ENGINE_CONTRACT_VERSION)
+    device_category: str = Field(
+        default="auto",
+        max_length=64,
+        description="Device category ID (e.g. 'smartphones', 'laptops', 'air_conditioners', or 'auto').",
+    )
     device_model: str = Field(
         default="unknown",
         max_length=120,

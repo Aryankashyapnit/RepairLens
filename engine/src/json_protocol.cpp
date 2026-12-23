@@ -151,6 +151,8 @@ bool JsonProtocol::parseSymptomInput(
     SymptomInput parsed;
     const std::string version = extractString(json_text, "contract_version");
     parsed.contract_version = version.empty() ? kContractVersion : version;
+    const std::string cat = extractString(json_text, "device_category");
+    parsed.device_category = cat.empty() ? "auto" : cat;
     const std::string model = extractString(json_text, "device_model");
     parsed.device_model = model.empty() ? "unknown" : model;
     parsed.symptoms = extractStringArray(json_text, "symptoms");

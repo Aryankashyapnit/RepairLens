@@ -9,6 +9,7 @@ inline constexpr const char* kContractVersion = "1.0.0";
 
 struct SymptomInput {
     std::string contract_version = kContractVersion;
+    std::string device_category = "auto";  // "auto", "smartphones", "laptops", "air_conditioners", etc.
     std::string device_model = "unknown";
     std::vector<std::string> symptoms;
     std::vector<std::pair<std::string, std::string>> questionnaire_answers;
@@ -39,6 +40,7 @@ struct DiagnosticResult {
 
 struct FaultRecord {
     std::string fault_id;
+    std::string device_category = "smartphones";
     std::string category;
     std::string symptoms;
     std::vector<std::string> symptom_keywords;

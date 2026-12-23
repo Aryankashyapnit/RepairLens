@@ -103,6 +103,9 @@ class DiagnosticService:
             triggered_hazards=initial_hazards,
             turns=initial_turns,
         )
+        if req.device_category and req.device_category != "auto":
+            record.device_category = req.device_category.strip().lower()
+            self._repo.save(record)
 
         return SessionCreateResponse(
             session_id=record.session_id,
@@ -159,6 +162,8 @@ class DiagnosticService:
         self, record: SessionRecord, req: DeviceIdentificationRequest
     ) -> DeviceIdentificationResponse:
         self._ensure_not_stopped_and_safe(record)
+        if req.device_category and req.device_category != "auto":
+            record.device_category = req.device_category.strip().lower()
         if req.is_unknown_device:
             record.device_brand = "Unknown"
             record.device_model = "Unspecified device"
@@ -280,10 +285,16 @@ class DiagnosticService:
             )
 
         if vision.get("is_available"):
+            detected_cat = str(vision.get("device_category") or "").strip().lower()
+            if (
+                detected_cat
+                and detected_cat != "unknown"
+                and record.device_category in ("", "auto")
+            ):
+                record.device_category = detected_cat
             if not obs:
-                record.observations.append(
-                    "Photo attached with user consent; no obvious external damage observed."
-                )
+                obs_fallback = "Photo attached with user consent; no obvious external damage observed."
+                record.observations.append(obs_fallback)
             self._repo.save(record)
             return MediaUploadResponse(
                 media_id=media_id,
@@ -292,7 +303,12 @@ class DiagnosticService:
                 size_bytes=validated.size_bytes,
                 consent_confirmed=True,
                 analysis_status="analyzed",
+                device_category=vision.get("device_category"),
+                possible_device_type=vision.get("possible_device_type"),
+                visible_brand_or_model=vision.get("visible_brand_or_model"),
+                image_quality=vision.get("image_quality"),
                 observations=obs,
+                missing_information=list(vision.get("missing_information") or []),
                 message="Image validated and analyzed for external visual cues.",
             )
 
@@ -390,6 +406,7 @@ class DiagnosticService:
 
         self._ensure_not_stopped_and_safe(record)
         engine_input = EngineSymptomInput(
+            device_category=record.device_category or "auto",
             device_model=(
                 "unknown"
                 if record.is_unknown_device

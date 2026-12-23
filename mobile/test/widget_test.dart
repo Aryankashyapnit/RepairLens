@@ -132,7 +132,7 @@ void main() {
     },
   );
 
-  testWidgets('V2 boots to onboarding, lands on problem-first home, 3 tabs', (
+  testWidgets('V3 boots to onboarding, lands on orange-ivory home, 3 tabs', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
@@ -154,16 +154,17 @@ void main() {
     await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();
 
-    expect(find.text("What's happening with your phone?"), findsOneWidget);
+    expect(find.text("What's not working?"), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Scan'), findsOneWidget);
     expect(find.text('History'), findsOneWidget);
+    expect(find.text('Diagnose'), findsNothing);
     expect(find.text('Settings'), findsNothing);
     expect(find.byTooltip('Settings & Privacy'), findsOneWidget);
   });
 
   testWidgets(
-    'V2 quick issue opens inline safety check and unknown device flow',
+    'V3 Smartphones category opens unified conversation, 5-item safety check, device sheet, and follow-up',
     (tester) async {
       SharedPreferences.setMockInitialValues({
         LocalStorageService.keyOnboardingComplete: true,
@@ -183,32 +184,34 @@ void main() {
           child: const RepairLensApp(),
         ),
       );
+      await tester.pump();
       await tester.pump(const Duration(seconds: 1));
       await tester.pumpAndSettle();
 
-      await tester.ensureVisible(find.text('Battery drain'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Battery drain'));
+      await tester.tap(find.text('Smartphones'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Quick safety check (required)'), findsOneWidget);
+      expect(find.text('Quick safety check (0/5)'), findsOneWidget);
 
-      await tester.ensureVisible(find.text('No, none'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('No, none'));
+      // Answer No to all 5 contextual safety items
+      for (var i = 0; i < 5; i++) {
+        final noChip = find.text('No').at(i);
+        await tester.ensureVisible(noChip);
+        await tester.tap(noChip);
+        await tester.pump(const Duration(milliseconds: 100));
+      }
       await tester.pumpAndSettle();
 
-      expect(find.text("I don't know my device"), findsOneWidget);
-      await tester.ensureVisible(find.text("I don't know my device"));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text("I don't know my device"));
+      // Compact device bottom sheet opens automatically
+      expect(find.text('Which device is having issues?'), findsOneWidget);
+      await tester.tap(find.text('Unknown'));
       await tester.pumpAndSettle();
 
       expect(find.text('When did you first notice the issue?'), findsOneWidget);
     },
   );
 
-  testWidgets('V2 safety check Yes immediately routes to critical stop', (
+  testWidgets('Universal AC category shows electrical/refrigerant safety checks and triggers critical stop', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({
@@ -229,17 +232,18 @@ void main() {
         child: const RepairLensApp(),
       ),
     );
+    await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Overheating'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Overheating'));
+    await tester.tap(find.text('AC'));
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Yes, I see one'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Yes, I see one'));
+    // AC uses 4 electrical/refrigerant safety checks, not smartphone screen checks
+    expect(find.text('Quick safety check (0/4)'), findsOneWidget);
+    expect(find.text('Hissing pipe or chemical/gas odor'), findsOneWidget);
+
+    await tester.tap(find.text('Yes').first);
     await tester.pumpAndSettle();
 
     expect(find.text('CRITICAL SAFETY STOP'), findsOneWidget);

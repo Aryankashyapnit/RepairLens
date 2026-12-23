@@ -140,6 +140,11 @@ bool validateBalancedJson(const std::string& text) {
 }  // namespace
 
 bool KnowledgeBase::loadFromFile(const std::string& path, std::string* error_out) {
+    records_.clear();
+    return appendFromFile(path, error_out);
+}
+
+bool KnowledgeBase::appendFromFile(const std::string& path, std::string* error_out) {
     std::ifstream ifs(path, std::ios::binary);
     if (!ifs) {
         if (error_out) *error_out = "Could not open knowledge base file: " + path;
@@ -147,11 +152,15 @@ bool KnowledgeBase::loadFromFile(const std::string& path, std::string* error_out
     }
     std::ostringstream oss;
     oss << ifs.rdbuf();
-    return loadFromJson(oss.str(), error_out);
+    return appendFromJson(oss.str(), error_out);
 }
 
 bool KnowledgeBase::loadFromJson(const std::string& json_text, std::string* error_out) {
     records_.clear();
+    return appendFromJson(json_text, error_out);
+}
+
+bool KnowledgeBase::appendFromJson(const std::string& json_text, std::string* error_out) {
     if (!validateBalancedJson(json_text)) {
         if (error_out) *error_out = "Knowledge base JSON is malformed or truncated.";
         return false;
@@ -169,6 +178,10 @@ bool KnowledgeBase::loadFromJson(const std::string& json_text, std::string* erro
     }
 
     std::unordered_set<std::string> seen_ids;
+    for (const auto& existing : records_) {
+        seen_ids.insert(existing.fault_id);
+    }
+    const size_t initial_size = records_.size();
     size_t cur = arr_start + 1;
     while (cur < json_text.size()) {
         // Stop at closing bracket of records array
@@ -191,7 +204,7 @@ bool KnowledgeBase::loadFromJson(const std::string& json_text, std::string* erro
             ++obj_end;
         }
         if (depth != 0) {
-            records_.clear();
+            records_.resize(initial_size);
             if (error_out) *error_out = "Unterminated object inside 'records'.";
             return false;
         }
@@ -199,6 +212,8 @@ bool KnowledgeBase::loadFromJson(const std::string& json_text, std::string* erro
         const std::string obj = json_text.substr(next_brace, obj_end - next_brace);
         FaultRecord r;
         r.fault_id = extractStringField(obj, "fault_id");
+        const std::string dev_cat = extractStringField(obj, "device_category");
+        r.device_category = dev_cat.empty() ? "smartphones" : dev_cat;
         r.category = extractStringField(obj, "category");
         r.symptoms = extractStringField(obj, "symptoms");
         r.symptom_keywords = extractStringArrayField(obj, "symptom_keywords");
@@ -218,12 +233,12 @@ bool KnowledgeBase::loadFromJson(const std::string& json_text, std::string* erro
         r.review_status = extractStringField(obj, "review_status");
 
         if (r.fault_id.empty()) {
-            records_.clear();
+            records_.resize(initial_size);
             if (error_out) *error_out = "Encountered fault record with missing fault_id.";
             return false;
         }
         if (!seen_ids.insert(r.fault_id).second) {
-            records_.clear();
+            records_.resize(initial_size);
             if (error_out) *error_out = "Duplicate fault_id detected: " + r.fault_id;
             return false;
         }
@@ -231,7 +246,7 @@ bool KnowledgeBase::loadFromJson(const std::string& json_text, std::string* erro
         cur = obj_end;
     }
 
-    if (records_.empty()) {
+    if (records_.size() == initial_size) {
         if (error_out) *error_out = "Knowledge base contains zero fault records.";
         return false;
     }

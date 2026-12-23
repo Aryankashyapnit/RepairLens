@@ -49,10 +49,10 @@ int main() {
     });
     assert(filtered.size() == 2);
 
-    // 6. Verify all 32 fault records are searchable via DiagnosticEngine
+    // 6. Verify all 182 fault records (32 smartphones + 150 multi-category) load via DiagnosticEngine
     repairlens::DiagnosticEngine engine(REPAIRLENS_KB_PATH);
     assert(engine.isLoaded());
-    assert(engine.recordCount() == 32);
+    assert(engine.recordCount() == 182);
 
     int covered = 0;
     for (const auto& rec : kb.records()) {
@@ -97,6 +97,48 @@ int main() {
     assert(out_json.find("\"status\":\"ok\"") != std::string::npos);
     assert(!repairlens::JsonProtocol::parseSymptomInput("{bad json", &parsed, &p_err));
 
-    std::cout << "ALL engine_test assertions passed (" << covered << "/32 fault records covered).\n";
+    // 10. Multi-category knowledge base loaded (32 smartphones + 150 new category records = 182)
+    assert(engine.recordCount() == 182);
+
+    // 11. Category-specific filtering (AC, Laptop, Refrigerator, Washing Machine, TV)
+    repairlens::SymptomInput ac_in;
+    ac_in.device_category = "air_conditioners";
+    ac_in.free_text = "split ac not cooling blowing warm air";
+    const auto ac_res = engine.evaluate(ac_in);
+    assert(ac_res.status == "ok");
+    assert(!ac_res.findings.empty());
+    assert(ac_res.findings.front().rule_id.rfind("AC-", 0) == 0);
+
+    repairlens::SymptomInput wm_in;
+    wm_in.device_category = "washing_machines";
+    wm_in.free_text = "washer won't drain standing water";
+    const auto wm_res = engine.evaluate(wm_in);
+    assert(wm_res.status == "ok");
+    assert(!wm_res.findings.empty());
+    assert(wm_res.findings.front().rule_id.rfind("WM-", 0) == 0);
+
+    // 12. Universal electrical shock & refrigerant leak safety stops
+    repairlens::SymptomInput shock_in;
+    shock_in.device_category = "refrigerators";
+    shock_in.free_text = "I felt an electric shock when touching the fridge door handle";
+    const auto shock_res = engine.evaluate(shock_in);
+    assert(shock_res.safety_stop_triggered);
+    assert(shock_res.findings.front().rule_id == "RL-SAFETY-STOP");
+
+    repairlens::SymptomInput gas_in;
+    gas_in.device_category = "air_conditioners";
+    gas_in.free_text = "hissing pipe and refrigerant leak smell";
+    const auto gas_res = engine.evaluate(gas_in);
+    assert(gas_res.safety_stop_triggered);
+
+    // 13. Unsupported category returns empty findings cleanly
+    repairlens::SymptomInput unsup_in;
+    unsup_in.device_category = "industrial_cnc";
+    unsup_in.free_text = "spindle alarm";
+    const auto unsup_res = engine.evaluate(unsup_in);
+    assert(unsup_res.status == "ok");
+    assert(unsup_res.findings.empty());
+
+    std::cout << "ALL engine_test assertions passed (" << covered << "/32 smartphone + 150 multi-category = " << engine.recordCount() << " total).\n";
     return 0;
 }

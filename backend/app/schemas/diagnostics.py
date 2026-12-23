@@ -9,6 +9,7 @@ from app.schemas.engine import EngineDiagnosticFinding
 
 class SessionCreateRequest(BaseModel):
     input_mode: InputMode = InputMode.TEXT_ONLY
+    device_category: str = Field(default="auto", max_length=64)
     initial_prompt: str | None = Field(default=None, max_length=1000)
 
 
@@ -28,6 +29,10 @@ class SafetyAssessmentRequest(BaseModel):
     idle_overheating: bool = False
     liquid_exposure: bool = False
     exposed_glass: bool = False
+    electrical_shock: bool = False
+    exposed_wiring: bool = False
+    gas_or_refrigerant: bool = False
+    moving_parts: bool = False
     additional_notes: str = Field(default="", max_length=500)
 
 
@@ -41,6 +46,7 @@ class SafetyAssessmentResponse(BaseModel):
 
 
 class DeviceIdentificationRequest(BaseModel):
+    device_category: str = Field(default="auto", max_length=64)
     brand: str = Field(default="Unknown", max_length=80)
     model: str = Field(default="Unspecified device", max_length=120)
     is_manual_entry: bool = False
@@ -76,7 +82,12 @@ class MediaUploadResponse(BaseModel):
     size_bytes: int
     consent_confirmed: bool
     analysis_status: Literal["not_connected", "analyzed", "safety_flagged"] = "not_connected"
+    device_category: str | None = None
+    possible_device_type: str | None = None
+    visible_brand_or_model: str | None = None
+    image_quality: str | None = None
     observations: list[str] = Field(default_factory=list)
+    missing_information: list[str] = Field(default_factory=list)
     message: str
 
 

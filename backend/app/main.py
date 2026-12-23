@@ -6,6 +6,7 @@ from fastapi.responses import JSONResponse
 from starlette.middleware.base import RequestResponseEndpoint
 from starlette.responses import Response
 
+from app.api.v1.categories import router as categories_router
 from app.api.v1.health import router as health_router
 from app.api.v1.sessions import router as sessions_router
 from app.core.config import settings
@@ -89,6 +90,7 @@ def create_app(*, rate_limiter: InMemoryRateLimiter | None = None) -> FastAPI:
         }
 
     app.include_router(health_router, prefix="/api/v1")
+    app.include_router(categories_router, prefix="/api/v1")
     app.include_router(sessions_router, prefix="/api/v1")
     return app
 

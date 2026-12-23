@@ -154,6 +154,7 @@ class RepairLensApiClient {
 
   Future<BackendSessionCreated> createSession({
     required DiagnosticInputMode inputMode,
+    String deviceCategory = 'auto',
     String? initialPrompt,
   }) async {
     try {
@@ -163,6 +164,7 @@ class RepairLensApiClient {
           'input_mode': inputMode == DiagnosticInputMode.cameraAndText
               ? 'camera_and_text'
               : 'text_only',
+          'device_category': deviceCategory,
           if (initialPrompt != null && initialPrompt.trim().isNotEmpty)
             'initial_prompt': initialPrompt.trim(),
         },
@@ -187,6 +189,10 @@ class RepairLensApiClient {
     bool idleOverheating = false,
     bool liquidExposure = false,
     bool exposedGlass = false,
+    bool electricalShock = false,
+    bool exposedWiring = false,
+    bool gasOrRefrigerant = false,
+    bool movingParts = false,
     String additionalNotes = '',
   }) async {
     try {
@@ -198,6 +204,10 @@ class RepairLensApiClient {
           'idle_overheating': idleOverheating,
           'liquid_exposure': liquidExposure,
           'exposed_glass': exposedGlass,
+          'electrical_shock': electricalShock,
+          'exposed_wiring': exposedWiring,
+          'gas_or_refrigerant': gasOrRefrigerant,
+          'moving_parts': movingParts,
           'additional_notes': additionalNotes,
         },
         options: _authOptions(sessionToken),
@@ -222,6 +232,7 @@ class RepairLensApiClient {
   Future<void> identifyDevice({
     required String sessionId,
     required String sessionToken,
+    String deviceCategory = 'auto',
     required String brand,
     required String model,
     bool isManualEntry = false,
@@ -231,6 +242,7 @@ class RepairLensApiClient {
       await _dio.post<Map<String, dynamic>>(
         '/api/v1/sessions/$sessionId/device',
         data: {
+          'device_category': deviceCategory,
           'brand': brand,
           'model': model,
           'is_manual_entry': isManualEntry,

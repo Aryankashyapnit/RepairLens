@@ -123,6 +123,7 @@ ctest --test-dir build --output-on-failure
 
 ## 📚 Documentation
 
+- [Universal Device Diagnostic Platform Architecture](docs/UNIVERSAL_PLATFORM_ARCHITECTURE.md)
 - [Controlled Cloud Deployment Guide](docs/CLOUD_DEPLOYMENT_GUIDE.md)
 - [Performance Optimization & Beta Validation Report](docs/PERFORMANCE_AND_BETA_VALIDATION_REPORT.md)
 - [Final Beta Readiness Report](docs/FINAL_BETA_READINESS_REPORT.md)

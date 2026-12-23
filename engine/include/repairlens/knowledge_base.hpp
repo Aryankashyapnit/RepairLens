@@ -14,7 +14,9 @@ namespace repairlens {
 class KnowledgeBase {
 public:
     bool loadFromFile(const std::string& path, std::string* error_out = nullptr);
+    bool appendFromFile(const std::string& path, std::string* error_out = nullptr);
     bool loadFromJson(const std::string& json_text, std::string* error_out = nullptr);
+    bool appendFromJson(const std::string& json_text, std::string* error_out = nullptr);
 
     const std::vector<FaultRecord>& records() const noexcept { return records_; }
     size_t size() const noexcept { return records_.size(); }
