@@ -11,7 +11,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-KB_DIR = Path(r"D:\RepairLens\engine\knowledge_base\categories")
+KB_DIR = Path(__file__).resolve().parents[2] / "engine" / "knowledge_base" / "categories"
 VALID_STATES = ("pending", "approved", "rejected", "revision_required")
 STATE_TO_STATUS = {
     "pending": "ai_draft_pending_review",
