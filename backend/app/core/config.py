@@ -1,3 +1,4 @@
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -33,6 +34,18 @@ class Settings(BaseSettings):
     ai_provider: str = ""
     gemini_model: str = ""
     ai_api_key: str = ""
+
+    @field_validator(
+        "supabase_url",
+        "supabase_service_key",
+        "ai_api_key",
+        "beta_access_code",
+        "diagnostic_engine_path",
+        mode="before",
+    )
+    @classmethod
+    def _strip_secret_whitespace(cls, value: object) -> object:
+        return value.strip() if isinstance(value, str) else value
 
     @property
     def cors_origin_list(self) -> list[str]:

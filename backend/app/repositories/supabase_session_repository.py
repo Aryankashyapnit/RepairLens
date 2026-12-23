@@ -22,10 +22,12 @@ class SupabaseSessionRepository(SessionRepository):
         service_key: str,
         timeout_seconds: float = 10.0,
     ) -> None:
-        self._base_url = f"{supabase_url.rstrip('/')}/rest/v1"
+        clean_url = supabase_url.strip().rstrip("/")
+        clean_key = service_key.strip()
+        self._base_url = f"{clean_url}/rest/v1"
         self._headers = {
-            "apikey": service_key,
-            "Authorization": f"Bearer {service_key}",
+            "apikey": clean_key,
+            "Authorization": f"Bearer {clean_key}",
             "Content-Type": "application/json",
             "Prefer": "return=representation",
         }
