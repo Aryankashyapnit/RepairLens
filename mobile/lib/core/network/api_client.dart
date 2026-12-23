@@ -129,11 +129,20 @@ class RepairLensApiClient {
         statusCode: statusCode,
       );
     }
+    if (statusCode == 502 || statusCode == 503) {
+      return ApiException(
+        message:
+            'Cloud diagnostic server is waking up from sleep. Please wait a few seconds and retry.',
+        code: 'service_waking',
+        statusCode: statusCode,
+      );
+    }
     if (e.type == DioExceptionType.connectionTimeout ||
         e.type == DioExceptionType.receiveTimeout ||
         e.type == DioExceptionType.sendTimeout) {
       return const ApiException(
-        message: 'Backend request timed out. Check your connection and retry.',
+        message:
+            'Backend request timed out (cloud server may be waking up from sleep). Please retry in a moment.',
         code: 'timeout',
       );
     }
@@ -143,9 +152,27 @@ class RepairLensApiClient {
     );
   }
 
+  Future<T> _withColdStartRetry<T>(Future<T> Function() fn) async {
+    try {
+      return await fn();
+    } on DioException catch (e) {
+      final code = e.response?.statusCode;
+      final isColdStart =
+          code == 502 ||
+          code == 503 ||
+          e.type == DioExceptionType.connectionTimeout ||
+          e.type == DioExceptionType.receiveTimeout;
+      if (!isColdStart) rethrow;
+      await Future<void>.delayed(const Duration(seconds: 2));
+      return await fn();
+    }
+  }
+
   Future<BackendHealth> checkHealth() async {
     try {
-      final res = await _dio.get<Map<String, dynamic>>('/api/v1/health');
+      final res = await _withColdStartRetry(
+        () => _dio.get<Map<String, dynamic>>('/api/v1/health'),
+      );
       return BackendHealth.fromJson(res.data ?? const {});
     } on DioException catch (e) {
       throw _mapError(e);
@@ -156,6 +183,7 @@ class RepairLensApiClient {
     required DiagnosticInputMode inputMode,
     String deviceCategory = 'auto',
     String? initialPrompt,
+    String? userInviteCode,
   }) async {
     if (!AppConfig.isCloudConfigured) {
       throw const ApiException(
@@ -175,8 +203,8 @@ class RepairLensApiClient {
           if (initialPrompt != null && initialPrompt.trim().isNotEmpty)
             'initial_prompt': initialPrompt.trim(),
         },
-        options: AppConfig.betaInviteCode.isNotEmpty
-            ? Options(headers: {'X-Beta-Invite': AppConfig.betaInviteCode})
+        options: (userInviteCode != null && userInviteCode.trim().isNotEmpty)
+            ? Options(headers: {'X-Beta-Invite': userInviteCode.trim()})
             : null,
       );
       final data = res.data!;

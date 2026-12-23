@@ -164,3 +164,20 @@ def test_private_beta_invite_gate_blocks_missing_code(monkeypatch) -> None:
         json={"input_mode": "text_only"},
     )
     assert allowed.status_code == 201
+
+
+def test_revocable_per_user_beta_invitation_lifecycle() -> None:
+    from app.services.beta_auth_service import BetaAuthService
+
+    svc = BetaAuthService()
+    svc.register_invite(code="tester-aryan-01", tester_label="aryan", ttl_days=7, max_sessions=2)
+    ok1, _ = svc.validate_and_consume(code="tester-aryan-01")
+    ok2, _ = svc.validate_and_consume(code="tester-aryan-01")
+    ok3, msg3 = svc.validate_and_consume(code="tester-aryan-01")
+    assert ok1 is True and ok2 is True and ok3 is False
+    assert "quota" in msg3.lower()
+
+    svc.register_invite(code="tester-revoke-02", tester_label="temp", ttl_days=7, max_sessions=5)
+    assert svc.revoke_invite(code="tester-revoke-02") is True
+    ok_rev, msg_rev = svc.validate_and_consume(code="tester-revoke-02")
+    assert ok_rev is False and "revoked" in msg_rev.lower()

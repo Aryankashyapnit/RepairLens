@@ -1,3 +1,4 @@
+from pathlib import Path
 import subprocess
 import sys
 
@@ -115,8 +116,9 @@ def test_verified_source_registry_and_review_cli() -> None:
     assert sources[0]["source_url"].startswith("https://")
     assert sources[0]["last_verified_at"]
 
+    review_script = Path(__file__).resolve().parents[1] / "scripts" / "review_kb.py"
     res = subprocess.run(
-        [sys.executable, r"D:\RepairLens\backend\scripts\review_kb.py", "list", "--category", "air_conditioners"],
+        [sys.executable, str(review_script), "list", "--category", "air_conditioners"],
         capture_output=True,
         text=True,
         timeout=10,

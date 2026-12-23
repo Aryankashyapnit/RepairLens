@@ -10,6 +10,7 @@ from app.repositories.session_repository import (
 )
 from app.repositories.supabase_session_repository import SupabaseSessionRepository
 from app.services.ai_service import AIService
+from app.services.beta_auth_service import BetaAuthService
 from app.services.diagnostic_service import DiagnosticService
 from app.services.engine_bridge import (
     DiagnosticEngineBridge,
@@ -39,6 +40,12 @@ _ai_service: AIService = AIService(
     api_key=settings.ai_api_key,
     model=settings.gemini_model,
 )
+
+_beta_auth_service: BetaAuthService = BetaAuthService()
+
+
+def get_beta_auth_service() -> BetaAuthService:
+    return _beta_auth_service
 
 
 def get_session_repository() -> SessionRepository:

@@ -1,9 +1,14 @@
 from fastapi import APIRouter, Depends, File, Form, Header, UploadFile, status
 
-from app.api.deps import get_diagnostic_service, require_authorized_session
+from app.api.deps import (
+    get_beta_auth_service,
+    get_diagnostic_service,
+    require_authorized_session,
+)
 from app.core.config import settings
 from app.core.errors import UnauthorizedError, ValidationError
 from app.repositories.session_repository import SessionRecord
+from app.services.beta_auth_service import BetaAuthService
 from app.schemas.diagnostics import (
     ConversationTurnRequest,
     ConversationTurnResponse,
@@ -38,9 +43,14 @@ def create_session(
     payload: SessionCreateRequest,
     x_beta_invite: str | None = Header(default=None, alias="X-Beta-Invite"),
     service: DiagnosticService = Depends(get_diagnostic_service),
+    beta_auth: BetaAuthService = Depends(get_beta_auth_service),
 ) -> SessionCreateResponse:
-    if settings.beta_access_code and (x_beta_invite or "").strip() != settings.beta_access_code:
-        raise UnauthorizedError("Valid private beta invitation code is required.")
+    if settings.beta_access_code:
+        # Support either server-registered revocable per-user invites or configured fallback code
+        code = (x_beta_invite or "").strip()
+        ok, err_msg = beta_auth.validate_and_consume(code=code)
+        if not ok and code != settings.beta_access_code:
+            raise UnauthorizedError(err_msg)
     return service.create_session(payload)
 
 
