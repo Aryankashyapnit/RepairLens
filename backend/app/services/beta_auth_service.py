@@ -11,6 +11,8 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from threading import Lock
 
+import httpx
+
 
 def hash_invite_code(code: str) -> str:
     return hashlib.sha256(code.strip().encode("utf-8")).hexdigest()
@@ -27,11 +29,31 @@ class BetaInvitationRecord:
 
 
 class BetaAuthService:
-    """In-memory / server-validated revocable beta invitation registry."""
+    """Server-validated revocable beta invitation registry (Supabase + in-memory)."""
 
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        *,
+        supabase_url: str = "",
+        service_key: str = "",
+    ) -> None:
         self._invites: dict[str, BetaInvitationRecord] = {}
         self._lock = Lock()
+        self._supabase_url = supabase_url.rstrip("/")
+        self._service_key = service_key
+        self._client = (
+            httpx.Client(
+                base_url=self._supabase_url,
+                headers={
+                    "apikey": self._service_key,
+                    "Authorization": f"Bearer {self._service_key}",
+                    "Content-Type": "application/json",
+                },
+                timeout=8.0,
+            )
+            if self._supabase_url and self._service_key
+            else None
+        )
 
     def register_invite(
         self,
@@ -65,13 +87,41 @@ class BetaAuthService:
         now = datetime.now(timezone.utc)
         with self._lock:
             rec = self._invites.get(h)
-            if rec is None:
-                return False, "Invalid private beta invitation code."
-            if rec.is_revoked:
-                return False, "This private beta invitation has been revoked."
-            if rec.expires_at < now:
-                return False, "This private beta invitation has expired."
-            if rec.sessions_used >= rec.max_sessions:
-                return False, "Session quota reached for this private beta invitation."
-            rec.sessions_used += 1
-            return True, rec.tester_label
+            if rec is not None:
+                if rec.is_revoked:
+                    return False, "This private beta invitation has been revoked."
+                if rec.expires_at < now:
+                    return False, "This private beta invitation has expired."
+                if rec.sessions_used >= rec.max_sessions:
+                    return False, "Session quota reached for this private beta invitation."
+                rec.sessions_used += 1
+                return True, rec.tester_label
+
+        if self._client is not None and code.strip():
+            try:
+                res = self._client.get(
+                    "/rest/v1/beta_invitations",
+                    params={"invite_code_hash": f"eq.{h}", "select": "*", "limit": "1"},
+                )
+                if res.status_code == 200 and res.json():
+                    row = res.json()[0]
+                    if row.get("is_revoked"):
+                        return False, "This private beta invitation has been revoked."
+                    exp_raw = str(row.get("expires_at", ""))
+                    if exp_raw:
+                        exp_dt = datetime.fromisoformat(exp_raw.replace("Z", "+00:00"))
+                        if exp_dt < now:
+                            return False, "This private beta invitation has expired."
+                    used = int(row.get("sessions_used") or 0)
+                    max_s = int(row.get("max_sessions") or 25)
+                    if used >= max_s:
+                        return False, "Session quota reached for this private beta invitation."
+                    self._client.patch(
+                        "/rest/v1/beta_invitations",
+                        params={"id": f"eq.{row['id']}"},
+                        json={"sessions_used": used + 1},
+                    )
+                    return True, str(row.get("tester_label") or "beta_tester")
+            except Exception:
+                pass
+        return False, "Invalid private beta invitation code."

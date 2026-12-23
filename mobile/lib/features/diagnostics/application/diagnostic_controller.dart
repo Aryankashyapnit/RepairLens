@@ -182,12 +182,16 @@ class DiagnosticController extends Notifier<DiagnosticSessionState> {
   Future<void> ensureRemoteSession({String? initialPrompt}) async {
     if (state.hasRemoteSession) return;
     try {
+      final inviteCode = await ref
+          .read(secureStorageProvider)
+          .readBetaInviteCode();
       final created = await ref
           .read(apiClientProvider)
           .createSession(
             inputMode: state.inputMode,
             deviceCategory: state.selectedCategory,
             initialPrompt: initialPrompt ?? state.customSymptomText,
+            userInviteCode: inviteCode,
           );
       await ref
           .read(secureStorageProvider)

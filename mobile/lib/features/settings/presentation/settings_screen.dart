@@ -6,12 +6,59 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/repair_lens_app_bar.dart';
+import '../../../core/providers.dart';
 import '../../history/application/history_controller.dart';
 import '../application/settings_controller.dart';
 
 /// Minimal consumer Settings screen. No development-only toggles.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
+
+  Future<void> _showBetaInviteDialog(BuildContext context, WidgetRef ref) async {
+    final storage = ref.read(secureStorageProvider);
+    final existing = await storage.readBetaInviteCode();
+    if (!context.mounted) return;
+    final ctrl = TextEditingController(text: existing ?? '');
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Private Beta Invite Code'),
+        content: TextField(
+          controller: ctrl,
+          obscureText: true,
+          decoration: const InputDecoration(
+            hintText: 'Paste your beta invite code',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () async {
+              await storage.clearBetaInviteCode();
+              if (ctx.mounted) Navigator.of(ctx).pop(false);
+            },
+            child: const Text('Clear'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+    if (saved == true && ctrl.text.trim().isNotEmpty) {
+      await storage.saveBetaInviteCode(ctrl.text.trim());
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Beta invite code saved securely.')),
+        );
+      }
+    }
+    ctrl.dispose();
+  }
 
   Future<void> _confirmDeleteAll(BuildContext context, WidgetRef ref) async {
     final confirmed = await showDialog<bool>(
@@ -147,6 +194,14 @@ class SettingsScreen extends ConsumerWidget {
             clipBehavior: Clip.antiAlias,
             child: Column(
               children: [
+                ListTile(
+                  leading: Icon(LucideIcons.keyRound, color: palette.primary),
+                  title: const Text('Private beta access'),
+                  subtitle: const Text('Enter your invite code'),
+                  trailing: const Icon(LucideIcons.chevronRight, size: 18),
+                  onTap: () => _showBetaInviteDialog(context, ref),
+                ),
+                Divider(height: 1, color: palette.border),
                 ListTile(
                   leading: Icon(LucideIcons.lock, color: palette.primary),
                   title: const Text('Privacy & data'),

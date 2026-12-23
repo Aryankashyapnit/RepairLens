@@ -41,7 +41,10 @@ _ai_service: AIService = AIService(
     model=settings.gemini_model,
 )
 
-_beta_auth_service: BetaAuthService = BetaAuthService()
+_beta_auth_service: BetaAuthService = BetaAuthService(
+    supabase_url=settings.supabase_url,
+    service_key=settings.supabase_service_key,
+)
 
 
 def get_beta_auth_service() -> BetaAuthService:
