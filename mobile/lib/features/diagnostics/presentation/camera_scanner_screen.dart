@@ -15,9 +15,14 @@ import '../domain/diagnostic_models.dart';
 /// Immersive edge-to-edge camera scanner interface.
 /// Never fabricates live visual detection or confidence scores.
 class CameraScannerScreen extends ConsumerStatefulWidget {
-  const CameraScannerScreen({this.showBottomNav = true, super.key});
+  const CameraScannerScreen({
+    this.showBottomNav = true,
+    this.initialMode = 'device',
+    super.key,
+  });
 
   final bool showBottomNav;
+  final String initialMode;
 
   @override
   ConsumerState<CameraScannerScreen> createState() =>
@@ -121,7 +126,11 @@ class _CameraScannerScreenState extends ConsumerState<CameraScannerScreen> {
                         borderRadius: BorderRadius.circular(AppRadii.pill),
                       ),
                       child: Text(
-                        'Center visible exterior damage in bright light',
+                        widget.initialMode == 'error_code'
+                            ? 'Center the appliance display or error code'
+                            : widget.initialMode == 'nameplate'
+                                ? 'Center the exterior model/rating label'
+                                : 'Center visible exterior damage in bright light',
                         style: Theme.of(context)
                             .textTheme
                             .bodySmall

@@ -81,14 +81,37 @@ class MediaUploadResponse(BaseModel):
     content_type: str
     size_bytes: int
     consent_confirmed: bool
+    scan_mode: Literal["device", "nameplate", "error_code"] = "device"
     analysis_status: Literal["not_connected", "analyzed", "safety_flagged"] = "not_connected"
     device_category: str | None = None
     possible_device_type: str | None = None
     visible_brand_or_model: str | None = None
+    manufacturer: str | None = None
+    model_number: str | None = None
+    specifications: list[str] = Field(default_factory=list)
+    visible_error_codes: list[str] = Field(default_factory=list)
+    needs_confirmation: bool = False
+    error_code_lookup: dict[str, object] | None = None
     image_quality: str | None = None
     observations: list[str] = Field(default_factory=list)
     missing_information: list[str] = Field(default_factory=list)
     message: str
+
+
+class ErrorCodeRequest(BaseModel):
+    code: str = Field(min_length=1, max_length=32)
+    brand: str | None = Field(default=None, max_length=80)
+    device_category: str | None = Field(default=None, max_length=64)
+
+
+class ErrorCodeResponse(BaseModel):
+    session_id: str
+    status: Literal["verified", "unknown"]
+    code: str
+    meaning: str | None = None
+    safe_next_step: str | None = None
+    source_url: str | None = None
+    message: str | None = None
 
 
 class ConversationTurnRequest(BaseModel):
@@ -124,6 +147,8 @@ class DiagnosticReportResponse(BaseModel):
     service_notice: str | None = None
     ai_summary: str | None = None
     ai_missing_information: list[str] = Field(default_factory=list)
+    error_code_explanations: list[dict[str, object]] = Field(default_factory=list)
+    verified_sources: list[dict[str, str]] = Field(default_factory=list)
 
 
 class FeedbackRequest(BaseModel):

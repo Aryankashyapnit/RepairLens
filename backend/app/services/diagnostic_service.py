@@ -15,6 +15,8 @@ from app.schemas.diagnostics import (
     DeviceIdentificationRequest,
     DeviceIdentificationResponse,
     DiagnosticReportResponse,
+    ErrorCodeRequest,
+    ErrorCodeResponse,
     FeedbackRequest,
     FeedbackResponse,
     MediaUploadResponse,
@@ -28,7 +30,9 @@ from app.schemas.diagnostics import (
 from app.schemas.engine import EngineSymptomInput
 from app.services.ai_service import AIExplanationRequest, AIService
 from app.services.engine_bridge import DiagnosticEngineBridge
+from app.services.error_code_service import resolve_error_code
 from app.services.media_service import validate_image_upload
+from app.services.source_registry import lookup_sources
 from app.services.safety_service import (
     APPROVED_SAFE_GUIDANCE,
     EMERGENCY_STEPS,
@@ -223,6 +227,7 @@ class DiagnosticService:
         data: bytes,
         declared_content_type: str | None,
         consent_confirmed: bool,
+        scan_mode: str = "device",
     ) -> MediaUploadResponse:
         self._ensure_not_stopped_and_safe(record)
         validated = validate_image_upload(
@@ -257,11 +262,19 @@ class DiagnosticService:
                 ),
             )
 
-        vision = self._ai.extract_visual_cues(
-            image_bytes=data,
-            mime_type=validated.content_type,
-            sha256_checksum=validated.sha256_checksum,
-        )
+        if scan_mode != "device":
+            vision = self._ai.extract_visual_cues(
+                image_bytes=data,
+                mime_type=validated.content_type,
+                sha256_checksum=validated.sha256_checksum,
+                scan_mode=scan_mode,
+            )
+        else:
+            vision = self._ai.extract_visual_cues(
+                image_bytes=data,
+                mime_type=validated.content_type,
+                sha256_checksum=validated.sha256_checksum,
+            )
         obs = [str(o).strip() for o in vision.get("observations", []) if str(o).strip()]
         for item in obs:
             if item not in record.observations:
@@ -292,6 +305,14 @@ class DiagnosticService:
                 and record.device_category in ("", "auto")
             ):
                 record.device_category = detected_cat
+            visible_codes = [str(c) for c in (vision.get("visible_error_codes") or []) if str(c).strip()]
+            error_lookup = None
+            if visible_codes:
+                error_lookup = resolve_error_code(
+                    code=visible_codes[0],
+                    brand=str(vision.get("manufacturer") or record.device_brand),
+                    device_category=record.device_category,
+                )
             if not obs:
                 obs_fallback = "Photo attached with user consent; no obvious external damage observed."
                 record.observations.append(obs_fallback)
@@ -302,10 +323,18 @@ class DiagnosticService:
                 content_type=validated.content_type,
                 size_bytes=validated.size_bytes,
                 consent_confirmed=True,
+                scan_mode=scan_mode if scan_mode in ("device", "nameplate", "error_code") else "device",
                 analysis_status="analyzed",
                 device_category=vision.get("device_category"),
                 possible_device_type=vision.get("possible_device_type"),
                 visible_brand_or_model=vision.get("visible_brand_or_model"),
+                manufacturer=vision.get("manufacturer") or None,
+                model_number=vision.get("model_number") or None,
+                specifications=list(vision.get("specifications") or []),
+                visible_error_codes=visible_codes,
+                needs_confirmation=bool(vision.get("needs_confirmation", False))
+                or str(vision.get("image_quality", "")) in ("blurry", "dark", "partial"),
+                error_code_lookup=error_lookup,
                 image_quality=vision.get("image_quality"),
                 observations=obs,
                 missing_information=list(vision.get("missing_information") or []),
@@ -363,9 +392,10 @@ class DiagnosticService:
         if req.question_id and req.selected_option_id:
             record.questionnaire_answers[req.question_id] = req.selected_option_id
 
-        answered = len(record.questionnaire_answers)
-        if answered < len(FOLLOW_UP_QUESTIONS):
-            next_q = FOLLOW_UP_QUESTIONS[answered]
+        asked_ids = set(record.questionnaire_answers.keys())
+        remaining = [q for q in FOLLOW_UP_QUESTIONS if str(q["id"]) not in asked_ids]
+        if remaining:
+            next_q = remaining[0]
             reply = str(next_q["prompt"])
             ready = False
         else:
@@ -496,6 +526,39 @@ class DiagnosticService:
             service_notice=service_notice,
             ai_summary=ai_summary,
             ai_missing_information=ai_missing,
+            verified_sources=lookup_sources(
+                brand=record.device_brand,
+                device_category=record.device_category,
+            ),
+        )
+
+    def lookup_error_code(
+        self, record: SessionRecord, req: ErrorCodeRequest
+    ) -> ErrorCodeResponse:
+        self._ensure_not_stopped_and_safe(record)
+        resolved = resolve_error_code(
+            code=req.code,
+            brand=req.brand or record.device_brand,
+            device_category=req.device_category or record.device_category,
+        )
+        record.observations.append(f"Reported error code: {resolved.get('code')}")
+        self._repo.save(record)
+        return ErrorCodeResponse(
+            session_id=record.session_id,
+            status="verified" if resolved.get("status") == "verified" else "unknown",
+            code=str(resolved.get("code") or ""),
+            meaning=resolved.get("meaning") if isinstance(resolved.get("meaning"), str) else None,
+            safe_next_step=(
+                resolved.get("safe_next_step")
+                if isinstance(resolved.get("safe_next_step"), str)
+                else None
+            ),
+            source_url=(
+                resolved.get("source_url")
+                if isinstance(resolved.get("source_url"), str)
+                else None
+            ),
+            message=resolved.get("message") if isinstance(resolved.get("message"), str) else None,
         )
 
     def submit_feedback(

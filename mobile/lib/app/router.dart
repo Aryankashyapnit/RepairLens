@@ -40,7 +40,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/scan',
-        builder: (_, _) => const CameraScannerScreen(showBottomNav: true),
+        builder: (_, state) => CameraScannerScreen(
+          showBottomNav: true,
+          initialMode: state.uri.queryParameters['mode'] ?? 'device',
+        ),
       ),
       GoRoute(
         path: '/diagnose/report',

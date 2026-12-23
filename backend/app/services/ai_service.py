@@ -269,16 +269,21 @@ class AIService:
         return self._adapter.explain_findings(req)
 
     def extract_visual_cues(
-        self, *, image_bytes: bytes, mime_type: str, sha256_checksum: str | None = None
+        self,
+        *,
+        image_bytes: bytes,
+        mime_type: str,
+        sha256_checksum: str | None = None,
+        scan_mode: str = "device",
     ) -> dict[str, Any]:
-        """Extract strictly observable exterior cues via Gemini multimodal vision."""
+        """Extract strictly observable exterior cues, nameplate OCR, or error codes."""
         if not self.is_configured():
             return {
                 "is_available": False,
                 "observations": [],
                 "message": "Multimodal AI vision is not configured.",
             }
-        digest = sha256_checksum or hashlib.sha256(image_bytes).hexdigest()
+        digest = f"{scan_mode}:" + (sha256_checksum or hashlib.sha256(image_bytes).hexdigest())
         if isinstance(self._adapter, GeminiAIAdapter):
             with self._adapter._lock:
                 cached = self._adapter._vision_cache.get(digest)
@@ -297,15 +302,17 @@ class AIService:
             f"{self._model}:generateContent"
         )
         prompt = (
-            "You are inspecting an electrical or electronic device photo. Do NOT assume it is a smartphone.\n"
-            "Describe ONLY visible exterior conditions. Do NOT infer hidden internal electrical faults, "
-            "invent percentages, or suggest opening enclosures, touching live circuits, capacitors, or refrigerants.\n"
+            f"You are inspecting an electrical or electronic device photo (scan_mode={scan_mode}). Do NOT assume it is a smartphone.\n"
+            "Describe ONLY visible exterior conditions, printed nameplate/model labels, or displayed error codes. "
+            "Never request opening internal enclosures, never infer hidden internal faults, and never guess illegible text.\n"
+            "Set needs_confirmation to true whenever text is blurry, partial, or uncertain.\n"
             "Set safety_concern to true ONLY for severe hazards (swollen/bulging battery, smoke, burn/char marks, "
-            "exposed live wiring, frayed mains cord, heavy water immersion on mains equipment, or broken safety interlock), "
-            "and false for ordinary cosmetic wear or minor surface marks.\n"
+            "exposed live wiring, frayed mains cord, heavy water immersion on mains equipment, or broken safety interlock).\n"
             "Respond ONLY with valid JSON matching keys:\n"
             '{"device_category": "smartphones|laptops|air_conditioners|refrigerators|washing_machines|televisions|kitchen_appliances|electrical_equipment|unknown", '
             '"possible_device_type": string, "visible_brand_or_model": string, '
+            '"manufacturer": string, "model_number": string, "specifications": [string], '
+            '"visible_error_codes": [string], "needs_confirmation": boolean, '
             '"observations": [string], "visible_damage": [string], '
             '"image_quality": "clear|blurry|dark|partial", "missing_information": [string], '
             '"safety_concern": boolean}.'
@@ -357,6 +364,11 @@ class AIService:
                 "device_category": str(parsed.get("device_category") or "unknown"),
                 "possible_device_type": str(parsed.get("possible_device_type") or ""),
                 "visible_brand_or_model": str(parsed.get("visible_brand_or_model") or ""),
+                "manufacturer": str(parsed.get("manufacturer") or ""),
+                "model_number": str(parsed.get("model_number") or ""),
+                "specifications": [str(x) for x in (parsed.get("specifications") or [])][:4],
+                "visible_error_codes": [str(x) for x in (parsed.get("visible_error_codes") or [])][:3],
+                "needs_confirmation": bool(parsed.get("needs_confirmation", False)),
                 "image_quality": str(parsed.get("image_quality") or "clear"),
                 "observations": combined_obs[:5],
                 "missing_information": [str(x) for x in (parsed.get("missing_information") or [])][:3],

@@ -9,6 +9,8 @@ from app.schemas.diagnostics import (
     DeviceIdentificationRequest,
     DeviceIdentificationResponse,
     DiagnosticReportResponse,
+    ErrorCodeRequest,
+    ErrorCodeResponse,
     FeedbackRequest,
     FeedbackResponse,
     MediaUploadResponse,
@@ -85,6 +87,7 @@ def submit_symptoms(
 async def upload_media(
     file: UploadFile = File(...),
     consent_confirmed: bool = Form(default=False),
+    scan_mode: str = Form(default="device"),
     session: SessionRecord = Depends(require_authorized_session),
     service: DiagnosticService = Depends(get_diagnostic_service),
 ) -> MediaUploadResponse:
@@ -94,7 +97,21 @@ async def upload_media(
         data=content,
         declared_content_type=file.content_type,
         consent_confirmed=consent_confirmed,
+        scan_mode=scan_mode,
     )
+
+
+@router.post(
+    "/{session_id}/error-code",
+    response_model=ErrorCodeResponse,
+    summary="Resolve an appliance error code strictly by brand and category",
+)
+def lookup_error_code(
+    payload: ErrorCodeRequest,
+    session: SessionRecord = Depends(require_authorized_session),
+    service: DiagnosticService = Depends(get_diagnostic_service),
+) -> ErrorCodeResponse:
+    return service.lookup_error_code(session, payload)
 
 
 @router.post(

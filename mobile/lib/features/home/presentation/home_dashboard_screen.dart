@@ -486,7 +486,45 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
                 ),
               ],
 
-              const SizedBox(height: AppSpacing.xl),
+              const SizedBox(height: AppSpacing.md),
+
+              // 4 intuitive entry pills connected to the same diagnostic session
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    _QuickActionPill(
+                      icon: LucideIcons.scanLine,
+                      label: 'Scan a device',
+                      palette: palette,
+                      onTap: () => context.go('/scan?mode=device'),
+                    ),
+                    const SizedBox(width: 8),
+                    _QuickActionPill(
+                      icon: LucideIcons.alertCircle,
+                      label: 'Scan an error code',
+                      palette: palette,
+                      onTap: () => context.go('/scan?mode=error_code'),
+                    ),
+                    const SizedBox(width: 8),
+                    _QuickActionPill(
+                      icon: LucideIcons.tag,
+                      label: 'Scan a model label',
+                      palette: palette,
+                      onTap: () => context.go('/scan?mode=nameplate'),
+                    ),
+                    const SizedBox(width: 8),
+                    _QuickActionPill(
+                      icon: LucideIcons.messageSquare,
+                      label: 'Describe a problem',
+                      palette: palette,
+                      onTap: () => _startCategory('auto', 'Describe a problem'),
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: AppSpacing.lg),
               Text(
                 'Device categories',
                 style: Theme.of(context).textTheme.titleMedium,
@@ -553,6 +591,37 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
           if (idx == 2) context.go('/history');
         },
       ),
+    );
+  }
+}
+
+class _QuickActionPill extends StatelessWidget {
+  const _QuickActionPill({
+    required this.icon,
+    required this.label,
+    required this.palette,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final RepairLensPalette palette;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return ActionChip(
+      avatar: Icon(icon, size: 15, color: palette.primary),
+      label: Text(
+        label,
+        style: Theme.of(context).textTheme.labelMedium,
+      ),
+      backgroundColor: palette.surface,
+      side: BorderSide(color: palette.border),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadii.pill),
+      ),
+      onPressed: onTap,
     );
   }
 }

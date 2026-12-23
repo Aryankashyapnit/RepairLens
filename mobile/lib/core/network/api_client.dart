@@ -277,10 +277,12 @@ class RepairLensApiClient {
     required String sessionToken,
     required String filePath,
     required bool consentConfirmed,
+    String scanMode = 'device',
   }) async {
     try {
       final formData = FormData.fromMap({
         'consent_confirmed': consentConfirmed.toString(),
+        'scan_mode': scanMode,
         'file': await MultipartFile.fromFile(filePath),
       });
       final res = await _dio.post<Map<String, dynamic>>(
