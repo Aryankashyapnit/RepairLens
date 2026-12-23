@@ -223,8 +223,13 @@ DiagnosticResult DiagnosticEngine::evaluate(const SymptomInput& input, size_t to
         !requested_cat.empty() && requested_cat != "auto" && requested_cat != "all";
 
     std::vector<RankedFault> ranked;
+    bool skipped_unreviewed = false;
     for (const auto& rec : kb_.records()) {
         if (filter_by_category && toLower(rec.device_category) != requested_cat) {
+            continue;
+        }
+        if (!input.include_unreviewed && rec.review_status == "ai_draft_pending_review") {
+            skipped_unreviewed = true;
             continue;
         }
         double score = 0.0;
@@ -270,8 +275,9 @@ DiagnosticResult DiagnosticEngine::evaluate(const SymptomInput& input, size_t to
 
     if (ranked.empty()) {
         result.status = "ok";
-        result.message =
-            "Insufficient evidence to identify a specific fault hypothesis. Consider a certified technician inspection.";
+        result.message = skipped_unreviewed
+            ? "This device category is experimental and pending technician review. Safe triage and professional referral are provided without unreviewed repair instructions."
+            : "Insufficient evidence to identify a specific fault hypothesis. Consider a certified technician inspection.";
         return result;
     }
 
@@ -322,6 +328,7 @@ DiagnosticResult DiagnosticEngine::evaluate(const SymptomInput& input, size_t to
         f.category = rec.category;
         f.follow_up_question = rec.diagnostic_questions;
         f.source_url = rec.verified_source_link;
+        f.review_status = rec.review_status;
         f.risk_tier = rec.risk_tier;
         f.mandatory_safety_stop = rec.mandatory_safety_stop;
         result.findings.push_back(std::move(f));

@@ -104,3 +104,32 @@ def test_universal_multimodal_recognition_updates_auto_category() -> None:
     rep = svc.get_report(rec)
     assert engine.last_category == "air_conditioners"
     assert rep.status == SessionStatus.COMPLETED
+
+
+def test_review_status_gate_blocks_ai_draft_pending_review_in_report() -> None:
+    class DraftEngine(DiagnosticEngineBridge):
+        def evaluate(self, payload: EngineSymptomInput) -> EngineDiagnosticResult:
+            assert payload.include_unreviewed is False
+            return EngineDiagnosticResult(
+                status="ok",
+                findings=[
+                    EngineDiagnosticFinding(
+                        rule_id="AC-001",
+                        probable_cause="Unreviewed draft hypothesis",
+                        severity="medium",
+                        recommended_checks=["Unreviewed draft step"],
+                        review_status="ai_draft_pending_review",
+                    )
+                ],
+            )
+
+    repo = InMemorySessionRepository()
+    svc = DiagnosticService(repo, DraftEngine(), AIService())
+    created = svc.create_session(
+        SessionCreateRequest(input_mode=InputMode.TEXT_ONLY, device_category="air_conditioners")
+    )
+    rec = repo.get(created.session_id)
+    assert rec is not None
+    svc.submit_safety(rec, SafetyAssessmentRequest())
+    rep = svc.get_report(rec)
+    assert rep.possible_causes == []

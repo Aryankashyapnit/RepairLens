@@ -14,6 +14,7 @@ struct SymptomInput {
     std::vector<std::string> symptoms;
     std::vector<std::pair<std::string, std::string>> questionnaire_answers;
     std::string free_text;
+    bool include_unreviewed = false;
 };
 
 struct DiagnosticFinding {
@@ -25,6 +26,7 @@ struct DiagnosticFinding {
     std::string category;
     std::string follow_up_question;
     std::string source_url;
+    std::string review_status;
     int risk_tier = 0;
     bool mandatory_safety_stop = false;
 };

@@ -157,6 +157,15 @@ bool JsonProtocol::parseSymptomInput(
     parsed.device_model = model.empty() ? "unknown" : model;
     parsed.symptoms = extractStringArray(json_text, "symptoms");
     parsed.free_text = extractString(json_text, "free_text");
+    const size_t inc_pos = json_text.find("\"include_unreviewed\"");
+    if (inc_pos != std::string::npos) {
+        const size_t colon = json_text.find(':', inc_pos);
+        if (colon != std::string::npos) {
+            size_t v = colon + 1;
+            while (v < json_text.size() && std::isspace(static_cast<unsigned char>(json_text[v]))) ++v;
+            parsed.include_unreviewed = (json_text.compare(v, 4, "true") == 0);
+        }
+    }
 
     // Extract string-to-string pairs inside questionnaire_answers if present
     size_t qa_pos = json_text.find("\"questionnaire_answers\"");

@@ -92,7 +92,9 @@ class _ConversationalDiagnosticScreenState
 
     final updated = ref.read(diagnosticControllerProvider);
     if (updated.currentQuestionIndex >=
-        DiagnosticCatalog.followUpQuestions.length) {
+        DiagnosticCatalog.followUpQuestionsForCategory(
+          updated.selectedCategory,
+        ).length) {
       await _openReport();
     }
   }
@@ -177,7 +179,9 @@ class _ConversationalDiagnosticScreenState
         )
         .toList();
 
-    final questions = DiagnosticCatalog.followUpQuestions;
+    final questions = DiagnosticCatalog.followUpQuestionsForCategory(
+      session.selectedCategory,
+    );
     final activeQuestion =
         session.safetyCheckPassed &&
                 session.currentQuestionIndex < questions.length

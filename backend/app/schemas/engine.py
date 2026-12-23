@@ -30,6 +30,10 @@ class EngineSymptomInput(BaseModel):
         default_factory=dict,
         description="Optional structured answers from follow-up turns.",
     )
+    include_unreviewed: bool = Field(
+        default=False,
+        description="Must remain False in production; True only for internal evaluation.",
+    )
 
 
 class EngineDiagnosticFinding(BaseModel):
@@ -39,6 +43,7 @@ class EngineDiagnosticFinding(BaseModel):
     probable_cause: str = Field(min_length=1, max_length=500)
     severity: Literal["low", "medium", "high"]
     recommended_checks: list[str] = Field(default_factory=list)
+    review_status: str | None = None
 
 
 class EngineDiagnosticResult(BaseModel):

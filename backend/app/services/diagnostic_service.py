@@ -414,12 +414,15 @@ class DiagnosticService:
             ),
             symptoms=list(record.symptom_ids),
             questionnaire_answers=dict(record.questionnaire_answers),
+            include_unreviewed=False,
         )
         engine_result = self._engine.evaluate(engine_input)
 
-        # Filter any engine-provided recommended checks through approved-action rules
+        # Strict review-status gate + approved-action filter: never expose unreviewed drafts
         filtered_findings = []
         for finding in engine_result.findings:
+            if finding.review_status == "ai_draft_pending_review":
+                continue
             filtered_findings.append(
                 finding.model_copy(
                     update={

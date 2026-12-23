@@ -358,4 +358,112 @@ abstract final class DiagnosticCatalog {
       ],
     ),
   ];
+
+  static List<QuestionnaireQuestion> followUpQuestionsForCategory(
+    String categoryId,
+  ) {
+    if (categoryId == 'air_conditioners') {
+      return const [
+        QuestionnaireQuestion(
+          id: 'ac_cooling',
+          eyebrow: 'ADAPTIVE CHECK',
+          prompt: 'What is the main issue with the air conditioner?',
+          helper: 'Choose what you directly observe.',
+          options: [
+            QuestionnaireOption(id: 'not_cooling', label: 'Blows warm air'),
+            QuestionnaireOption(id: 'water_leak', label: 'Dripping water'),
+            QuestionnaireOption(id: 'error_code', label: 'Blinking error code'),
+            QuestionnaireOption(id: 'no_power', label: "Won't turn on"),
+          ],
+        ),
+        QuestionnaireQuestion(
+          id: 'ac_outdoor',
+          eyebrow: 'ADAPTIVE CHECK',
+          prompt: 'Is the outdoor unit fan running during cooling?',
+          helper: 'Check from a safe distance without opening covers.',
+          options: [
+            QuestionnaireOption(id: 'running', label: 'Yes, spinning normally'),
+            QuestionnaireOption(id: 'not_running', label: 'No, fan stopped'),
+            QuestionnaireOption(id: 'unsure', label: 'Cannot see / unsure'),
+          ],
+        ),
+      ];
+    }
+    if (categoryId == 'refrigerators') {
+      return const [
+        QuestionnaireQuestion(
+          id: 'fridge_zone',
+          eyebrow: 'ADAPTIVE CHECK',
+          prompt: 'Which compartment is having the cooling issue?',
+          helper: 'Helps narrow down airflow vs compressor behavior.',
+          options: [
+            QuestionnaireOption(id: 'fridge_only', label: 'Fridge warm, freezer cold'),
+            QuestionnaireOption(id: 'both_warm', label: 'Both warm'),
+            QuestionnaireOption(id: 'frost', label: 'Heavy frost buildup'),
+            QuestionnaireOption(id: 'water_leak', label: 'Leaking water'),
+          ],
+        ),
+        QuestionnaireQuestion(
+          id: 'fridge_sound',
+          eyebrow: 'ADAPTIVE CHECK',
+          prompt: 'What sound do you hear from the back of the fridge?',
+          helper: 'Listen without moving or unplugging unless unsafe.',
+          options: [
+            QuestionnaireOption(id: 'hum', label: 'Normal steady hum'),
+            QuestionnaireOption(id: 'clicking', label: 'Repeated clicking'),
+            QuestionnaireOption(id: 'silent', label: 'Completely silent'),
+          ],
+        ),
+      ];
+    }
+    if (categoryId == 'washing_machines') {
+      return const [
+        QuestionnaireQuestion(
+          id: 'wm_stage',
+          eyebrow: 'ADAPTIVE CHECK',
+          prompt: 'At which stage does the washing machine stop or fail?',
+          helper: 'Select the closest stage.',
+          options: [
+            QuestionnaireOption(id: 'no_fill', label: "Won't fill with water"),
+            QuestionnaireOption(id: 'no_drain', label: "Won't drain"),
+            QuestionnaireOption(id: 'no_spin', label: "Won't spin / shakes"),
+            QuestionnaireOption(id: 'door_locked', label: 'Door stays locked'),
+          ],
+        ),
+      ];
+    }
+    if (categoryId == 'televisions') {
+      return const [
+        QuestionnaireQuestion(
+          id: 'tv_symptom',
+          eyebrow: 'ADAPTIVE CHECK',
+          prompt: 'What do you see and hear on the TV?',
+          helper: 'Select the closest observation.',
+          options: [
+            QuestionnaireOption(id: 'sound_no_pic', label: 'Sound works, screen black'),
+            QuestionnaireOption(id: 'lines', label: 'Lines or spots on screen'),
+            QuestionnaireOption(id: 'no_signal', label: 'HDMI / No Signal'),
+            QuestionnaireOption(id: 'no_power', label: 'No standby light'),
+          ],
+        ),
+      ];
+    }
+    if (categoryId == 'laptops') {
+      return const [
+        QuestionnaireQuestion(
+          id: 'lap_symptom',
+          eyebrow: 'ADAPTIVE CHECK',
+          prompt: 'What best describes the computer issue?',
+          helper: 'Select the closest observation.',
+          options: [
+            QuestionnaireOption(id: 'no_power', label: 'No power / battery drain'),
+            QuestionnaireOption(id: 'hot_fan', label: 'Loud fan or overheating'),
+            QuestionnaireOption(id: 'black_screen', label: 'Fans spin, black screen'),
+            QuestionnaireOption(id: 'slow_boot', label: 'Boot error or freezing'),
+          ],
+        ),
+      ];
+    }
+    return followUpQuestions;
+  }
 }

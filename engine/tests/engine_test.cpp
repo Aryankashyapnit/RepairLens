@@ -100,10 +100,20 @@ int main() {
     // 10. Multi-category knowledge base loaded (32 smartphones + 150 new category records = 182)
     assert(engine.recordCount() == 182);
 
-    // 11. Category-specific filtering (AC, Laptop, Refrigerator, Washing Machine, TV)
+    // 11. Strict review-status gate blocks ai_draft_pending_review by default
+    repairlens::SymptomInput ac_gated;
+    ac_gated.device_category = "air_conditioners";
+    ac_gated.free_text = "split ac not cooling blowing warm air";
+    const auto ac_gated_res = engine.evaluate(ac_gated);
+    assert(ac_gated_res.status == "ok");
+    assert(ac_gated_res.findings.empty());
+    assert(ac_gated_res.message.find("pending technician review") != std::string::npos);
+
+    // 12. Category-specific evaluation when include_unreviewed=true (AC & Washing Machine)
     repairlens::SymptomInput ac_in;
     ac_in.device_category = "air_conditioners";
     ac_in.free_text = "split ac not cooling blowing warm air";
+    ac_in.include_unreviewed = true;
     const auto ac_res = engine.evaluate(ac_in);
     assert(ac_res.status == "ok");
     assert(!ac_res.findings.empty());
@@ -112,6 +122,7 @@ int main() {
     repairlens::SymptomInput wm_in;
     wm_in.device_category = "washing_machines";
     wm_in.free_text = "washer won't drain standing water";
+    wm_in.include_unreviewed = true;
     const auto wm_res = engine.evaluate(wm_in);
     assert(wm_res.status == "ok");
     assert(!wm_res.findings.empty());
