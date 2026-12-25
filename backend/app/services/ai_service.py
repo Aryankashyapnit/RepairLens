@@ -81,7 +81,7 @@ class GeminiAIAdapter(AIAdapter):
         *,
         api_key: str,
         model: str,
-        timeout_seconds: float = 15.0,
+        timeout_seconds: float = 25.0,
         max_retries: int = 1,
         max_calls_per_process: int = 500,
         circuit_failure_threshold: int = 3,
@@ -203,6 +203,7 @@ class GeminiAIAdapter(AIAdapter):
                 "responseMimeType": "application/json",
                 "temperature": 0.2,
                 "maxOutputTokens": 300,
+                "thinkingConfig": {"thinkingBudget": 0},
             },
         }
         headers = {"x-goog-api-key": self._api_key, "Content-Type": "application/json"}
@@ -354,6 +355,7 @@ class AIService:
                 "responseMimeType": "application/json",
                 "temperature": 0.1,
                 "maxOutputTokens": 512,
+                "thinkingConfig": {"thinkingBudget": 0},
             },
         }
         headers = {"x-goog-api-key": self._api_key, "Content-Type": "application/json"}
