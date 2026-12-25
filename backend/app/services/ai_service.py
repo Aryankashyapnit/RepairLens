@@ -101,7 +101,7 @@ class GeminiAIAdapter(AIAdapter):
         self._fallback_models = [
             m
             for m in dict.fromkeys(
-                [self._model, "gemini-3.5-flash-lite", "gemini-flash-latest"]
+                [self._model, "gemini-3.1-flash-lite", "gemini-flash-latest", "gemini-2.5-flash-lite"]
             )
             if m
         ]
@@ -373,6 +373,16 @@ class AIService:
                         self._model = fb_model
                         res = fb_res
                         break
+                    if fb_res.status_code in (429, 502, 503, 504):
+                        res = fb_res
+                        continue
+            if res.status_code in (429, 502, 503, 504):
+                time.sleep(0.5)
+                retry_url = (
+                    f"https://generativelanguage.googleapis.com/v1beta/models/"
+                    f"{self._model}:generateContent"
+                )
+                res = http_client.post(retry_url, headers=headers, json=body)
             if res.status_code != 200:
                 detail = ""
                 try:
