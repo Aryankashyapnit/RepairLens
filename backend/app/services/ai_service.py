@@ -13,6 +13,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import logging
 import time
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
@@ -20,6 +21,8 @@ from threading import Lock
 from typing import Any
 
 import httpx
+
+logger = logging.getLogger("repairlens.ai")
 
 from app.schemas.engine import EngineDiagnosticFinding
 from app.services.safety_service import filter_approved_actions
@@ -207,6 +210,12 @@ class GeminiAIAdapter(AIAdapter):
                         continue
                     break
                 if res.status_code != 200:
+                    logger.warning(
+                        "Gemini explain failed status=%s model=%s body=%s",
+                        res.status_code,
+                        self._model,
+                        res.text[:200],
+                    )
                     self._record_failure()
                     break
                 data = res.json()
@@ -341,12 +350,18 @@ class AIService:
         try:
             res = http_client.post(url, headers=headers, json=body)
             if res.status_code != 200:
+                logger.warning(
+                    "Gemini vision failed status=%s model=%s body=%s",
+                    res.status_code,
+                    self._model,
+                    res.text[:200],
+                )
                 if isinstance(self._adapter, GeminiAIAdapter):
                     self._adapter._record_failure()
                 return {
                     "is_available": False,
                     "observations": [],
-                    "message": f"Vision provider returned HTTP {res.status_code}.",
+                    "message": f"Vision provider returned HTTP {res.status_code} for model '{self._model}'.",
                 }
             data = res.json()
             text = (

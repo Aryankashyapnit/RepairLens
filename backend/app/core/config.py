@@ -47,7 +47,9 @@ class Settings(BaseSettings):
     )
     @classmethod
     def _strip_secret_whitespace(cls, value: object) -> object:
-        return value.strip() if isinstance(value, str) else value
+        if isinstance(value, str):
+            return value.strip().strip('"').strip("'").strip()
+        return value
 
     @property
     def cors_origin_list(self) -> list[str]:
