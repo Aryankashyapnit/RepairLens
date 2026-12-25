@@ -9,6 +9,14 @@ class SecureStorageService {
 
   static const _keySessionId = 'repairlens_session_id';
   static const _keySessionToken = 'repairlens_session_token';
+  static const _keyBetaInviteCode = 'repairlens_beta_invite_code';
+
+  Future<void> saveBetaInviteCode(String code) =>
+      _storage.write(key: _keyBetaInviteCode, value: code.trim());
+
+  Future<String?> readBetaInviteCode() => _storage.read(key: _keyBetaInviteCode);
+
+  Future<void> clearBetaInviteCode() => _storage.delete(key: _keyBetaInviteCode);
 
   Future<void> saveSession({
     required String sessionId,

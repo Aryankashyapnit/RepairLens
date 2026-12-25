@@ -129,11 +129,20 @@ class RepairLensApiClient {
         statusCode: statusCode,
       );
     }
+    if (statusCode == 502 || statusCode == 503) {
+      return ApiException(
+        message:
+            'Cloud diagnostic server is waking up from sleep. Please wait a few seconds and retry.',
+        code: 'service_waking',
+        statusCode: statusCode,
+      );
+    }
     if (e.type == DioExceptionType.connectionTimeout ||
         e.type == DioExceptionType.receiveTimeout ||
         e.type == DioExceptionType.sendTimeout) {
       return const ApiException(
-        message: 'Backend request timed out. Check your connection and retry.',
+        message:
+            'Backend request timed out (cloud server may be waking up from sleep). Please retry in a moment.',
         code: 'timeout',
       );
     }
@@ -143,9 +152,27 @@ class RepairLensApiClient {
     );
   }
 
+  Future<T> _withColdStartRetry<T>(Future<T> Function() fn) async {
+    try {
+      return await fn();
+    } on DioException catch (e) {
+      final code = e.response?.statusCode;
+      final isColdStart =
+          code == 502 ||
+          code == 503 ||
+          e.type == DioExceptionType.connectionTimeout ||
+          e.type == DioExceptionType.receiveTimeout;
+      if (!isColdStart) rethrow;
+      await Future<void>.delayed(const Duration(seconds: 2));
+      return await fn();
+    }
+  }
+
   Future<BackendHealth> checkHealth() async {
     try {
-      final res = await _dio.get<Map<String, dynamic>>('/api/v1/health');
+      final res = await _withColdStartRetry(
+        () => _dio.get<Map<String, dynamic>>('/api/v1/health'),
+      );
       return BackendHealth.fromJson(res.data ?? const {});
     } on DioException catch (e) {
       throw _mapError(e);
@@ -154,8 +181,17 @@ class RepairLensApiClient {
 
   Future<BackendSessionCreated> createSession({
     required DiagnosticInputMode inputMode,
+    String deviceCategory = 'auto',
     String? initialPrompt,
+    String? userInviteCode,
   }) async {
+    if (!AppConfig.isCloudConfigured) {
+      throw const ApiException(
+        message:
+            'Release build requires --dart-define=REPAIRLENS_API_BASE_URL=https://...',
+        code: 'cloud_url_required',
+      );
+    }
     try {
       final res = await _dio.post<Map<String, dynamic>>(
         '/api/v1/sessions',
@@ -163,9 +199,13 @@ class RepairLensApiClient {
           'input_mode': inputMode == DiagnosticInputMode.cameraAndText
               ? 'camera_and_text'
               : 'text_only',
+          'device_category': deviceCategory,
           if (initialPrompt != null && initialPrompt.trim().isNotEmpty)
             'initial_prompt': initialPrompt.trim(),
         },
+        options: (userInviteCode != null && userInviteCode.trim().isNotEmpty)
+            ? Options(headers: {'X-Beta-Invite': userInviteCode.trim()})
+            : null,
       );
       final data = res.data!;
       return BackendSessionCreated(
@@ -187,6 +227,10 @@ class RepairLensApiClient {
     bool idleOverheating = false,
     bool liquidExposure = false,
     bool exposedGlass = false,
+    bool electricalShock = false,
+    bool exposedWiring = false,
+    bool gasOrRefrigerant = false,
+    bool movingParts = false,
     String additionalNotes = '',
   }) async {
     try {
@@ -198,6 +242,10 @@ class RepairLensApiClient {
           'idle_overheating': idleOverheating,
           'liquid_exposure': liquidExposure,
           'exposed_glass': exposedGlass,
+          'electrical_shock': electricalShock,
+          'exposed_wiring': exposedWiring,
+          'gas_or_refrigerant': gasOrRefrigerant,
+          'moving_parts': movingParts,
           'additional_notes': additionalNotes,
         },
         options: _authOptions(sessionToken),
@@ -222,6 +270,7 @@ class RepairLensApiClient {
   Future<void> identifyDevice({
     required String sessionId,
     required String sessionToken,
+    String deviceCategory = 'auto',
     required String brand,
     required String model,
     bool isManualEntry = false,
@@ -231,6 +280,7 @@ class RepairLensApiClient {
       await _dio.post<Map<String, dynamic>>(
         '/api/v1/sessions/$sessionId/device',
         data: {
+          'device_category': deviceCategory,
           'brand': brand,
           'model': model,
           'is_manual_entry': isManualEntry,
@@ -265,10 +315,12 @@ class RepairLensApiClient {
     required String sessionToken,
     required String filePath,
     required bool consentConfirmed,
+    String scanMode = 'device',
   }) async {
     try {
       final formData = FormData.fromMap({
         'consent_confirmed': consentConfirmed.toString(),
+        'scan_mode': scanMode,
         'file': await MultipartFile.fromFile(filePath),
       });
       final res = await _dio.post<Map<String, dynamic>>(
@@ -360,6 +412,7 @@ class RepairLensApiClient {
             )
             .toList(),
         serviceNotice: data['service_notice'] as String?,
+        userNotes: (data['ai_summary'] as String?) ?? '',
       );
     } on DioException catch (e) {
       throw _mapError(e);

@@ -15,6 +15,8 @@ from app.schemas.diagnostics import (
     DeviceIdentificationRequest,
     DeviceIdentificationResponse,
     DiagnosticReportResponse,
+    ErrorCodeRequest,
+    ErrorCodeResponse,
     FeedbackRequest,
     FeedbackResponse,
     MediaUploadResponse,
@@ -26,8 +28,11 @@ from app.schemas.diagnostics import (
     SymptomSubmissionResponse,
 )
 from app.schemas.engine import EngineSymptomInput
+from app.services.ai_service import AIExplanationRequest, AIService
 from app.services.engine_bridge import DiagnosticEngineBridge
+from app.services.error_code_service import resolve_error_code
 from app.services.media_service import validate_image_upload
+from app.services.source_registry import lookup_sources
 from app.services.safety_service import (
     APPROVED_SAFE_GUIDANCE,
     EMERGENCY_STEPS,
@@ -70,19 +75,19 @@ class DiagnosticService:
         self,
         repository: SessionRepository,
         engine_bridge: DiagnosticEngineBridge,
+        ai_service: AIService | None = None,
     ) -> None:
         self._repo = repository
         self._engine = engine_bridge
+        self._ai = ai_service or AIService()
 
     def create_session(self, req: SessionCreateRequest) -> SessionCreateResponse:
         token = generate_session_token()
-        record = self._repo.create(
-            token_hash=hash_token(token),
-            input_mode=req.input_mode,
-            ttl_hours=settings.session_ttl_hours,
-        )
+        initial_turns: list[dict[str, object]] = []
+        initial_hazards: list[str] = []
+        initial_status = SessionStatus.CREATED
         if req.initial_prompt:
-            record.turns.append(
+            initial_turns.append(
                 {
                     "turn_index": 0,
                     "role": "user",
@@ -91,7 +96,19 @@ class DiagnosticService:
             )
             hazards = scan_text_for_hazards(req.initial_prompt)
             if hazards:
-                self._halt_for_safety(record, hazards)
+                initial_hazards = list(dict.fromkeys(hazards))
+                initial_status = SessionStatus.CRITICAL_STOP
+
+        record = self._repo.create(
+            token_hash=hash_token(token),
+            input_mode=req.input_mode,
+            ttl_hours=settings.session_ttl_hours,
+            status=initial_status,
+            triggered_hazards=initial_hazards,
+            turns=initial_turns,
+        )
+        if req.device_category and req.device_category != "auto":
+            record.device_category = req.device_category.strip().lower()
             self._repo.save(record)
 
         return SessionCreateResponse(
@@ -149,6 +166,8 @@ class DiagnosticService:
         self, record: SessionRecord, req: DeviceIdentificationRequest
     ) -> DeviceIdentificationResponse:
         self._ensure_not_stopped_and_safe(record)
+        if req.device_category and req.device_category != "auto":
+            record.device_category = req.device_category.strip().lower()
         if req.is_unknown_device:
             record.device_brand = "Unknown"
             record.device_model = "Unspecified device"
@@ -208,6 +227,7 @@ class DiagnosticService:
         data: bytes,
         declared_content_type: str | None,
         consent_confirmed: bool,
+        scan_mode: str = "device",
     ) -> MediaUploadResponse:
         self._ensure_not_stopped_and_safe(record)
         validated = validate_image_upload(
@@ -225,7 +245,103 @@ class DiagnosticService:
                 "consent_confirmed": True,
             }
         )
-        record.observations.append("Photo attached with user consent (not analyzed yet)")
+
+        if not self._ai.is_configured():
+            record.observations.append("Photo attached with user consent (not analyzed yet)")
+            self._repo.save(record)
+            return MediaUploadResponse(
+                media_id=media_id,
+                session_id=record.session_id,
+                content_type=validated.content_type,
+                size_bytes=validated.size_bytes,
+                consent_confirmed=True,
+                analysis_status="not_connected",
+                observations=[],
+                message=(
+                    "Image validated and recorded. Live AI vision analysis is not connected yet."
+                ),
+            )
+
+        if scan_mode != "device":
+            vision = self._ai.extract_visual_cues(
+                image_bytes=data,
+                mime_type=validated.content_type,
+                sha256_checksum=validated.sha256_checksum,
+                scan_mode=scan_mode,
+            )
+        else:
+            vision = self._ai.extract_visual_cues(
+                image_bytes=data,
+                mime_type=validated.content_type,
+                sha256_checksum=validated.sha256_checksum,
+            )
+        obs = [str(o).strip() for o in vision.get("observations", []) if str(o).strip()]
+        for item in obs:
+            if item not in record.observations:
+                record.observations.append(item)
+
+        if vision.get("safety_concern"):
+            self._halt_for_safety(record, ["visual_hazard_detected"])
+            self._repo.save(record)
+            return MediaUploadResponse(
+                media_id=media_id,
+                session_id=record.session_id,
+                content_type=validated.content_type,
+                size_bytes=validated.size_bytes,
+                consent_confirmed=True,
+                analysis_status="safety_flagged",
+                observations=obs,
+                message=str(
+                    vision.get("message")
+                    or "Potential physical safety hazard observed in uploaded image. Diagnostics stopped."
+                ),
+            )
+
+        if vision.get("is_available"):
+            detected_cat = str(vision.get("device_category") or "").strip().lower()
+            if (
+                detected_cat
+                and detected_cat != "unknown"
+                and record.device_category in ("", "auto")
+            ):
+                record.device_category = detected_cat
+            visible_codes = [str(c) for c in (vision.get("visible_error_codes") or []) if str(c).strip()]
+            error_lookup = None
+            if visible_codes:
+                error_lookup = resolve_error_code(
+                    code=visible_codes[0],
+                    brand=str(vision.get("manufacturer") or record.device_brand),
+                    device_category=record.device_category,
+                )
+            if not obs:
+                obs_fallback = "Photo attached with user consent; no obvious external damage observed."
+                record.observations.append(obs_fallback)
+            self._repo.save(record)
+            return MediaUploadResponse(
+                media_id=media_id,
+                session_id=record.session_id,
+                content_type=validated.content_type,
+                size_bytes=validated.size_bytes,
+                consent_confirmed=True,
+                scan_mode=scan_mode if scan_mode in ("device", "nameplate", "error_code") else "device",
+                analysis_status="analyzed",
+                device_category=vision.get("device_category"),
+                possible_device_type=vision.get("possible_device_type"),
+                visible_brand_or_model=vision.get("visible_brand_or_model"),
+                manufacturer=vision.get("manufacturer") or None,
+                model_number=vision.get("model_number") or None,
+                specifications=list(vision.get("specifications") or []),
+                visible_error_codes=visible_codes,
+                needs_confirmation=bool(vision.get("needs_confirmation", False))
+                or str(vision.get("image_quality", "")) in ("blurry", "dark", "partial"),
+                error_code_lookup=error_lookup,
+                image_quality=vision.get("image_quality"),
+                observations=obs,
+                missing_information=list(vision.get("missing_information") or []),
+                message="Image validated and analyzed for external visual cues.",
+            )
+
+        record.observations.append("Photo attached with user consent (AI vision unavailable)")
         self._repo.save(record)
         return MediaUploadResponse(
             media_id=media_id,
@@ -233,8 +349,11 @@ class DiagnosticService:
             content_type=validated.content_type,
             size_bytes=validated.size_bytes,
             consent_confirmed=True,
-            message=(
-                "Image validated and recorded. Live AI vision analysis is not connected yet."
+            analysis_status="not_connected",
+            observations=[],
+            message=str(
+                vision.get("message")
+                or "Image validated and recorded. AI vision analysis was temporarily unavailable."
             ),
         )
 
@@ -273,9 +392,10 @@ class DiagnosticService:
         if req.question_id and req.selected_option_id:
             record.questionnaire_answers[req.question_id] = req.selected_option_id
 
-        answered = len(record.questionnaire_answers)
-        if answered < len(FOLLOW_UP_QUESTIONS):
-            next_q = FOLLOW_UP_QUESTIONS[answered]
+        asked_ids = set(record.questionnaire_answers.keys())
+        remaining = [q for q in FOLLOW_UP_QUESTIONS if str(q["id"]) not in asked_ids]
+        if remaining:
+            next_q = remaining[0]
             reply = str(next_q["prompt"])
             ready = False
         else:
@@ -316,6 +436,7 @@ class DiagnosticService:
 
         self._ensure_not_stopped_and_safe(record)
         engine_input = EngineSymptomInput(
+            device_category=record.device_category or "auto",
             device_model=(
                 "unknown"
                 if record.is_unknown_device
@@ -323,12 +444,15 @@ class DiagnosticService:
             ),
             symptoms=list(record.symptom_ids),
             questionnaire_answers=dict(record.questionnaire_answers),
+            include_unreviewed=False,
         )
         engine_result = self._engine.evaluate(engine_input)
 
-        # Filter any engine-provided recommended checks through approved-action rules
+        # Strict review-status gate + approved-action filter: never expose unreviewed drafts
         filtered_findings = []
         for finding in engine_result.findings:
+            if finding.review_status == "ai_draft_pending_review":
+                continue
             filtered_findings.append(
                 finding.model_copy(
                     update={
@@ -344,8 +468,55 @@ class DiagnosticService:
             if engine_result.status == "ok"
             else SessionStatus.SERVICE_UNAVAILABLE
         )
-        record.status = status_value
-        self._repo.save(record)
+        if record.status != status_value:
+            record.status = status_value
+            self._repo.save(record)
+
+        # Build concise, relevant, deduplicated guidance (capped at 5 steps).
+        guidance: list[str] = []
+        for finding in filtered_findings:
+            for check in finding.recommended_checks:
+                if check not in guidance:
+                    guidance.append(check)
+                if len(guidance) >= 3:
+                    break
+            if len(guidance) >= 3:
+                break
+
+        ai_summary: str | None = None
+        ai_missing: list[str] = []
+        from app.services.category_registry import get_category
+
+        cat_meta = get_category(record.device_category)
+        if cat_meta is not None and cat_meta.support_status == "unsupported" and not filtered_findings:
+            service_notice = (
+                f"{cat_meta.display_name} is currently unsupported for automated fault diagnosis. "
+                "Mandatory safety triage and qualified technician referral are provided."
+            )
+        else:
+            service_notice = engine_result.message
+        if engine_result.status == "ok" and filtered_findings and self._ai.is_configured():
+            ai_res = self._ai.explain_findings(
+                AIExplanationRequest(
+                    device_model=engine_input.device_model,
+                    user_observations=list(record.observations),
+                    findings=filtered_findings,
+                )
+            )
+            if ai_res.is_available:
+                ai_summary = ai_res.plain_language_summary or None
+                ai_missing = ai_res.missing_information
+                for step in ai_res.safe_next_steps:
+                    if step not in guidance and len(guidance) < 5:
+                        guidance.append(step)
+            elif not service_notice and ai_res.message:
+                service_notice = ai_res.message
+
+        for fallback_step in filter_approved_actions(APPROVED_SAFE_GUIDANCE):
+            if len(guidance) >= 5:
+                break
+            if fallback_step not in guidance:
+                guidance.append(fallback_step)
 
         return DiagnosticReportResponse(
             report_id=str(uuid4()),
@@ -358,10 +529,45 @@ class DiagnosticService:
             safety_check_passed=record.safety_check_passed,
             confirmed_observations=list(record.observations),
             possible_causes=filtered_findings,
-            approved_guidance=filter_approved_actions(APPROVED_SAFE_GUIDANCE),
+            approved_guidance=guidance[:5],
             professional_referral=PROFESSIONAL_REFERRAL_MESSAGE,
             engine_status=engine_result.status,
-            service_notice=engine_result.message,
+            service_notice=service_notice,
+            ai_summary=ai_summary,
+            ai_missing_information=ai_missing,
+            verified_sources=lookup_sources(
+                brand=record.device_brand,
+                device_category=record.device_category,
+            ),
+        )
+
+    def lookup_error_code(
+        self, record: SessionRecord, req: ErrorCodeRequest
+    ) -> ErrorCodeResponse:
+        self._ensure_not_stopped_and_safe(record)
+        resolved = resolve_error_code(
+            code=req.code,
+            brand=req.brand or record.device_brand,
+            device_category=req.device_category or record.device_category,
+        )
+        record.observations.append(f"Reported error code: {resolved.get('code')}")
+        self._repo.save(record)
+        return ErrorCodeResponse(
+            session_id=record.session_id,
+            status="verified" if resolved.get("status") == "verified" else "unknown",
+            code=str(resolved.get("code") or ""),
+            meaning=resolved.get("meaning") if isinstance(resolved.get("meaning"), str) else None,
+            safe_next_step=(
+                resolved.get("safe_next_step")
+                if isinstance(resolved.get("safe_next_step"), str)
+                else None
+            ),
+            source_url=(
+                resolved.get("source_url")
+                if isinstance(resolved.get("source_url"), str)
+                else None
+            ),
+            message=resolved.get("message") if isinstance(resolved.get("message"), str) else None,
         )
 
     def submit_feedback(

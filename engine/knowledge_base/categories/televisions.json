@@ -1,0 +1,827 @@
+{
+  "schema_version": "1.0.0",
+  "device_category": "televisions",
+  "records": [
+    {
+      "fault_id": "TV-001",
+      "device_category": "televisions",
+      "category": "Power & Standby",
+      "symptoms": "TV will not turn on; standby LED is completely off",
+      "symptom_keywords": [
+        "tv dead",
+        "no standby light",
+        "won't turn on"
+      ],
+      "contradictory_signals": [
+        "red light on"
+      ],
+      "possible_causes": "Unplugged power cord, tripped outlet/surge strip, or failed power supply board",
+      "diagnostic_questions": "Does the wall outlet power another device?",
+      "safe_troubleshooting_steps": "Plug TV directly into a known-working wall outlet; check cord seating at rear of TV; test TV physical power button",
+      "approved_action_ids": [
+        "ACT-TV-001"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-002",
+      "device_category": "televisions",
+      "category": "Power & Standby",
+      "symptoms": "TV standby LED blinks red (2-8 times) and screen stays black",
+      "symptom_keywords": [
+        "blinking red light",
+        "blink code",
+        "won't boot"
+      ],
+      "contradictory_signals": [
+        "solid picture"
+      ],
+      "possible_causes": "Internal protection trip (backlight short, T-Con, or main board fault)",
+      "diagnostic_questions": "How many times does the red LED blink in a repeating pattern?",
+      "safe_troubleshooting_steps": "Unplug TV for 60 seconds once; if blinking repeats, record the blink count and contact authorized TV service",
+      "approved_action_ids": [
+        "ACT-TV-002"
+      ],
+      "risk_tier": 2,
+      "risk_label": "Priority Warning",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-003",
+      "device_category": "televisions",
+      "category": "Display & Backlight",
+      "symptoms": "TV has sound but the screen is completely black",
+      "symptom_keywords": [
+        "sound no picture",
+        "black screen with audio"
+      ],
+      "contradictory_signals": [
+        "picture visible"
+      ],
+      "possible_causes": "Failed LED backlight strips or backlight inverter/driver board",
+      "diagnostic_questions": "If you shine a flashlight closely at the screen, can you faintly see menus?",
+      "safe_troubleshooting_steps": "Unplug for 60 seconds; shine a flashlight at screen to check for dim image; schedule backlight service (do not open TV)",
+      "approved_action_ids": [
+        "ACT-TV-003"
+      ],
+      "risk_tier": 2,
+      "risk_label": "Priority Warning",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-004",
+      "device_category": "televisions",
+      "category": "Display & Backlight",
+      "symptoms": "TV shows picture for 1 second then goes black (sound continues)",
+      "symptom_keywords": [
+        "flashes then black",
+        "picture disappears"
+      ],
+      "contradictory_signals": [
+        "stays lit"
+      ],
+      "possible_causes": "Open/failing LED in backlight string triggering protection shutdown",
+      "diagnostic_questions": "Does the logo flash briefly right at power-on?",
+      "safe_troubleshooting_steps": "Lower backlight brightness if briefly accessible; schedule LED backlight service",
+      "approved_action_ids": [
+        "ACT-TV-004"
+      ],
+      "risk_tier": 2,
+      "risk_label": "Priority Warning",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-005",
+      "device_category": "televisions",
+      "category": "Display & Backlight",
+      "symptoms": "Vertical or horizontal colored lines across TV screen",
+      "symptom_keywords": [
+        "vertical lines",
+        "horizontal lines",
+        "bars on screen"
+      ],
+      "contradictory_signals": [
+        "clean picture"
+      ],
+      "possible_causes": "Loose/damaged COF ribbon tab, T-Con board fault, or cracked LCD panel",
+      "diagnostic_questions": "Do the lines appear on the TV's own Settings menu as well as HDMI?",
+      "safe_troubleshooting_steps": "Check TV built-in Settings menu and run Picture Test; check HDMI cables if lines only appear on one input",
+      "approved_action_ids": [
+        "ACT-TV-005"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-006",
+      "device_category": "televisions",
+      "category": "Display & Backlight",
+      "symptoms": "Bright white circular spots (light bleed) on LED TV",
+      "symptom_keywords": [
+        "bright spots",
+        "white dots",
+        "light bleed"
+      ],
+      "contradictory_signals": [
+        "even backlight"
+      ],
+      "possible_causes": "Detached plastic diffuser lenses over LED backlight diodes",
+      "diagnostic_questions": "Are there evenly spaced bright white circles on bright scenes?",
+      "safe_troubleshooting_steps": "Normal cosmetic/aging LED diffuser issue; avoid pressing screen; technician can re-bond diffusers",
+      "approved_action_ids": [
+        "ACT-TV-006"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-007",
+      "device_category": "televisions",
+      "category": "Display & Backlight",
+      "symptoms": "Faint ghost image or burn-in retained on OLED TV",
+      "symptom_keywords": [
+        "burn in",
+        "ghost image",
+        "image retention"
+      ],
+      "contradictory_signals": [
+        "uniform screen"
+      ],
+      "possible_causes": "Static HUD/news ticker retained on OLED pixels",
+      "diagnostic_questions": "Is this an OLED TV showing a persistent static logo?",
+      "safe_troubleshooting_steps": "Run the TV's built-in Pixel Refresh / Panel Refresh utility once from Settings; enable logo dimming",
+      "approved_action_ids": [
+        "ACT-TV-007"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-008",
+      "device_category": "televisions",
+      "category": "Audio",
+      "symptoms": "TV has picture but no sound from internal speakers",
+      "symptom_keywords": [
+        "no sound",
+        "tv muted",
+        "no audio"
+      ],
+      "contradictory_signals": [
+        "sound works"
+      ],
+      "possible_causes": "TV muted, external Bluetooth/ARC speaker selected, or volume at zero",
+      "diagnostic_questions": "Is the TV set to External Audio / Optical / Bluetooth in Sound settings?",
+      "safe_troubleshooting_steps": "Check TV Sound Output setting (switch to TV Speakers); disconnect Bluetooth headphones; test another channel",
+      "approved_action_ids": [
+        "ACT-TV-008"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-009",
+      "device_category": "televisions",
+      "category": "Audio",
+      "symptoms": "TV speakers buzz or rattle during bass-heavy scenes",
+      "symptom_keywords": [
+        "speaker rattle",
+        "buzzing audio"
+      ],
+      "contradictory_signals": [
+        "clear sound"
+      ],
+      "possible_causes": "Loose rear plastic cover vibration or blown speaker cone",
+      "diagnostic_questions": "Does the buzz go away when you lower bass in Equalizer?",
+      "safe_troubleshooting_steps": "Lower bass/100Hz EQ slightly; verify wall-mount screws/cables are not vibrating against rear panel",
+      "approved_action_ids": [
+        "ACT-TV-009"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-010",
+      "device_category": "televisions",
+      "category": "Inputs & HDMI",
+      "symptoms": "HDMI port shows No Signal from set-top box or console",
+      "symptom_keywords": [
+        "no signal",
+        "hdmi not working"
+      ],
+      "contradictory_signals": [
+        "hdmi picture"
+      ],
+      "possible_causes": "Wrong HDMI input selected, loose/faulty cable, or HDCP handshake glitch",
+      "diagnostic_questions": "Is the external box powered on and set to a supported resolution?",
+      "safe_troubleshooting_steps": "Verify matching HDMI input number; power-cycle both TV and source for 60s; test another High-Speed HDMI cable",
+      "approved_action_ids": [
+        "ACT-TV-010"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-011",
+      "device_category": "televisions",
+      "category": "Inputs & HDMI",
+      "symptoms": "HDMI-ARC / eARC soundbar not playing TV audio",
+      "symptom_keywords": [
+        "arc not working",
+        "soundbar no sound"
+      ],
+      "contradictory_signals": [
+        "soundbar works"
+      ],
+      "possible_causes": "CEC/Anynet+ disabled or cable plugged into non-ARC HDMI port",
+      "diagnostic_questions": "Is the HDMI cable plugged into the port specifically labeled ARC/eARC?",
+      "safe_troubleshooting_steps": "Move cable to the HDMI ARC/eARC port; enable HDMI-CEC in TV settings; set audio format to PCM/Auto",
+      "approved_action_ids": [
+        "ACT-TV-011"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-012",
+      "device_category": "televisions",
+      "category": "Smart TV & OS",
+      "symptoms": "Smart TV apps freeze, crash, or run sluggishly",
+      "symptom_keywords": [
+        "smart tv slow",
+        "apps crashing",
+        "freezing tv"
+      ],
+      "contradictory_signals": [
+        "smooth apps"
+      ],
+      "possible_causes": "Full internal app cache, outdated TV firmware, or memory leak",
+      "diagnostic_questions": "Does unplugging the TV for 60 seconds temporarily speed it up?",
+      "safe_troubleshooting_steps": "Perform full cold reboot (unplug 60s); clear cache on heavy streaming apps; uninstall unused apps",
+      "approved_action_ids": [
+        "ACT-TV-012"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-013",
+      "device_category": "televisions",
+      "category": "Smart TV & OS",
+      "symptoms": "TV keeps disconnecting from Wi-Fi",
+      "symptom_keywords": [
+        "tv wifi drop",
+        "no internet tv"
+      ],
+      "contradictory_signals": [
+        "connected"
+      ],
+      "possible_causes": "Weak 5 GHz signal behind wall-mounted TV or router DHCP lease issue",
+      "diagnostic_questions": "Is the TV mounted far from the Wi-Fi router?",
+      "safe_troubleshooting_steps": "Test 2.4 GHz Wi-Fi or wired Ethernet; check TV date/time accuracy; restart router",
+      "approved_action_ids": [
+        "ACT-TV-013"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-014",
+      "device_category": "televisions",
+      "category": "Remote & Controls",
+      "symptoms": "TV remote control not responding",
+      "symptom_keywords": [
+        "remote dead",
+        "tv remote not working"
+      ],
+      "contradictory_signals": [
+        "tv responds"
+      ],
+      "possible_causes": "Dead batteries, Bluetooth remote unpaired, or blocked IR sensor",
+      "diagnostic_questions": "Does the physical power button on the bottom/back of the TV work?",
+      "safe_troubleshooting_steps": "Replace batteries; re-pair Bluetooth remote per manual; check for soundbar blocking bottom IR sensor",
+      "approved_action_ids": [
+        "ACT-TV-014"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-015",
+      "device_category": "televisions",
+      "category": "Power & Standby",
+      "symptoms": "TV turns off by itself randomly after 1-2 hours",
+      "symptom_keywords": [
+        "turns off itself",
+        "random shutoff"
+      ],
+      "contradictory_signals": [
+        "stays on"
+      ],
+      "possible_causes": "Sleep timer / Eco idle timer enabled, or overheating main board",
+      "diagnostic_questions": "Is a Sleep Timer or Auto Power Off setting enabled?",
+      "safe_troubleshooting_steps": "Disable Eco/Auto-Standby timers; ensure rear ventilation slots are unobstructed",
+      "approved_action_ids": [
+        "ACT-TV-015"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-016",
+      "device_category": "televisions",
+      "category": "Electrical & Safety",
+      "symptoms": "Burning smell, crackling arc, or smoke from back of TV",
+      "symptom_keywords": [
+        "burning smell",
+        "smoke",
+        "crackling tv"
+      ],
+      "contradictory_signals": [
+        "no odor"
+      ],
+      "possible_causes": "High-voltage power board arcing or shorted capacitor",
+      "diagnostic_questions": "Do you smell burning electronics or see smoke?",
+      "safe_troubleshooting_steps": "Unplug TV from wall immediately if safe; never remove TV back cover (high-voltage capacitors); call service",
+      "approved_action_ids": [
+        "ACT-TV-016"
+      ],
+      "risk_tier": 3,
+      "risk_label": "Critical Safety Stop",
+      "mandatory_safety_stop": true,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-017",
+      "device_category": "televisions",
+      "category": "Physical Damage",
+      "symptoms": "Cracked TV glass or spiderweb pattern on screen",
+      "symptom_keywords": [
+        "cracked tv",
+        "broken screen",
+        "spiderweb"
+      ],
+      "contradictory_signals": [
+        "intact glass"
+      ],
+      "possible_causes": "Physical impact fracture of LCD/OLED glass substrate",
+      "diagnostic_questions": "Was the screen bumped or hit recently?",
+      "safe_troubleshooting_steps": "Do not press cracked glass; keep children away; panel replacement is typically required by service center",
+      "approved_action_ids": [
+        "ACT-TV-017"
+      ],
+      "risk_tier": 2,
+      "risk_label": "Priority Warning",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-018",
+      "device_category": "televisions",
+      "category": "Connectivity",
+      "symptoms": "Bluetooth headphones have audio lip-sync delay on TV",
+      "symptom_keywords": [
+        "audio delay",
+        "lip sync",
+        "bluetooth lag"
+      ],
+      "contradictory_signals": [
+        "in sync"
+      ],
+      "possible_causes": "Standard Bluetooth codec latency or TV AV-sync misconfiguration",
+      "diagnostic_questions": "Does the delay occur only on Bluetooth headphones?",
+      "safe_troubleshooting_steps": "Adjust TV Audio Delay / A/V Sync slider; use wired/eARC if low-latency mode is unavailable",
+      "approved_action_ids": [
+        "ACT-TV-018"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-019",
+      "device_category": "televisions",
+      "category": "Display & Backlight",
+      "symptoms": "TV picture looks too dark or colors look washed out",
+      "symptom_keywords": [
+        "picture dark",
+        "washed out"
+      ],
+      "contradictory_signals": [
+        "vivid picture"
+      ],
+      "possible_causes": "Eco/Power Saving ambient sensor dimming backlight or wrong Picture Mode",
+      "diagnostic_questions": "Is Eco Mode / Ambient Light Sensor enabled in Picture settings?",
+      "safe_troubleshooting_steps": "Switch Picture Mode to Standard/Cinema and disable Energy Saving auto-dimming",
+      "approved_action_ids": [
+        "ACT-TV-019"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-020",
+      "device_category": "televisions",
+      "category": "Inputs & HDMI",
+      "symptoms": "Screen flickers or drops out briefly during 4K 120Hz gaming",
+      "symptom_keywords": [
+        "4k flicker",
+        "gaming dropout"
+      ],
+      "contradictory_signals": [
+        "stable 4k"
+      ],
+      "possible_causes": "Insufficient HDMI cable bandwidth (needs Ultra High Speed 48Gbps cable)",
+      "diagnostic_questions": "Does it happen only in 4K HDR or 120Hz mode?",
+      "safe_troubleshooting_steps": "Replace cable with certified Ultra High Speed HDMI 2.1 cable (<= 2m)",
+      "approved_action_ids": [
+        "ACT-TV-020"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-021",
+      "device_category": "televisions",
+      "category": "Smart TV & OS",
+      "symptoms": "TV stuck in Store / Retail Demo mode with popups",
+      "symptom_keywords": [
+        "demo mode",
+        "retail popup"
+      ],
+      "contradictory_signals": [
+        "home mode"
+      ],
+      "possible_causes": "TV configured as Store Mode instead of Home Mode during setup",
+      "diagnostic_questions": "Do promotional feature banners keep appearing on screen?",
+      "safe_troubleshooting_steps": "Go to System/General Settings and switch Usage Mode from Store/Demo to Home",
+      "approved_action_ids": [
+        "ACT-TV-021"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-022",
+      "device_category": "televisions",
+      "category": "Audio",
+      "symptoms": "Audio description voice narrating everything on screen",
+      "symptom_keywords": [
+        "narrator voice",
+        "talkback",
+        "screen reader"
+      ],
+      "contradictory_signals": [
+        "normal audio"
+      ],
+      "possible_causes": "Accessibility TalkBack / Audio Description accidentally enabled",
+      "diagnostic_questions": "Does the TV read menu items aloud?",
+      "safe_troubleshooting_steps": "Disable TalkBack / Voice Guide / Audio Description in Accessibility settings",
+      "approved_action_ids": [
+        "ACT-TV-022"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-023",
+      "device_category": "televisions",
+      "category": "Power & Standby",
+      "symptoms": "TV makes soft clicking sound while turned off",
+      "symptom_keywords": [
+        "clicking when off",
+        "clicks in standby"
+      ],
+      "contradictory_signals": [
+        "silent"
+      ],
+      "possible_causes": "Normal relay click during background OLED pixel refresh or firmware check",
+      "diagnostic_questions": "Does the click happen once ~10 minutes after turning the TV off?",
+      "safe_troubleshooting_steps": "Normal standby maintenance behavior on modern smart/OLED TVs",
+      "approved_action_ids": [
+        "ACT-TV-023"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-024",
+      "device_category": "televisions",
+      "category": "Inputs & HDMI",
+      "symptoms": "USB flash drive not recognized or media won't play",
+      "symptom_keywords": [
+        "usb not reading",
+        "unsupported format"
+      ],
+      "contradictory_signals": [
+        "plays media"
+      ],
+      "possible_causes": "Unsupported filesystem (exFAT/NTFS) or unsupported video codec",
+      "diagnostic_questions": "What format is the USB drive formatted in?",
+      "safe_troubleshooting_steps": "Try FAT32 format for small drives and standard MP4/H.264 files; check TV manual for supported formats",
+      "approved_action_ids": [
+        "ACT-TV-024"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-025",
+      "device_category": "televisions",
+      "category": "Electrical & Safety",
+      "symptoms": "Liquid splashed onto TV screen and ran into bottom bezel",
+      "symptom_keywords": [
+        "liquid on tv",
+        "water on screen"
+      ],
+      "contradictory_signals": [
+        "dry tv"
+      ],
+      "possible_causes": "Liquid wicking into bottom COF driver tabs (short-circuit risk)",
+      "diagnostic_questions": "Did liquid run down into the bottom seam of the screen?",
+      "safe_troubleshooting_steps": "Unplug TV immediately; do not power on for at least 48 hours; seek service inspection",
+      "approved_action_ids": [
+        "ACT-TV-025"
+      ],
+      "risk_tier": 3,
+      "risk_label": "Critical Safety Stop",
+      "mandatory_safety_stop": true,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-026",
+      "device_category": "televisions",
+      "category": "Smart TV & OS",
+      "symptoms": "TV stuck on brand logo boot loop",
+      "symptom_keywords": [
+        "boot loop",
+        "stuck on logo"
+      ],
+      "contradictory_signals": [
+        "boots to home"
+      ],
+      "possible_causes": "Corrupted Android/Tizen/webOS firmware or failing eMMC flash storage",
+      "diagnostic_questions": "Did this start after a power outage during a firmware update?",
+      "safe_troubleshooting_steps": "Unplug for 2 minutes and retry; check manufacturer support for USB firmware recovery or board service",
+      "approved_action_ids": [
+        "ACT-TV-026"
+      ],
+      "risk_tier": 2,
+      "risk_label": "Priority Warning",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-027",
+      "device_category": "televisions",
+      "category": "Connectivity",
+      "symptoms": "Screen mirroring / Chromecast / AirPlay cannot find TV",
+      "symptom_keywords": [
+        "cast not working",
+        "airplay missing"
+      ],
+      "contradictory_signals": [
+        "casts fine"
+      ],
+      "possible_causes": "Phone and TV on different Wi-Fi bands/guest network or AP isolation enabled",
+      "diagnostic_questions": "Are your phone and TV connected to the exact same Wi-Fi network?",
+      "safe_troubleshooting_steps": "Confirm both are on the same non-guest Wi-Fi; toggle TV Wi-Fi off/on",
+      "approved_action_ids": [
+        "ACT-TV-027"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-028",
+      "device_category": "televisions",
+      "category": "Display & Backlight",
+      "symptoms": "Soap-opera effect / unnatural motion blur in movies",
+      "symptom_keywords": [
+        "soap opera effect",
+        "motion blur"
+      ],
+      "contradictory_signals": [
+        "natural motion"
+      ],
+      "possible_causes": "Aggressive Motion Smoothing / TruMotion interpolation enabled",
+      "diagnostic_questions": "Do movies look unnaturally fast or jittery?",
+      "safe_troubleshooting_steps": "Set Motion Smoothing / Clarity to Off or Cinema/Custom low setting",
+      "approved_action_ids": [
+        "ACT-TV-028"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-029",
+      "device_category": "televisions",
+      "category": "Audio",
+      "symptoms": "Volume jumps up or down by itself",
+      "symptom_keywords": [
+        "volume jumps",
+        "auto volume"
+      ],
+      "contradictory_signals": [
+        "steady volume"
+      ],
+      "possible_causes": "Stuck remote volume button, CEC device command, or Auto Volume enabled",
+      "diagnostic_questions": "Does it stop if you take batteries out of the remote?",
+      "safe_troubleshooting_steps": "Remove remote batteries briefly to test for stuck button; disable Auto Volume Leveling",
+      "approved_action_ids": [
+        "ACT-TV-029"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "TV-030",
+      "device_category": "televisions",
+      "category": "Electrical & Safety",
+      "symptoms": "Wall-mounted TV bracket feels loose or tilting forward",
+      "symptom_keywords": [
+        "loose mount",
+        "tv tilting"
+      ],
+      "contradictory_signals": [
+        "secure mount"
+      ],
+      "possible_causes": "Undersized wall anchors or stripped VESA bolts (falling hazard)",
+      "diagnostic_questions": "Is the wall bracket pulling away from drywall/brick?",
+      "safe_troubleshooting_steps": "Support TV safely, disconnect power, and have a qualified installer re-anchor into studs/masonry",
+      "approved_action_ids": [
+        "ACT-TV-030"
+      ],
+      "risk_tier": 3,
+      "risk_label": "Critical Safety Stop",
+      "mandatory_safety_stop": true,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.sony.com/electronics/support/televisions-projectors",
+      "device_applicability": "LED, QLED, OLED, and Smart TVs",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    }
+  ]
+}

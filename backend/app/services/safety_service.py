@@ -3,21 +3,21 @@
 from app.schemas.diagnostics import SafetyAssessmentRequest
 
 EMERGENCY_STEPS: list[str] = [
-    "Unplug the phone from power and turn it off if safe to do so.",
-    "Place it on a non-flammable surface away from bedding, paper, or direct heat.",
-    "Do not puncture, compress, bend, or attempt DIY battery removal.",
-    "If you see smoke or fire, leave the area and contact local emergency services.",
+    "Unplug or disconnect the device from power if safe to do so.",
+    "Move away from heat, smoke, water, gas/refrigerant odor, or flammable materials.",
+    "Do not open enclosures, touch exposed wiring, puncture batteries, or bypass safety switches.",
+    "If you see smoke, fire, or smell gas, leave the area and contact emergency services.",
 ]
 
 PROFESSIONAL_REFERRAL_MESSAGE = (
-    "Avoid opening sealed smartphones or handling the lithium-ion battery. "
-    "Visit a certified repair technician or authorized service center for internal inspection."
+    "Avoid opening sealed enclosures, touching live electrical circuits, or handling refrigerants. "
+    "Consult a certified technician, licensed electrician, or authorized service center."
 )
 
 APPROVED_SAFE_GUIDANCE: list[str] = [
-    "Back up important data while the phone is responsive.",
-    "Test with a certified charging cable and adapter if experiencing power issues.",
-    "Stop charging immediately if the phone becomes hot, swollen, or emits an unusual odor.",
+    "Check external power cords, wall outlets, and washable filters only when unplugged.",
+    "Note any error codes or indicator blinks to share with a qualified technician.",
+    "Stop use immediately if the device becomes hot, sparks, leaks, or emits an unusual odor.",
 ]
 
 _HAZARD_KEYWORDS: dict[str, tuple[str, ...]] = {
@@ -52,6 +52,31 @@ _HAZARD_KEYWORDS: dict[str, tuple[str, ...]] = {
         "liquid spill",
         "submerged",
     ),
+    "Electrical shock or exposed live wiring": (
+        "electric shock",
+        "shocked me",
+        "tingling",
+        "exposed wire",
+        "exposed wiring",
+        "frayed cord",
+        "bare wire",
+        "trips breaker",
+        "melted plug",
+    ),
+    "Gas or refrigerant leak hazard": (
+        "gas leak",
+        "smell gas",
+        "rotten egg",
+        "refrigerant leak",
+        "hissing pipe",
+        "freon",
+    ),
+    "Moving component or pressurized hazard": (
+        "jammed blade",
+        "spins with lid open",
+        "microwave sparking",
+        "steam valve stuck",
+    ),
 }
 
 _DISALLOWED_ACTION_TERMS: tuple[str, ...] = (
@@ -63,6 +88,15 @@ _DISALLOWED_ACTION_TERMS: tuple[str, ...] = (
     "solder",
     "short circuit",
     "bypass fuse",
+    "discharge capacitor",
+    "touch capacitor",
+    "handle refrigerant",
+    "bypass interlock",
+    "bypass thermostat",
+    "live circuit",
+    "high voltage",
+    "open microwave",
+    "open inverter",
 )
 
 
@@ -79,6 +113,12 @@ def evaluate_structured_safety(request: SafetyAssessmentRequest) -> list[str]:
         triggered.append("Recent liquid exposure")
     if request.exposed_glass:
         triggered.append("Exposed sharp glass or cracked back")
+    if request.electrical_shock or request.exposed_wiring:
+        triggered.append("Electrical shock or exposed live wiring")
+    if request.gas_or_refrigerant:
+        triggered.append("Gas or refrigerant leak hazard")
+    if request.moving_parts:
+        triggered.append("Moving component or pressurized hazard")
 
     if request.additional_notes:
         for label in scan_text_for_hazards(request.additional_notes):

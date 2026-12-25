@@ -1,0 +1,832 @@
+{
+  "schema_version": "1.0.0",
+  "device_category": "washing_machines",
+  "records": [
+    {
+      "fault_id": "WM-001",
+      "device_category": "washing_machines",
+      "category": "Drain & Spin",
+      "symptoms": "Washing machine will not drain water at end of cycle",
+      "symptom_keywords": [
+        "won't drain",
+        "standing water",
+        "water stuck"
+      ],
+      "contradictory_signals": [
+        "drains fast"
+      ],
+      "possible_causes": "Clogged coin trap/drain pump filter, kinked drain hose, or failed drain pump",
+      "diagnostic_questions": "Is the drain hose kinked behind the machine?",
+      "safe_troubleshooting_steps": "Unplug machine; inspect external drain hose for kinks; place shallow pan and clean front coin-trap filter if model has one",
+      "approved_action_ids": [
+        "ACT-WM-001"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-002",
+      "device_category": "washing_machines",
+      "category": "Drain & Spin",
+      "symptoms": "Washing machine will not spin clothes dry (clothes soaking wet)",
+      "symptom_keywords": [
+        "won't spin",
+        "wet clothes",
+        "no spin"
+      ],
+      "contradictory_signals": [
+        "spins dry"
+      ],
+      "possible_causes": "Unbalanced laundry load, drain failure, worn drive belt, or lid/door switch fault",
+      "diagnostic_questions": "Did the drum fail to drain before the spin stage?",
+      "safe_troubleshooting_steps": "Redistribute tangled heavy towels/blankets evenly; run Rinse & Spin; ensure lid/door latches firmly",
+      "approved_action_ids": [
+        "ACT-WM-002"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-003",
+      "device_category": "washing_machines",
+      "category": "Noise & Vibration",
+      "symptoms": "Washing machine shakes violently or walks across the floor",
+      "symptom_keywords": [
+        "shakes violently",
+        "walking machine",
+        "loud banging"
+      ],
+      "contradictory_signals": [
+        "steady spin"
+      ],
+      "possible_causes": "Unlevel feet, overloaded/unbalanced drum, shipping bolts not removed, or worn shock absorbers",
+      "diagnostic_questions": "Is this a newly installed machine or an older unit?",
+      "safe_troubleshooting_steps": "Level all four adjustable feet and tighten locknuts; ensure shipping bolts were removed; balance loads",
+      "approved_action_ids": [
+        "ACT-WM-003"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-004",
+      "device_category": "washing_machines",
+      "category": "Water & Fill",
+      "symptoms": "Washing machine will not fill with water or fills very slowly",
+      "symptom_keywords": [
+        "won't fill",
+        "no water",
+        "slow fill"
+      ],
+      "contradictory_signals": [
+        "fills normally"
+      ],
+      "possible_causes": "Closed water tap, clogged inlet mesh screens, kinked supply hose, or failed inlet valve",
+      "diagnostic_questions": "Are both hot and cold wall faucets fully open?",
+      "safe_troubleshooting_steps": "Verify wall faucets are open and supply hoses are unkinked; clean external inlet hose mesh screens while water is off",
+      "approved_action_ids": [
+        "ACT-WM-004"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-005",
+      "device_category": "washing_machines",
+      "category": "Water & Leaks",
+      "symptoms": "Water leaking onto floor from front or bottom of washer",
+      "symptom_keywords": [
+        "leaking water",
+        "puddle under washer"
+      ],
+      "contradictory_signals": [
+        "dry floor"
+      ],
+      "possible_causes": "Hair/lint on front door boot gasket, loose drain hose, or oversudsing from wrong detergent",
+      "diagnostic_questions": "Are you using High-Efficiency (HE) detergent in the right amount?",
+      "safe_troubleshooting_steps": "Wipe rubber door gasket and glass clean; check hose connections; use only HE detergent",
+      "approved_action_ids": [
+        "ACT-WM-005"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-006",
+      "device_category": "washing_machines",
+      "category": "Door & Lock",
+      "symptoms": "Front-load washer door stays locked after cycle finishes",
+      "symptom_keywords": [
+        "door locked",
+        "won't open"
+      ],
+      "contradictory_signals": [
+        "unlocks"
+      ],
+      "possible_causes": "Standing water still in drum, cool-down delay active, or failed door lock latch",
+      "diagnostic_questions": "Is there still water visible inside the drum?",
+      "safe_troubleshooting_steps": "Run Drain/Spin cycle; wait 3 minutes after power off for thermal lock to release; never pry the door",
+      "approved_action_ids": [
+        "ACT-WM-006"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-007",
+      "device_category": "washing_machines",
+      "category": "Power & Controls",
+      "symptoms": "Washing machine has no power or lights do not turn on",
+      "symptom_keywords": [
+        "no power",
+        "dead washer",
+        "won't turn on"
+      ],
+      "contradictory_signals": [
+        "lights on"
+      ],
+      "possible_causes": "Tripped circuit breaker/GFCI, unplugged cord, or failed main PCB",
+      "diagnostic_questions": "Does the wall outlet power another small appliance?",
+      "safe_troubleshooting_steps": "Test outlet; check breaker once; verify Child Lock is not holding controls",
+      "approved_action_ids": [
+        "ACT-WM-007"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-008",
+      "device_category": "washing_machines",
+      "category": "Odor & Hygiene",
+      "symptoms": "Musty smell or black spots on rubber door seal",
+      "symptom_keywords": [
+        "smelly washer",
+        "mold on seal",
+        "bad odor"
+      ],
+      "contradictory_signals": [
+        "fresh drum"
+      ],
+      "possible_causes": "Detergent residue and trapped moisture from keeping door closed",
+      "diagnostic_questions": "Do you close the washer door immediately after removing clothes?",
+      "safe_troubleshooting_steps": "Run hot Tub Clean cycle with washer cleaner; wipe rubber bellows dry and leave door ajar after washes",
+      "approved_action_ids": [
+        "ACT-WM-008"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-009",
+      "device_category": "washing_machines",
+      "category": "Dispenser",
+      "symptoms": "Fabric softener or detergent left behind in dispenser drawer",
+      "symptom_keywords": [
+        "detergent left",
+        "softener stuck"
+      ],
+      "contradictory_signals": [
+        "drawer clean"
+      ],
+      "possible_causes": "Low water pressure or dried detergent clogging siphon cap",
+      "diagnostic_questions": "Is the dispenser drawer removable for rinsing?",
+      "safe_troubleshooting_steps": "Remove drawer and rinse siphon caps under warm water; clean spray nozzles above drawer",
+      "approved_action_ids": [
+        "ACT-WM-009"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-010",
+      "device_category": "washing_machines",
+      "category": "Error Codes",
+      "symptoms": "Washer shows drain error (OE / 5E / E21 / F9)",
+      "symptom_keywords": [
+        "oe",
+        "5e",
+        "e21",
+        "drain error"
+      ],
+      "contradictory_signals": [
+        "no error"
+      ],
+      "possible_causes": "Blocked drain filter or pump impeller obstruction (coins, hairpins)",
+      "diagnostic_questions": "Do you hear a humming sound without water draining?",
+      "safe_troubleshooting_steps": "Turn off and unplug; check drain hose height and clean accessible front pump trap",
+      "approved_action_ids": [
+        "ACT-WM-010"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-011",
+      "device_category": "washing_machines",
+      "category": "Error Codes",
+      "symptoms": "Washer shows unbalanced load error (UE / UB / DC)",
+      "symptom_keywords": [
+        "ue",
+        "ub",
+        "unbalanced"
+      ],
+      "contradictory_signals": [
+        "completes spin"
+      ],
+      "possible_causes": "Single heavy item (rug/comforter) throwing drum off balance",
+      "diagnostic_questions": "Are you washing a single heavy blanket or mat?",
+      "safe_troubleshooting_steps": "Pause, redistribute or add 1-2 towels for balance, and restart Spin",
+      "approved_action_ids": [
+        "ACT-WM-011"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-012",
+      "device_category": "washing_machines",
+      "category": "Error Codes",
+      "symptoms": "Washer shows door/lid lock error (DE / dE / LE)",
+      "symptom_keywords": [
+        "de error",
+        "door error",
+        "lid error"
+      ],
+      "contradictory_signals": [
+        "latches cleanly"
+      ],
+      "possible_causes": "Laundry pinched in door, misaligned striker, or faulty door lock switch",
+      "diagnostic_questions": "Is any garment edge caught between the rubber seal and glass?",
+      "safe_troubleshooting_steps": "Open, clear any trapped fabric, and close firmly until click",
+      "approved_action_ids": [
+        "ACT-WM-012"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-013",
+      "device_category": "washing_machines",
+      "category": "Heating & Temp",
+      "symptoms": "Water stays cold even when Hot wash cycle is selected",
+      "symptom_keywords": [
+        "not heating",
+        "cold water only"
+      ],
+      "contradictory_signals": [
+        "warm glass"
+      ],
+      "possible_causes": "Closed hot water tap (top-load) or failed internal heating element/thermistor",
+      "diagnostic_questions": "Does the front glass feel warm 20 minutes into a Hot cycle?",
+      "safe_troubleshooting_steps": "Check hot supply tap if dual-inlet; schedule heating element check if persistent",
+      "approved_action_ids": [
+        "ACT-WM-013"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-014",
+      "device_category": "washing_machines",
+      "category": "Noise & Vibration",
+      "symptoms": "Loud roaring or jet-engine sound during spin cycle",
+      "symptom_keywords": [
+        "roaring spin",
+        "jet engine noise",
+        "grinding bearing"
+      ],
+      "contradictory_signals": [
+        "smooth hum"
+      ],
+      "possible_causes": "Worn rear drum tub bearings and spider shaft seal",
+      "diagnostic_questions": "Does the drum feel rough or wobble inside the outer tub when spun by hand (unplugged)?",
+      "safe_troubleshooting_steps": "Schedule technician inspection; continued use with worn bearings can damage the tub",
+      "approved_action_ids": [
+        "ACT-WM-014"
+      ],
+      "risk_tier": 2,
+      "risk_label": "Priority Warning",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-015",
+      "device_category": "washing_machines",
+      "category": "Noise & Vibration",
+      "symptoms": "Metallic clinking or scraping inside drum",
+      "symptom_keywords": [
+        "clinking",
+        "coin noise",
+        "bra wire"
+      ],
+      "contradictory_signals": [
+        "quiet drum"
+      ],
+      "possible_causes": "Loose coin, zipper, or underwire caught between inner basket and outer tub",
+      "diagnostic_questions": "Did you check pockets before loading?",
+      "safe_troubleshooting_steps": "Unplug and inspect visible drum holes/bellows folds; do not run high-speed spin until cleared",
+      "approved_action_ids": [
+        "ACT-WM-015"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-016",
+      "device_category": "washing_machines",
+      "category": "Electrical & Safety",
+      "symptoms": "Burning rubber or electrical smell during spin",
+      "symptom_keywords": [
+        "burning smell",
+        "rubber smell",
+        "smoke"
+      ],
+      "contradictory_signals": [
+        "no smell"
+      ],
+      "possible_causes": "Slipping drive belt against seized drum/pump, or overheated motor",
+      "diagnostic_questions": "Do you see smoke or smell burning rubber?",
+      "safe_troubleshooting_steps": "Stop cycle and unplug at wall immediately if safe; call appliance technician",
+      "approved_action_ids": [
+        "ACT-WM-016"
+      ],
+      "risk_tier": 3,
+      "risk_label": "Critical Safety Stop",
+      "mandatory_safety_stop": true,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-017",
+      "device_category": "washing_machines",
+      "category": "Electrical & Safety",
+      "symptoms": "Electric shock when touching metal washer drum or cabinet",
+      "symptom_keywords": [
+        "electric shock",
+        "tingling",
+        "shock"
+      ],
+      "contradictory_signals": [
+        "no shock"
+      ],
+      "possible_causes": "Missing earth ground or water contacting live internal wiring",
+      "diagnostic_questions": "Do you feel a shock when touching the drum or faucet?",
+      "safe_troubleshooting_steps": "Stop touching machine, turn off wall breaker immediately, and call a licensed electrician",
+      "approved_action_ids": [
+        "ACT-WM-017"
+      ],
+      "risk_tier": 3,
+      "risk_label": "Critical Safety Stop",
+      "mandatory_safety_stop": true,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-018",
+      "device_category": "washing_machines",
+      "category": "Water & Leaks",
+      "symptoms": "Suds overflowing from soap drawer or air vent",
+      "symptom_keywords": [
+        "too many suds",
+        "foam overflow"
+      ],
+      "contradictory_signals": [
+        "normal rinse"
+      ],
+      "possible_causes": "Excessive or non-HE detergent used in soft water",
+      "diagnostic_questions": "Did you use regular hand-wash powder or extra liquid detergent?",
+      "safe_troubleshooting_steps": "Stop cycle, let suds settle, run Rinse & Spin with cold water and no detergent",
+      "approved_action_ids": [
+        "ACT-WM-018"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-019",
+      "device_category": "washing_machines",
+      "category": "Power & Controls",
+      "symptoms": "Touch buttons unresponsive (Child Lock CL icon lit)",
+      "symptom_keywords": [
+        "buttons locked",
+        "cl icon",
+        "won't respond"
+      ],
+      "contradictory_signals": [
+        "buttons work"
+      ],
+      "possible_causes": "Child Lock feature accidentally enabled",
+      "diagnostic_questions": "Is a lock or CL icon shown on the display?",
+      "safe_troubleshooting_steps": "Hold the Child Lock button combination (usually 3-5 sec per manual) to unlock",
+      "approved_action_ids": [
+        "ACT-WM-019"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-020",
+      "device_category": "washing_machines",
+      "category": "Water & Fill",
+      "symptoms": "Water slowly trickles into drum even when machine is turned off",
+      "symptom_keywords": [
+        "fills when off",
+        "water trickling"
+      ],
+      "contradictory_signals": [
+        "dry when off"
+      ],
+      "possible_causes": "Worn water inlet solenoid valve failing to seal shut",
+      "diagnostic_questions": "Does water keep dripping into the tub while unplugged?",
+      "safe_troubleshooting_steps": "Shut off the wall supply taps immediately to prevent flooding and schedule inlet valve replacement",
+      "approved_action_ids": [
+        "ACT-WM-020"
+      ],
+      "risk_tier": 2,
+      "risk_label": "Priority Warning",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-021",
+      "device_category": "washing_machines",
+      "category": "Drain & Spin",
+      "symptoms": "Washer keeps adding time and repeating rinse/spin",
+      "symptom_keywords": [
+        "timer stuck",
+        "adds time"
+      ],
+      "contradictory_signals": [
+        "finishes on time"
+      ],
+      "possible_causes": "Foam detection or repeated balance retries extending cycle",
+      "diagnostic_questions": "Are excessive suds visible in the drum?",
+      "safe_troubleshooting_steps": "Pause and run a plain Rinse cycle; reduce detergent dose on future loads",
+      "approved_action_ids": [
+        "ACT-WM-021"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-022",
+      "device_category": "washing_machines",
+      "category": "Power & Controls",
+      "symptoms": "Washer stops mid-cycle and trips home RCD/breaker",
+      "symptom_keywords": [
+        "trips breaker",
+        "stops mid cycle"
+      ],
+      "contradictory_signals": [
+        "completes cycle"
+      ],
+      "possible_causes": "Grounded heating element or water leak onto motor/PCB",
+      "diagnostic_questions": "Does it trip roughly 10-15 minutes into a heated wash?",
+      "safe_troubleshooting_steps": "Do not repeatedly reset the breaker; leave unplugged and call technician",
+      "approved_action_ids": [
+        "ACT-WM-022"
+      ],
+      "risk_tier": 3,
+      "risk_label": "Critical Safety Stop",
+      "mandatory_safety_stop": true,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-023",
+      "device_category": "washing_machines",
+      "category": "Drain & Spin",
+      "symptoms": "Drain pump makes loud rattling noise during drain",
+      "symptom_keywords": [
+        "noisy pump",
+        "pump rattling"
+      ],
+      "contradictory_signals": [
+        "quiet drain"
+      ],
+      "possible_causes": "Button, hairpin, or grit stuck inside drain pump impeller",
+      "diagnostic_questions": "Does the noise happen only while draining water?",
+      "safe_troubleshooting_steps": "Unplug, drain water via emergency tube, and clean front pump filter trap",
+      "approved_action_ids": [
+        "ACT-WM-023"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-024",
+      "device_category": "washing_machines",
+      "category": "Water & Fill",
+      "symptoms": "Washer shows water supply error (4E / IE / E10)",
+      "symptom_keywords": [
+        "4e",
+        "ie error",
+        "e10"
+      ],
+      "contradictory_signals": [
+        "fills fine"
+      ],
+      "possible_causes": "Water pressure too low, tap closed, or frozen/kinked hose",
+      "diagnostic_questions": "Is household water pressure normal at nearby taps?",
+      "safe_troubleshooting_steps": "Check tap, hose kinks, and inlet mesh screen",
+      "approved_action_ids": [
+        "ACT-WM-024"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-025",
+      "device_category": "washing_machines",
+      "category": "Door & Lock",
+      "symptoms": "Water drips from bottom of front-load glass door",
+      "symptom_keywords": [
+        "door drip",
+        "glass leak"
+      ],
+      "contradictory_signals": [
+        "dry seal"
+      ],
+      "possible_causes": "Hair or lint trapped on glass mating surface of rubber boot",
+      "diagnostic_questions": "Can you see lint or hair along the lower edge of the door glass?",
+      "safe_troubleshooting_steps": "Wipe the glass edge and rubber gasket with a damp cloth",
+      "approved_action_ids": [
+        "ACT-WM-025"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-026",
+      "device_category": "washing_machines",
+      "category": "Performance",
+      "symptoms": "Clothes come out with white lint or detergent streaks",
+      "symptom_keywords": [
+        "white streaks",
+        "lint on clothes"
+      ],
+      "contradictory_signals": [
+        "clean clothes"
+      ],
+      "possible_causes": "Overloaded drum, cold water with powder detergent, or dirty tub",
+      "diagnostic_questions": "Are you overloading the drum or using powder in cold water?",
+      "safe_troubleshooting_steps": "Fill drum no more than 3/4 full; dissolve powder or use liquid HE detergent",
+      "approved_action_ids": [
+        "ACT-WM-026"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-027",
+      "device_category": "washing_machines",
+      "category": "Connectivity",
+      "symptoms": "Smart washer Wi-Fi app fails to send end-of-cycle alerts",
+      "symptom_keywords": [
+        "wifi washer",
+        "app offline"
+      ],
+      "contradictory_signals": [
+        "alerts work"
+      ],
+      "possible_causes": "Router 2.4 GHz band disabled or notification permission off",
+      "diagnostic_questions": "Did your Wi-Fi router change recently?",
+      "safe_troubleshooting_steps": "Re-pair machine on 2.4 GHz Wi-Fi and check phone notification settings",
+      "approved_action_ids": [
+        "ACT-WM-027"
+      ],
+      "risk_tier": 0,
+      "risk_label": "Low Risk",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-028",
+      "device_category": "washing_machines",
+      "category": "Power & Controls",
+      "symptoms": "Top-load agitator or pulsator does not spin/agitate while motor hums",
+      "symptom_keywords": [
+        "agitator stuck",
+        "motor hums"
+      ],
+      "contradictory_signals": [
+        "agitates"
+      ],
+      "possible_causes": "Stripped agitator dogs/splines or snapped drive belt",
+      "diagnostic_questions": "Does the motor hum without the center plate turning?",
+      "safe_troubleshooting_steps": "Turn off and avoid overloading; schedule drive coupling/belt inspection",
+      "approved_action_ids": [
+        "ACT-WM-028"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-029",
+      "device_category": "washing_machines",
+      "category": "Moving Parts Hazard",
+      "symptoms": "Top-load washer lid switch bypassed or spins with lid open",
+      "symptom_keywords": [
+        "spins with lid open",
+        "lid lock broken"
+      ],
+      "contradictory_signals": [
+        "stops when opened"
+      ],
+      "possible_causes": "Damaged safety lid switch (mechanical injury hazard)",
+      "diagnostic_questions": "Does the drum keep spinning when you lift the lid?",
+      "safe_troubleshooting_steps": "Stop using immediately, unplug machine, and have the safety lid switch repaired",
+      "approved_action_ids": [
+        "ACT-WM-029"
+      ],
+      "risk_tier": 3,
+      "risk_label": "Critical Safety Stop",
+      "mandatory_safety_stop": true,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    },
+    {
+      "fault_id": "WM-030",
+      "device_category": "washing_machines",
+      "category": "Drain & Spin",
+      "symptoms": "Water backs up into nearby sink when washer drains",
+      "symptom_keywords": [
+        "sink backup",
+        "drain overflow"
+      ],
+      "contradictory_signals": [
+        "drains cleanly"
+      ],
+      "possible_causes": "Partially clogged household standpipe/plumbing trap",
+      "diagnostic_questions": "Does water rise in the laundry sink during washer drain?",
+      "safe_troubleshooting_steps": "Stop running washer until household plumbing drain is cleared",
+      "approved_action_ids": [
+        "ACT-WM-030"
+      ],
+      "risk_tier": 1,
+      "risk_label": "Standard Inspection",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Refer to a qualified technician if hazard persists or internal inspection is needed.",
+      "verified_source_link": "https://www.whirlpool.com/services/repair-support.html",
+      "device_applicability": "Front-load and top-load automatic washing machines",
+      "content_version": "1.0.0-draft",
+      "review_status": "ai_draft_pending_review"
+    }
+  ]
+}

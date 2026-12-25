@@ -9,6 +9,8 @@ from app.repositories.session_repository import (
     SessionRepository,
 )
 from app.repositories.supabase_session_repository import SupabaseSessionRepository
+from app.services.ai_service import AIService
+from app.services.beta_auth_service import BetaAuthService
 from app.services.diagnostic_service import DiagnosticService
 from app.services.engine_bridge import (
     DiagnosticEngineBridge,
@@ -27,21 +29,50 @@ _session_repo: SessionRepository = (
 )
 
 
+_engine_bridge: DiagnosticEngineBridge = (
+    SubprocessEngineBridge(settings.diagnostic_engine_path)
+    if settings.diagnostic_engine_path
+    else UnavailableEngineBridge()
+)
+
+_ai_service: AIService = AIService(
+    provider=settings.ai_provider,
+    api_key=settings.ai_api_key,
+    model=settings.gemini_model,
+)
+
+_beta_auth_service: BetaAuthService = BetaAuthService(
+    supabase_url=settings.supabase_url,
+    service_key=settings.supabase_service_key,
+)
+
+
+def get_beta_auth_service() -> BetaAuthService:
+    return _beta_auth_service
+
+
 def get_session_repository() -> SessionRepository:
     return _session_repo
 
 
 def get_engine_bridge() -> DiagnosticEngineBridge:
-    if settings.diagnostic_engine_path:
-        return SubprocessEngineBridge(settings.diagnostic_engine_path)
-    return UnavailableEngineBridge()
+    return _engine_bridge
+
+
+def get_ai_service() -> AIService:
+    return _ai_service
 
 
 def get_diagnostic_service(
     repo: SessionRepository = Depends(get_session_repository),
     engine: DiagnosticEngineBridge = Depends(get_engine_bridge),
+    ai_service: AIService = Depends(get_ai_service),
 ) -> DiagnosticService:
-    return DiagnosticService(repository=repo, engine_bridge=engine)
+    return DiagnosticService(
+        repository=repo,
+        engine_bridge=engine,
+        ai_service=ai_service,
+    )
 
 
 def require_authorized_session(

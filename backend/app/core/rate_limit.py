@@ -45,9 +45,13 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
     async def dispatch(
         self, request: Request, call_next: RequestResponseEndpoint
     ) -> Response:
-        if request.url.path == "/api/v1/health":
+        if request.url.path in ("/api/v1/health", "/api/v1/ready"):
             return await call_next(request)
-        client_host = request.client.host if request.client else "unknown"
+        forwarded_for = request.headers.get("X-Forwarded-For", "")
+        if forwarded_for:
+            client_host = forwarded_for.split(",")[0].strip()
+        else:
+            client_host = request.client.host if request.client else "unknown"
         if not self.limiter.allow(client_host):
             return JSONResponse(
                 status_code=status.HTTP_429_TOO_MANY_REQUESTS,

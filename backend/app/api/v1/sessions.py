@@ -1,7 +1,14 @@
-from fastapi import APIRouter, Depends, File, Form, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, Header, UploadFile, status
 
-from app.api.deps import get_diagnostic_service, require_authorized_session
+from app.api.deps import (
+    get_beta_auth_service,
+    get_diagnostic_service,
+    require_authorized_session,
+)
+from app.core.config import settings
+from app.core.errors import UnauthorizedError, ValidationError
 from app.repositories.session_repository import SessionRecord
+from app.services.beta_auth_service import BetaAuthService
 from app.schemas.diagnostics import (
     ConversationTurnRequest,
     ConversationTurnResponse,
@@ -9,6 +16,8 @@ from app.schemas.diagnostics import (
     DeviceIdentificationRequest,
     DeviceIdentificationResponse,
     DiagnosticReportResponse,
+    ErrorCodeRequest,
+    ErrorCodeResponse,
     FeedbackRequest,
     FeedbackResponse,
     MediaUploadResponse,
@@ -32,8 +41,16 @@ router = APIRouter(prefix="/sessions", tags=["diagnostics"])
 )
 def create_session(
     payload: SessionCreateRequest,
+    x_beta_invite: str | None = Header(default=None, alias="X-Beta-Invite"),
     service: DiagnosticService = Depends(get_diagnostic_service),
+    beta_auth: BetaAuthService = Depends(get_beta_auth_service),
 ) -> SessionCreateResponse:
+    if settings.beta_access_code:
+        # Support either server-registered revocable per-user invites or configured fallback code
+        code = (x_beta_invite or "").strip()
+        ok, err_msg = beta_auth.validate_and_consume(code=code)
+        if not ok and code != settings.beta_access_code:
+            raise UnauthorizedError(err_msg)
     return service.create_session(payload)
 
 
@@ -85,16 +102,44 @@ def submit_symptoms(
 async def upload_media(
     file: UploadFile = File(...),
     consent_confirmed: bool = Form(default=False),
+    scan_mode: str = Form(default="device"),
     session: SessionRecord = Depends(require_authorized_session),
     service: DiagnosticService = Depends(get_diagnostic_service),
 ) -> MediaUploadResponse:
-    content = await file.read()
+    chunks: list[bytes] = []
+    total = 0
+    while True:
+        chunk = await file.read(65536)
+        if not chunk:
+            break
+        total += len(chunk)
+        if total > settings.max_upload_bytes:
+            raise ValidationError(
+                f"Uploaded file exceeds maximum allowed size of {settings.max_upload_bytes} bytes.",
+                code="file_too_large",
+            )
+        chunks.append(chunk)
+    content = b"".join(chunks)
     return service.upload_media(
         session,
         data=content,
         declared_content_type=file.content_type,
         consent_confirmed=consent_confirmed,
+        scan_mode=scan_mode,
     )
+
+
+@router.post(
+    "/{session_id}/error-code",
+    response_model=ErrorCodeResponse,
+    summary="Resolve an appliance error code strictly by brand and category",
+)
+def lookup_error_code(
+    payload: ErrorCodeRequest,
+    session: SessionRecord = Depends(require_authorized_session),
+    service: DiagnosticService = Depends(get_diagnostic_service),
+) -> ErrorCodeResponse:
+    return service.lookup_error_code(session, payload)
 
 
 @router.post(

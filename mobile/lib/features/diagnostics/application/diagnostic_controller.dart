@@ -13,14 +13,16 @@ class DiagnosticSessionState {
     this.backendSessionToken,
     this.backendConnected = false,
     this.syncNotice,
-    this.selectedBrand = 'Google',
-    this.selectedModel = 'Pixel 8',
+    this.selectedCategory = 'auto',
+    this.selectedBrand = '',
+    this.selectedModel = '',
     this.isManualDevice = false,
     this.hazardAnswers = const {},
     this.selectedSymptomIds = const {},
     this.customSymptomText = '',
     this.inputMode = DiagnosticInputMode.textOnly,
     this.capturedImagePath,
+    this.scanMode = 'device',
     this.imageNote = '',
     this.questionnaireAnswers = const {},
     this.currentQuestionIndex = 0,
@@ -36,6 +38,7 @@ class DiagnosticSessionState {
   final String? backendSessionToken;
   final bool backendConnected;
   final String? syncNotice;
+  final String selectedCategory;
   final String selectedBrand;
   final String selectedModel;
   final bool isManualDevice;
@@ -44,6 +47,7 @@ class DiagnosticSessionState {
   final String customSymptomText;
   final DiagnosticInputMode inputMode;
   final String? capturedImagePath;
+  final String scanMode;
   final String imageNote;
   final Map<String, String> questionnaireAnswers;
   final int currentQuestionIndex;
@@ -57,13 +61,25 @@ class DiagnosticSessionState {
   bool get hasRemoteSession =>
       backendSessionId != null && backendSessionToken != null;
 
+  bool get isDeviceSelected =>
+      selectedBrand.trim().isNotEmpty && selectedModel.trim().isNotEmpty;
+
+  bool get hasActiveSession =>
+      hasRemoteSession ||
+      selectedSymptomsCount > 0 ||
+      hazardAnswers.isNotEmpty ||
+      questionnaireAnswers.isNotEmpty ||
+      capturedImagePath != null;
+
   DeviceSelection get device => DeviceSelection(
-    brand: selectedBrand,
-    model: selectedModel,
+    brand: selectedBrand.isEmpty ? 'Unknown' : selectedBrand,
+    model: selectedModel.isEmpty ? 'Unspecified device' : selectedModel,
     isManualEntry: isManualDevice,
   );
 
-  bool get allHazardsAnswered => DiagnosticCatalog.safetyHazards.every(
+  bool get allHazardsAnswered => DiagnosticCatalog.safetyHazardsForCategory(
+    selectedCategory,
+  ).every(
     (h) =>
         (hazardAnswers[h.id] ?? SafetyHazardAnswer.unanswered) !=
         SafetyHazardAnswer.unanswered,
@@ -84,6 +100,7 @@ class DiagnosticSessionState {
     bool? backendConnected,
     String? syncNotice,
     bool clearSyncNotice = false,
+    String? selectedCategory,
     String? selectedBrand,
     String? selectedModel,
     bool? isManualDevice,
@@ -93,6 +110,7 @@ class DiagnosticSessionState {
     DiagnosticInputMode? inputMode,
     String? capturedImagePath,
     bool clearImagePath = false,
+    String? scanMode,
     String? imageNote,
     Map<String, String>? questionnaireAnswers,
     int? currentQuestionIndex,
@@ -113,6 +131,7 @@ class DiagnosticSessionState {
           : (backendSessionToken ?? this.backendSessionToken),
       backendConnected: backendConnected ?? this.backendConnected,
       syncNotice: clearSyncNotice ? null : (syncNotice ?? this.syncNotice),
+      selectedCategory: selectedCategory ?? this.selectedCategory,
       selectedBrand: selectedBrand ?? this.selectedBrand,
       selectedModel: selectedModel ?? this.selectedModel,
       isManualDevice: isManualDevice ?? this.isManualDevice,
@@ -123,6 +142,7 @@ class DiagnosticSessionState {
       capturedImagePath: clearImagePath
           ? null
           : (capturedImagePath ?? this.capturedImagePath),
+      scanMode: scanMode ?? this.scanMode,
       imageNote: imageNote ?? this.imageNote,
       questionnaireAnswers: questionnaireAnswers ?? this.questionnaireAnswers,
       currentQuestionIndex: currentQuestionIndex ?? this.currentQuestionIndex,
@@ -144,19 +164,34 @@ class DiagnosticController extends Notifier<DiagnosticSessionState> {
 
   void resetSession({
     DiagnosticInputMode inputMode = DiagnosticInputMode.textOnly,
+    String category = 'auto',
+    String scanMode = 'device',
   }) {
-    state = DiagnosticSessionState(inputMode: inputMode);
+    state = DiagnosticSessionState(
+      inputMode: inputMode,
+      selectedCategory: category,
+      scanMode: scanMode,
+    );
+  }
+
+  void setCategory(String category) {
+    state = state.copyWith(selectedCategory: category);
   }
 
   /// Create a live backend session in FastAPI/Supabase if reachable.
   Future<void> ensureRemoteSession({String? initialPrompt}) async {
     if (state.hasRemoteSession) return;
     try {
+      final inviteCode = await ref
+          .read(secureStorageProvider)
+          .readBetaInviteCode();
       final created = await ref
           .read(apiClientProvider)
           .createSession(
             inputMode: state.inputMode,
+            deviceCategory: state.selectedCategory,
             initialPrompt: initialPrompt ?? state.customSymptomText,
+            userInviteCode: inviteCode,
           );
       await ref
           .read(secureStorageProvider)
@@ -204,6 +239,14 @@ class DiagnosticController extends Notifier<DiagnosticSessionState> {
                 SafetyHazardAnswer.yes,
             exposedGlass:
                 state.hazardAnswers['exposed_glass'] == SafetyHazardAnswer.yes,
+            electricalShock:
+                state.hazardAnswers['electrical_shock'] ==
+                SafetyHazardAnswer.yes,
+            gasOrRefrigerant:
+                state.hazardAnswers['gas_or_refrigerant'] ==
+                SafetyHazardAnswer.yes,
+            movingParts:
+                state.hazardAnswers['moving_parts'] == SafetyHazardAnswer.yes,
           );
       if (!res.safetyCheckPassed) {
         state = state.copyWith(
@@ -228,6 +271,7 @@ class DiagnosticController extends Notifier<DiagnosticSessionState> {
       await api.identifyDevice(
         sessionId: state.backendSessionId!,
         sessionToken: state.backendSessionToken!,
+        deviceCategory: state.selectedCategory,
         brand: state.selectedBrand,
         model: state.selectedModel,
         isManualEntry: state.isManualDevice,
@@ -294,6 +338,37 @@ class DiagnosticController extends Notifier<DiagnosticSessionState> {
     state = state.copyWith(clearBackendSession: true, backendConnected: false);
   }
 
+  void selectDevice(String brand, String model, {bool isManual = false}) {
+    state = state.copyWith(
+      selectedBrand: brand,
+      selectedModel: model,
+      isManualDevice: isManual,
+    );
+  }
+
+  Future<void> uploadAttachedPhoto() async {
+    if (!state.hasRemoteSession ||
+        !state.safetyCheckPassed ||
+        state.capturedImagePath == null) {
+      return;
+    }
+    try {
+      await ref.read(apiClientProvider).uploadMedia(
+            sessionId: state.backendSessionId!,
+            sessionToken: state.backendSessionToken!,
+            filePath: state.capturedImagePath!,
+            consentConfirmed: true,
+            scanMode: state.scanMode,
+          );
+    } on ApiException catch (e) {
+      if (e.isSafetyStop) {
+        state = state.copyWith(criticalStopTriggered: true);
+      } else {
+        state = state.copyWith(syncNotice: e.message);
+      }
+    } catch (_) {}
+  }
+
   void selectBrand(String brand) {
     final models = DiagnosticCatalog.brandsAndModels[brand] ?? const [];
     state = state.copyWith(
@@ -318,7 +393,9 @@ class DiagnosticController extends Notifier<DiagnosticSessionState> {
   void setHazardAnswer(String hazardId, SafetyHazardAnswer answer) {
     final next = Map<String, SafetyHazardAnswer>.from(state.hazardAnswers)
       ..[hazardId] = answer;
-    final triggered = DiagnosticCatalog.safetyHazards
+    final triggered = DiagnosticCatalog.safetyHazardsForCategory(
+      state.selectedCategory,
+    )
         .where((h) => next[h.id] == SafetyHazardAnswer.yes)
         .map((h) => h.title)
         .toList();

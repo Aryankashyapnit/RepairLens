@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Semantic color tokens derived from `docs/design-system.md`.
-/// Supports both light and dark modes via [RepairLensPalette].
+/// RepairLens V3 consumer AI color tokens (warm ivory + terracotta orange).
 @immutable
 class RepairLensPalette extends ThemeExtension<RepairLensPalette> {
   const RepairLensPalette({
@@ -45,45 +44,45 @@ class RepairLensPalette extends ThemeExtension<RepairLensPalette> {
   final Color neutralBadgeText;
 
   static const light = RepairLensPalette(
-    primary: Color(0xFF176B61),
-    primaryPressed: Color(0xFF11524A),
-    primarySoft: Color(0xFFE6F2F0),
-    background: Color(0xFFF5F8F6),
+    primary: Color(0xFFC34F24),
+    primaryPressed: Color(0xFFA23F1A),
+    primarySoft: Color(0xFFFBE8D9),
+    background: Color(0xFFFAF7F2),
     surface: Color(0xFFFFFFFF),
-    surfaceElevated: Color(0xFFF0F4F2),
-    border: Color(0xFFDCE4E1),
-    textPrimary: Color(0xFF182A2C),
-    textSecondary: Color(0xFF526669),
-    textMuted: Color(0xFF7A8D90),
-    warning: Color(0xFFE9B949),
-    warningSurface: Color(0xFFFDF6E2),
-    warningOnSurface: Color(0xFF4A3500),
-    critical: Color(0xFFDC2626),
-    criticalSurface: Color(0xFFFEECEB),
-    criticalOnSurface: Color(0xFF991B1B),
-    neutralBadgeBg: Color(0xFFE8EFF0),
-    neutralBadgeText: Color(0xFF2D4245),
+    surfaceElevated: Color(0xFFF4EFE7),
+    border: Color(0xFFE8E1DA),
+    textPrimary: Color(0xFF231F1B),
+    textSecondary: Color(0xFF667069),
+    textMuted: Color(0xFF8C867F),
+    warning: Color(0xFFD97706),
+    warningSurface: Color(0xFFFEF3C7),
+    warningOnSurface: Color(0xFF78350F),
+    critical: Color(0xFFB91C1C),
+    criticalSurface: Color(0xFFFEE2E2),
+    criticalOnSurface: Color(0xFF7F1D1D),
+    neutralBadgeBg: Color(0xFFF1ECE5),
+    neutralBadgeText: Color(0xFF4A443E),
   );
 
   static const dark = RepairLensPalette(
-    primary: Color(0xFF3BA396),
-    primaryPressed: Color(0xFF2C877C),
-    primarySoft: Color(0xFF163632),
-    background: Color(0xFF0F1717),
-    surface: Color(0xFF162222),
-    surfaceElevated: Color(0xFF1E2E2E),
-    border: Color(0xFF2B3E3E),
-    textPrimary: Color(0xFFE9F0EF),
-    textSecondary: Color(0xFFA3B7B8),
-    textMuted: Color(0xFF6E8687),
-    warning: Color(0xFFF0C65E),
-    warningSurface: Color(0xFF332910),
-    warningOnSurface: Color(0xFFF7DF9C),
+    primary: Color(0xFFF29A70),
+    primaryPressed: Color(0xFFE07D4F),
+    primarySoft: Color(0xFF3A251B),
+    background: Color(0xFF151311),
+    surface: Color(0xFF211E1A),
+    surfaceElevated: Color(0xFF2C2822),
+    border: Color(0xFF38322B),
+    textPrimary: Color(0xFFF7F1EB),
+    textSecondary: Color(0xFFB9B0A7),
+    textMuted: Color(0xFF8A8178),
+    warning: Color(0xFFF59E0B),
+    warningSurface: Color(0xFF382912),
+    warningOnSurface: Color(0xFFFDE68A),
     critical: Color(0xFFF87171),
-    criticalSurface: Color(0xFF3B1616),
-    criticalOnSurface: Color(0xFFFCA5A5),
-    neutralBadgeBg: Color(0xFF223333),
-    neutralBadgeText: Color(0xFFC6D5D5),
+    criticalSurface: Color(0xFF3B1818),
+    criticalOnSurface: Color(0xFFFECACA),
+    neutralBadgeBg: Color(0xFF2E2924),
+    neutralBadgeText: Color(0xFFD8D0C8),
   );
 
   @override
@@ -130,10 +129,7 @@ class RepairLensPalette extends ThemeExtension<RepairLensPalette> {
   }
 
   @override
-  RepairLensPalette lerp(
-    covariant ThemeExtension<RepairLensPalette>? other,
-    double t,
-  ) {
+  RepairLensPalette lerp(ThemeExtension<RepairLensPalette>? other, double t) {
     if (other is! RepairLensPalette) return this;
     return RepairLensPalette(
       primary: Color.lerp(primary, other.primary, t)!,
@@ -148,24 +144,15 @@ class RepairLensPalette extends ThemeExtension<RepairLensPalette> {
       textMuted: Color.lerp(textMuted, other.textMuted, t)!,
       warning: Color.lerp(warning, other.warning, t)!,
       warningSurface: Color.lerp(warningSurface, other.warningSurface, t)!,
-      warningOnSurface: Color.lerp(
-        warningOnSurface,
-        other.warningOnSurface,
-        t,
-      )!,
+      warningOnSurface:
+          Color.lerp(warningOnSurface, other.warningOnSurface, t)!,
       critical: Color.lerp(critical, other.critical, t)!,
       criticalSurface: Color.lerp(criticalSurface, other.criticalSurface, t)!,
-      criticalOnSurface: Color.lerp(
-        criticalOnSurface,
-        other.criticalOnSurface,
-        t,
-      )!,
+      criticalOnSurface:
+          Color.lerp(criticalOnSurface, other.criticalOnSurface, t)!,
       neutralBadgeBg: Color.lerp(neutralBadgeBg, other.neutralBadgeBg, t)!,
-      neutralBadgeText: Color.lerp(
-        neutralBadgeText,
-        other.neutralBadgeText,
-        t,
-      )!,
+      neutralBadgeText:
+          Color.lerp(neutralBadgeText, other.neutralBadgeText, t)!,
     );
   }
 }

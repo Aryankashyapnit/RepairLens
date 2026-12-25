@@ -1,0 +1,6 @@
+# Android Release Signing Template
+# Copy to `mobile/android/key.properties` locally (gitignored) and NEVER commit real credentials.
+storePassword=your-keystore-password
+keyPassword=your-key-password
+keyAlias=repairlens-release
+storeFile=/absolute/path/to/repairlens-release.jks

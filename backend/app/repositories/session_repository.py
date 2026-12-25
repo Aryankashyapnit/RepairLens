@@ -17,6 +17,7 @@ class SessionRecord:
     expires_at: datetime
     status: SessionStatus = SessionStatus.CREATED
     safety_check_passed: bool = False
+    device_category: str = "auto"
     device_brand: str = "Unknown"
     device_model: str = "Unspecified device"
     is_manual_device: bool = False
@@ -34,7 +35,14 @@ class SessionRecord:
 class SessionRepository(ABC):
     @abstractmethod
     def create(
-        self, *, token_hash: str, input_mode: InputMode, ttl_hours: int
+        self,
+        *,
+        token_hash: str,
+        input_mode: InputMode,
+        ttl_hours: int,
+        status: SessionStatus = SessionStatus.CREATED,
+        triggered_hazards: list[str] | None = None,
+        turns: list[dict[str, Any]] | None = None,
     ) -> SessionRecord: ...
 
     @abstractmethod
@@ -62,7 +70,14 @@ class InMemorySessionRepository(SessionRepository):
         self._lock = Lock()
 
     def create(
-        self, *, token_hash: str, input_mode: InputMode, ttl_hours: int
+        self,
+        *,
+        token_hash: str,
+        input_mode: InputMode,
+        ttl_hours: int,
+        status: SessionStatus = SessionStatus.CREATED,
+        triggered_hazards: list[str] | None = None,
+        turns: list[dict[str, Any]] | None = None,
     ) -> SessionRecord:
         now = datetime.now(timezone.utc)
         record = SessionRecord(
@@ -71,6 +86,9 @@ class InMemorySessionRepository(SessionRepository):
             input_mode=input_mode,
             created_at=now,
             expires_at=now + timedelta(hours=ttl_hours),
+            status=status,
+            triggered_hazards=list(triggered_hazards or []),
+            turns=list(turns or []),
         )
         with self._lock:
             self._sessions[record.session_id] = record

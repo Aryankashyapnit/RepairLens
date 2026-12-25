@@ -25,7 +25,18 @@
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "Sharp exposed glass, lifting edges, or progressive dead touch zones",
       "verified_source_link": "https://support.apple.com/en-in/101575",
-      "device_applicability": "All (iOS & Android)"
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [
+        "no physical cracks",
+        "uniform display colors with black spots"
+      ],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-DISP-001-01",
+        "ACT-RL-DISP-001-02",
+        "ACT-RL-DISP-001-03"
+      ]
     },
     {
       "fault_id": "RL-DISP-002",
@@ -51,8 +62,19 @@
       "risk_label": "Tier 2 (Hazardous/Internal)",
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "Expanding ink spots, flickering panel, or unreadable display requiring assembly swap",
-      "verified_source_link": "https://www.ifixit.com/go/fixbot",
-      "device_applicability": "All (iOS & Android)"
+      "verified_source_link": "https://support.google.com/pixelphone/answer/6010316?hl=en",
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [
+        "only occurs at low brightness",
+        "disappears in safe mode"
+      ],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-DISP-002-01",
+        "ACT-RL-DISP-002-02",
+        "ACT-RL-DISP-002-03"
+      ]
     },
     {
       "fault_id": "RL-DISP-003",
@@ -76,8 +98,17 @@
       "risk_label": "Tier 0 (Safe/Digital)",
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "Persists after clean Safe Mode boot, screen protector removal, and force restart",
-      "verified_source_link": "https://support.google.com/android/answer/7665064?hl=en-IN",
-      "device_applicability": "All (iOS & Android)"
+      "verified_source_link": "https://support.google.com/android/answer/7665064?hl=en",
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-DISP-003-01",
+        "ACT-RL-DISP-003-02",
+        "ACT-RL-DISP-003-03",
+        "ACT-RL-DISP-003-04"
+      ]
     },
     {
       "fault_id": "RL-DISP-004",
@@ -101,8 +132,15 @@
       "risk_label": "Tier 1 (Caution)",
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "Vibrates/rings but screen remains black after force restart and charging",
-      "verified_source_link": "https://support.google.com/pixelphone/answer/2852139?hl=en-IN",
-      "device_applicability": "All (iOS & Android)"
+      "verified_source_link": "https://support.google.com/pixelphone/answer/2852139?hl=en",
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-DISP-004-01",
+        "ACT-RL-DISP-004-02"
+      ]
     },
     {
       "fault_id": "RL-DISP-005",
@@ -125,8 +163,16 @@
       "risk_label": "Tier 0 (Safe/Digital)",
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "Constant hardware strobe/green tint across all brightness levels and Safe Mode",
-      "verified_source_link": "https://support.google.com/pixelphone/answer/3333708?hl=en-IN",
-      "device_applicability": "All (iOS & Android)"
+      "verified_source_link": "https://support.google.com/pixelphone/answer/3333708?hl=en",
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-DISP-005-01",
+        "ACT-RL-DISP-005-02",
+        "ACT-RL-DISP-005-03"
+      ]
     },
     {
       "fault_id": "RL-BATT-001",
@@ -150,7 +196,19 @@
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "Rapid drain persists after disabling background apps and Battery Health is below 80%",
       "verified_source_link": "https://support.apple.com/en-in/120745",
-      "device_applicability": "All (iOS & Android)"
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [
+        "battery lasts full day",
+        "no rapid drop"
+      ],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-BATT-001-01",
+        "ACT-RL-BATT-001-02",
+        "ACT-RL-BATT-001-03",
+        "ACT-RL-BATT-001-04"
+      ]
     },
     {
       "fault_id": "RL-BATT-002",
@@ -171,7 +229,15 @@
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "Repeated shutdowns above 20% at room temperature or Battery Health < 80%",
       "verified_source_link": "https://support.apple.com/en-in/101575",
-      "device_applicability": "All (iOS & Android)"
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-BATT-002-01",
+        "ACT-RL-BATT-002-02",
+        "ACT-RL-BATT-002-03"
+      ]
     },
     {
       "fault_id": "RL-BATT-003",
@@ -197,7 +263,16 @@
       "mandatory_safety_stop": true,
       "professional_referral_conditions": "MANDATORY IMMEDIATE ESCALATION: Professional safe battery removal/disposal required",
       "verified_source_link": "https://support.apple.com/en-in/101575",
-      "device_applicability": "All (iOS & Android)"
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [
+        "flat back cover",
+        "no swelling or bulge"
+      ],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-BATT-003-01"
+      ]
     },
     {
       "fault_id": "RL-BATT-004",
@@ -221,7 +296,14 @@
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "Persistent unverified warning with sudden shutdowns or erratic thermal readings",
       "verified_source_link": "https://support.apple.com/en-in/101575",
-      "device_applicability": "iOS (XS+) & Android"
+      "device_applicability": "iOS (XS+) & Android",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-BATT-004-01",
+        "ACT-RL-BATT-004-02"
+      ]
     },
     {
       "fault_id": "RL-BATT-005",
@@ -244,7 +326,14 @@
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "Fails to charge past 80% even with optimization disabled and cool ambient temp",
       "verified_source_link": "https://support.apple.com/en-in/106348",
-      "device_applicability": "All (iOS & Android)"
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-BATT-005-01",
+        "ACT-RL-BATT-005-02"
+      ]
     },
     {
       "fault_id": "RL-CHRG-001",
@@ -268,8 +357,20 @@
       "risk_label": "Tier 1 (Caution)",
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "Never insert metal pins. Escalate if lint cannot be dislodged safely or port pins are bent",
-      "verified_source_link": "https://support.google.com/pixelphone/answer/9280079?hl=en-IN",
-      "device_applicability": "All (iOS & Android)"
+      "verified_source_link": "https://support.google.com/pixelphone/answer/9280079?hl=en",
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [
+        "charges reliably on every cable",
+        "tight cable fit"
+      ],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-CHRG-001-01",
+        "ACT-RL-CHRG-001-02",
+        "ACT-RL-CHRG-001-03",
+        "ACT-RL-CHRG-001-04"
+      ]
     },
     {
       "fault_id": "RL-CHRG-002",
@@ -292,8 +393,20 @@
       "risk_label": "Tier 1 (Caution)",
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "Warning persists > 2 hours in dry room or port shows visible corrosion",
-      "verified_source_link": "https://support.google.com/pixelphone/answer/9280079?hl=en-IN",
-      "device_applicability": "Android (Pixel/Samsung) & iOS"
+      "verified_source_link": "https://support.google.com/pixelphone/answer/9280079?hl=en",
+      "device_applicability": "Android (Pixel/Samsung) & iOS",
+      "contradictory_signals": [
+        "port completely dry",
+        "no liquid warning"
+      ],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-CHRG-002-01",
+        "ACT-RL-CHRG-002-02",
+        "ACT-RL-CHRG-002-03",
+        "ACT-RL-CHRG-002-04"
+      ]
     },
     {
       "fault_id": "RL-CHRG-003",
@@ -316,8 +429,17 @@
       "risk_label": "Tier 3 (Critical Hazard)",
       "mandatory_safety_stop": true,
       "professional_referral_conditions": "Burned, melted, or charred port/cable, or warning appears more than once",
-      "verified_source_link": "https://support.google.com/pixelphone/answer/9280079?hl=en-IN",
-      "device_applicability": "All (iOS & Android)"
+      "verified_source_link": "https://support.google.com/pixelphone/answer/9280079?hl=en",
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-CHRG-003-01",
+        "ACT-RL-CHRG-003-02",
+        "ACT-RL-CHRG-003-03",
+        "ACT-RL-CHRG-003-04"
+      ]
     },
     {
       "fault_id": "RL-CHRG-004",
@@ -340,7 +462,14 @@
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "Zero response after 30 min on verified charger and force restart",
       "verified_source_link": "https://support.apple.com/en-in/106348",
-      "device_applicability": "All (iOS & Android)"
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-CHRG-004-01",
+        "ACT-RL-CHRG-004-02"
+      ]
     },
     {
       "fault_id": "RL-CHRG-005",
@@ -363,8 +492,17 @@
       "risk_label": "Tier 0 (Safe/Digital)",
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "Wireless charging fails with bare phone on known-good Qi/MagSafe pad",
-      "verified_source_link": "https://support.google.com/pixelphone/answer/3333708?hl=en-IN",
-      "device_applicability": "Qi/MagSafe Smartphones"
+      "verified_source_link": "https://support.google.com/pixelphone/answer/3333708?hl=en",
+      "device_applicability": "Qi/MagSafe Smartphones",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-CHRG-005-01",
+        "ACT-RL-CHRG-005-02",
+        "ACT-RL-CHRG-005-03",
+        "ACT-RL-CHRG-005-04"
+      ]
     },
     {
       "fault_id": "RL-THERM-001",
@@ -388,8 +526,20 @@
       "risk_label": "Tier 0 (Safe/Digital)",
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "Temperature warning appears repeatedly while phone is completely idle off-charger",
-      "verified_source_link": "https://support.google.com/pixelphone/answer/3333708?hl=en-IN",
-      "device_applicability": "All (iOS & Android)"
+      "verified_source_link": "https://support.google.com/pixelphone/answer/3333708?hl=en",
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [
+        "cool to touch during gaming"
+      ],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-THERM-001-01",
+        "ACT-RL-THERM-001-02",
+        "ACT-RL-THERM-001-03",
+        "ACT-RL-THERM-001-04",
+        "ACT-RL-THERM-001-05"
+      ]
     },
     {
       "fault_id": "RL-THERM-002",
@@ -413,8 +563,16 @@
       "risk_label": "Tier 1 (Caution)",
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "Thermal shutdown occurs at normal room temp off-charger (possible shorted board/cell)",
-      "verified_source_link": "https://support.google.com/pixelphone/answer/3333708?hl=en-IN",
-      "device_applicability": "All (iOS & Android)"
+      "verified_source_link": "https://support.google.com/pixelphone/answer/3333708?hl=en",
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-THERM-002-01",
+        "ACT-RL-THERM-002-02",
+        "ACT-RL-THERM-002-03"
+      ]
     },
     {
       "fault_id": "RL-PERF-001",
@@ -438,8 +596,15 @@
       "risk_label": "Tier 0 (Safe/Digital)",
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "Severe lag continues with >30% free storage and after Safe Mode test",
-      "verified_source_link": "https://support.google.com/android/answer/7665064?hl=en-IN",
-      "device_applicability": "All (iOS & Android)"
+      "verified_source_link": "https://support.google.com/android/answer/7665064?hl=en",
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-PERF-001-01",
+        "ACT-RL-PERF-001-02"
+      ]
     },
     {
       "fault_id": "RL-PERF-002",
@@ -461,8 +626,16 @@
       "risk_label": "Tier 0 (Safe/Digital)",
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "Spontaneous restarts continue inside Safe Mode (possible RAM/board fault)",
-      "verified_source_link": "https://support.google.com/pixelphone/answer/2852139?hl=en-IN",
-      "device_applicability": "All (iOS & Android)"
+      "verified_source_link": "https://support.google.com/pixelphone/answer/2852139?hl=en",
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-PERF-002-01",
+        "ACT-RL-PERF-002-02",
+        "ACT-RL-PERF-002-03"
+      ]
     },
     {
       "fault_id": "RL-PERF-003",
@@ -484,8 +657,16 @@
       "risk_label": "Tier 2 (Hazardous/Internal)",
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "Fails OS recovery/re-flash or stuck on logo after backup-safe troubleshooting",
-      "verified_source_link": "https://support.google.com/android/answer/7665064?hl=en-IN",
-      "device_applicability": "All (iOS & Android)"
+      "verified_source_link": "https://support.google.com/android/answer/7665064?hl=en",
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-PERF-003-01",
+        "ACT-RL-PERF-003-02",
+        "ACT-RL-PERF-003-03"
+      ]
     },
     {
       "fault_id": "RL-AUDIO-001",
@@ -507,8 +688,15 @@
       "risk_label": "Tier 0 (Safe/Digital)",
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "Still muffled/distorted after dry cleaning and software audio reset",
-      "verified_source_link": "https://www.ifixit.com/go/fixbot",
-      "device_applicability": "All (iOS & Android)"
+      "verified_source_link": "https://support.google.com/pixelphone/answer/9706190?hl=en",
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-AUDIO-001-01",
+        "ACT-RL-AUDIO-001-02"
+      ]
     },
     {
       "fault_id": "RL-AUDIO-002",
@@ -534,8 +722,17 @@
       "risk_label": "Tier 0 (Safe/Digital)",
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "Zero audio recorded across all built-in apps with Bluetooth off",
-      "verified_source_link": "https://www.ifixit.com/go/fixbot",
-      "device_applicability": "All (iOS & Android)"
+      "verified_source_link": "https://support.google.com/pixelphone/answer/9706190?hl=en",
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-AUDIO-002-01",
+        "ACT-RL-AUDIO-002-02",
+        "ACT-RL-AUDIO-002-03",
+        "ACT-RL-AUDIO-002-04"
+      ]
     },
     {
       "fault_id": "RL-AUDIO-003",
@@ -558,8 +755,16 @@
       "risk_label": "Tier 1 (Caution)",
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "Persistent hardware crackle or complete silence across all apps and reboot",
-      "verified_source_link": "https://www.ifixit.com/go/fixbot",
-      "device_applicability": "All (iOS & Android)"
+      "verified_source_link": "https://support.google.com/pixelphone/answer/9706190?hl=en",
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-AUDIO-003-01",
+        "ACT-RL-AUDIO-003-02",
+        "ACT-RL-AUDIO-003-03"
+      ]
     },
     {
       "fault_id": "RL-CONN-001",
@@ -582,7 +787,15 @@
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "No service with known-good SIM in strong coverage area; missing IMEI in Settings",
       "verified_source_link": "https://support.apple.com/en-in/111786",
-      "device_applicability": "All (iOS & Android)"
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-CONN-001-01",
+        "ACT-RL-CONN-001-02",
+        "ACT-RL-CONN-001-03"
+      ]
     },
     {
       "fault_id": "RL-CONN-002",
@@ -606,7 +819,15 @@
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "Cannot see ANY Wi-Fi networks in range (possible Wi-Fi IC/antenna failure)",
       "verified_source_link": "https://support.apple.com/en-in/guide/iphone/iphea1c2fe48/ios",
-      "device_applicability": "All (iOS & Android)"
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-CONN-002-01",
+        "ACT-RL-CONN-002-02",
+        "ACT-RL-CONN-002-03"
+      ]
     },
     {
       "fault_id": "RL-CONN-003",
@@ -630,7 +851,15 @@
       "mandatory_safety_stop": false,
       "professional_referral_conditions": "Drops across all Bluetooth devices even after Reset Network Settings",
       "verified_source_link": "https://support.apple.com/en-in/guide/iphone/iphea1c2fe48/ios",
-      "device_applicability": "All (iOS & Android)"
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-CONN-003-01",
+        "ACT-RL-CONN-003-02",
+        "ACT-RL-CONN-003-03"
+      ]
     },
     {
       "fault_id": "RL-CAM-001",
@@ -651,4 +880,186 @@
       "risk_tier": 0,
       "risk_label": "Tier 0 (Safe/Digital)",
       "mandatory_safety_stop": false,
-      "
+      "professional_referral_conditions": "Black viewfinder in ALL apps after restart (module or flex failure)",
+      "verified_source_link": "https://support.google.com/pixelphone/answer/6306624?hl=en",
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-CAM-001-01",
+        "ACT-RL-CAM-001-02",
+        "ACT-RL-CAM-001-03",
+        "ACT-RL-CAM-001-04"
+      ]
+    },
+    {
+      "fault_id": "RL-CAM-002",
+      "category": "Camera",
+      "symptoms": "Blurry, unfocused, or vibrating/shaky photos",
+      "symptom_keywords": [
+        "blurry",
+        "unfocused",
+        "vibrating",
+        "shaky",
+        "photos",
+        "camera"
+      ],
+      "possible_causes": "Smudged lens, thick case edge, failed OIS/VCM actuator",
+      "diagnostic_questions": "Does tapping screen to focus make a faint clicking noise? Is lens fogged?",
+      "safe_troubleshooting_steps": "Wipe outer lens with dry microfiber cloth; remove case; restart camera app",
+      "risk_tier": 1,
+      "risk_label": "Tier 1 (Caution)",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Continuous buzzing/shaking or permanent blur at all distances",
+      "verified_source_link": "https://support.google.com/pixelphone/answer/6306624?hl=en",
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-CAM-002-01",
+        "ACT-RL-CAM-002-02",
+        "ACT-RL-CAM-002-03"
+      ]
+    },
+    {
+      "fault_id": "RL-CAM-003",
+      "category": "Camera",
+      "symptoms": "Condensation or foggy mist visible inside camera lens glass",
+      "symptom_keywords": [
+        "condensation",
+        "foggy",
+        "mist",
+        "visible",
+        "inside",
+        "camera",
+        "lens",
+        "glass"
+      ],
+      "possible_causes": "Rapid temperature change, compromised waterproof seal after drop/repair",
+      "diagnostic_questions": "Was the phone recently moved from cold AC to hot/humid air?",
+      "safe_troubleshooting_steps": "Power off; place in dry, room-temp ventilated area away from heat/hairdryers to acclimate",
+      "risk_tier": 2,
+      "risk_label": "Tier 2 (Hazardous/Internal)",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Fog persists > 24 hours (indicates breached seal & internal moisture risk)",
+      "verified_source_link": "https://support.google.com/pixelphone/answer/9280079?hl=en",
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-CAM-003-01",
+        "ACT-RL-CAM-003-02"
+      ]
+    },
+    {
+      "fault_id": "RL-LIQ-001",
+      "category": "Liquid Ingress",
+      "symptoms": "Phone fell in water or had liquid spilled on it",
+      "symptom_keywords": [
+        "phone",
+        "fell",
+        "water",
+        "had",
+        "liquid",
+        "spilled",
+        "ingress"
+      ],
+      "possible_causes": "Submersion, splash, degraded perimeter gasket",
+      "diagnostic_questions": "Is the phone currently plugged into a charger? Was it salt water or sugary drink?",
+      "safe_troubleshooting_steps": "UNPLUG IMMEDIATELY if safe. Power off; remove case & SIM tray; wipe dry; air-dry at room temp. Do NOT use rice or hairdryers",
+      "risk_tier": 3,
+      "risk_label": "Tier 3 (Critical Hazard)",
+      "mandatory_safety_stop": true,
+      "professional_referral_conditions": "High corrosion/short-circuit risk: especially salt/sugary liquids or non-functional screen",
+      "verified_source_link": "https://support.google.com/pixelphone/answer/9280079?hl=en",
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [
+        "no liquid contact",
+        "completely dry"
+      ],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-LIQ-001-01",
+        "ACT-RL-LIQ-001-02",
+        "ACT-RL-LIQ-001-03",
+        "ACT-RL-LIQ-001-04"
+      ]
+    },
+    {
+      "fault_id": "RL-LIQ-002",
+      "category": "Liquid Ingress",
+      "symptoms": "Erratic behavior, pink/red Liquid Contact Indicator (LCI) visible",
+      "symptom_keywords": [
+        "erratic",
+        "behavior",
+        "pink",
+        "red",
+        "liquid",
+        "contact",
+        "indicator",
+        "lci",
+        "visible",
+        "ingress"
+      ],
+      "possible_causes": "Past or present internal moisture reaching motherboard",
+      "diagnostic_questions": "Did you notice moisture in the SIM tray slot or camera lens?",
+      "safe_troubleshooting_steps": "Keep powered OFF and unplugged; do not attempt to charge to test",
+      "risk_tier": 3,
+      "risk_label": "Tier 3 (Critical Hazard)",
+      "mandatory_safety_stop": true,
+      "professional_referral_conditions": "Immediate professional ultrasonic inspection & corrosion cleaning recommended",
+      "verified_source_link": "https://support.google.com/pixelphone/answer/9280079?hl=en",
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-LIQ-002-01",
+        "ACT-RL-LIQ-002-02"
+      ]
+    },
+    {
+      "fault_id": "RL-SENS-001",
+      "category": "Sensors & Buttons",
+      "symptoms": "Proximity sensor fails (screen stays on during calls) or stuck volume/power button",
+      "symptom_keywords": [
+        "proximity",
+        "sensor",
+        "fails",
+        "screen",
+        "stays",
+        "calls",
+        "stuck",
+        "volume",
+        "power",
+        "button",
+        "sensors",
+        "buttons"
+      ],
+      "possible_causes": "Screen protector blocking sensor, dirt around button seam, bent frame",
+      "diagnostic_questions": "Is a thick screen protector covering the top bezel? Does the button feel mushy?",
+      "safe_troubleshooting_steps": "Remove screen protector; wipe top bezel; clean button seam with dry brush; check Safe Mode boot",
+      "risk_tier": 1,
+      "risk_label": "Tier 1 (Caution)",
+      "mandatory_safety_stop": false,
+      "professional_referral_conditions": "Stuck button forces recovery/Safe Mode loop or zero tactile click",
+      "verified_source_link": "https://support.google.com/android/answer/7665064?hl=en",
+      "device_applicability": "All (iOS & Android)",
+      "contradictory_signals": [],
+      "content_version": "1.0.0",
+      "review_status": "reviewed_alpha_v1",
+      "approved_action_ids": [
+        "ACT-RL-SENS-001-01",
+        "ACT-RL-SENS-001-02",
+        "ACT-RL-SENS-001-03",
+        "ACT-RL-SENS-001-04"
+      ]
+    }
+  ],
+  "content_version": "1.0.0",
+  "attribution": "Initial 32-record smartphone fault knowledge base researched by Komal Singh; source links, safety metadata, and v1.0.0 review fields maintained by Aryan Kashyap."
+}
