@@ -81,7 +81,7 @@ class GeminiAIAdapter(AIAdapter):
         *,
         api_key: str,
         model: str,
-        timeout_seconds: float = 8.0,
+        timeout_seconds: float = 15.0,
         max_retries: int = 1,
         max_calls_per_process: int = 500,
         circuit_failure_threshold: int = 3,
@@ -353,7 +353,7 @@ class AIService:
             "generationConfig": {
                 "responseMimeType": "application/json",
                 "temperature": 0.1,
-                "maxOutputTokens": 320,
+                "maxOutputTokens": 512,
             },
         }
         headers = {"x-goog-api-key": self._api_key, "Content-Type": "application/json"}
@@ -408,7 +408,11 @@ class AIService:
                 .get("content", {})
                 .get("parts", [{}])[0]
                 .get("text", "")
-            )
+            ).strip()
+            if text.startswith("```"):
+                text = text.strip("`")
+                if text.lower().startswith("json"):
+                    text = text[4:].strip()
             parsed = json.loads(text)
             obs = [str(x) for x in (parsed.get("observations") or [])][:4]
             dmg = [str(x) for x in (parsed.get("visible_damage") or [])][:3]
@@ -435,11 +439,12 @@ class AIService:
                         self._adapter._vision_cache.clear()
                     self._adapter._vision_cache[digest] = dict(result)
             return result
-        except (httpx.HTTPError, json.JSONDecodeError, KeyError, IndexError, TypeError):
+        except (httpx.HTTPError, json.JSONDecodeError, KeyError, IndexError, TypeError) as exc:
+            logger.warning("Gemini vision exception model=%s err=%s", self._model, exc.__class__.__name__)
             if isinstance(self._adapter, GeminiAIAdapter):
                 self._adapter._record_failure()
             return {
                 "is_available": False,
                 "observations": [],
-                "message": "Vision provider unavailable; photo kept locally without analysis.",
+                "message": f"Vision provider unavailable ({exc.__class__.__name__}); photo kept locally without analysis.",
             }
