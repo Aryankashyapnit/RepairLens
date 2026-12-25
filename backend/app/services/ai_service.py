@@ -203,7 +203,6 @@ class GeminiAIAdapter(AIAdapter):
                 "responseMimeType": "application/json",
                 "temperature": 0.2,
                 "maxOutputTokens": 300,
-                "thinkingConfig": {"thinkingBudget": 0},
             },
         }
         headers = {"x-goog-api-key": self._api_key, "Content-Type": "application/json"}
@@ -355,7 +354,6 @@ class AIService:
                 "responseMimeType": "application/json",
                 "temperature": 0.1,
                 "maxOutputTokens": 512,
-                "thinkingConfig": {"thinkingBudget": 0},
             },
         }
         headers = {"x-goog-api-key": self._api_key, "Content-Type": "application/json"}
