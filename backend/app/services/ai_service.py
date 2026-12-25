@@ -98,6 +98,13 @@ class GeminiAIAdapter(AIAdapter):
         self._circuit_open_until = 0.0
         self._call_count = 0
         self._lock = Lock()
+        self._fallback_models = [
+            m
+            for m in dict.fromkeys(
+                [self._model, "gemini-3.5-flash-lite", "gemini-flash-latest"]
+            )
+            if m
+        ]
         self._explanation_cache: dict[tuple[Any, ...], AIExplanationResult] = {}
         self._vision_cache: dict[str, dict[str, Any]] = {}
         self._http_client = httpx.Client(
@@ -203,6 +210,14 @@ class GeminiAIAdapter(AIAdapter):
         for attempt in range(self._max_retries + 1):
             try:
                 res = self._http_client.post(url, headers=headers, json=body)
+                if res.status_code == 404:
+                    for fb_model in self._fallback_models[1:]:
+                        fb_url = f"https://generativelanguage.googleapis.com/v1beta/models/{fb_model}:generateContent"
+                        fb_res = self._http_client.post(fb_url, headers=headers, json=body)
+                        if fb_res.status_code == 200:
+                            self._model = fb_model
+                            res = fb_res
+                            break
                 if res.status_code in (429, 502, 503, 504):
                     self._record_failure()
                     if attempt < self._max_retries:
@@ -349,6 +364,15 @@ class AIService:
         )
         try:
             res = http_client.post(url, headers=headers, json=body)
+            if res.status_code == 404 and isinstance(self._adapter, GeminiAIAdapter):
+                for fb_model in self._adapter._fallback_models[1:]:
+                    fb_url = f"https://generativelanguage.googleapis.com/v1beta/models/{fb_model}:generateContent"
+                    fb_res = http_client.post(fb_url, headers=headers, json=body)
+                    if fb_res.status_code == 200:
+                        self._adapter._model = fb_model
+                        self._model = fb_model
+                        res = fb_res
+                        break
             if res.status_code != 200:
                 detail = ""
                 try:
