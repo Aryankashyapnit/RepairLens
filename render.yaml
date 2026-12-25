@@ -21,7 +21,7 @@ services:
       - key: AI_PROVIDER
         value: gemini
       - key: GEMINI_MODEL
-        value: gemini-flash-latest
+        value: gemini-flash-lite-latest
       - key: WEB_CONCURRENCY
         value: "1"
       - key: MALLOC_ARENA_MAX
