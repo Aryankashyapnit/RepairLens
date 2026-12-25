@@ -1,16 +1,17 @@
 <div align="center">
 
-# 🔍 RepairLens
+<img src="docs/assets/readme-banner.svg" alt="RepairLens Banner" width="100%" />
 
-**Safety-first, conversation-driven smartphone diagnostic assistant.**
+**Scan Anything. Understand the Problem.**
 
-Combines a **Flutter V2** conversational mobile app, a **Python FastAPI** backend with **Supabase PostgreSQL**, and a standalone **C++17** rule-based diagnostic engine.
+Universal safety-first electrical and electronic device diagnostic assistant combining a **Flutter** conversational mobile app, a **Python FastAPI** backend on **Render**, **Supabase PostgreSQL**, **Gemini multimodal vision**, and a native **C++17** diagnostic engine.
 
-![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)
+[![RepairLens CI](https://github.com/Aryankashyapnit/RepairLens/actions/workflows/ci.yml/badge.svg?branch=feature%2Frepairlens-v1-completion)](https://github.com/Aryankashyapnit/RepairLens/actions/workflows/ci.yml)
+![Flutter](https://img.shields.io/badge/Flutter-3.x-C34F24?logo=flutter&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?logo=supabase&logoColor=white)
 ![C++17](https://img.shields.io/badge/Engine-C%2B%2B17-00599C?logo=cplusplus&logoColor=white)
-![Safety First](https://img.shields.io/badge/Design-Safety--First-176B61)
+![Render](https://img.shields.io/badge/Deploy-Render%20Free-46E3B7?logo=render&logoColor=black)
 
 </div>
 
@@ -28,18 +29,13 @@ Combines a **Flutter V2** conversational mobile app, a **Python FastAPI** backen
 
 ## 🏗️ Architecture
 
-```text
-Flutter Mobile App (mobile/)          ← Aryan
-   │  Dio REST API + Session Bearer Token
-   ▼
-FastAPI Backend (backend/)            ← Aryan
-   ├── Safety Gate & Action Filter
-   ├── Supabase PostgreSQL + RLS (11 tables)
-   ├── Optional Media Validation (consent + magic bytes)
-   └── Engine Adapter (JSON Contract v1.0.0)
-          ▼
-C++17 Rule-Based Engine (engine/)     ← Komal
-   └── Fault Rules & Knowledge Base
+```mermaid
+flowchart LR
+    Mobile["Flutter App (mobile/)<br/>HTTPS + Mobile Data"] -->|"Bearer + X-Beta-Invite"| API["FastAPI on Render Free Docker<br/>(backend/Dockerfile)"]
+    API -->|"Deterministic Gate"| Safety["Electrical & Battery Safety Gate"]
+    API -->|"PostgreSQL + RLS"| DB["Supabase (Sessions & Beta Invites)"]
+    API -->|"JSON stdin/stdout"| Engine["C++17 Engine (engine/)<br/>182 KB Records (32 Reviewed)"]
+    API -->|"Multimodal + OCR"| Gemini["Gemini 2.5 Flash"]
 ```
 
 ---
@@ -52,6 +48,13 @@ C++17 Rule-Based Engine (engine/)     ← Komal
 | Backend API & Supabase | `backend/` | [@Aryankashyapnit](https://github.com/Aryankashyapnit) | `feature/backend` |
 | Fullstack Integration | `mobile/`, `backend/` | [@Aryankashyapnit](https://github.com/Aryankashyapnit) | `feature/fullstack-integration` |
 | C++ Diagnostic Engine & KB | `engine/` | [@komalsingh1792007-jpg](https://github.com/komalsingh1792007-jpg) | `feature/diagnostic-engine` |
+
+---
+
+## 🌐 Cloud Deployment & Private Beta
+- **Live Cloud API:** `https://repairlens-api.onrender.com` (Render Free Docker Web Service via [render.yaml](render.yaml))
+- **Distribution & Tester Guide:** See [docs/PRIVATE_BETA_DISTRIBUTION_GUIDE.md](docs/PRIVATE_BETA_DISTRIBUTION_GUIDE.md) for APK installation, Private Beta Access setup, and feedback collection.
+- **Security Policy:** See [SECURITY.md](SECURITY.md).
 
 ---
 

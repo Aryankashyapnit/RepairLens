@@ -38,6 +38,8 @@ class Settings(BaseSettings):
     @field_validator(
         "supabase_url",
         "supabase_service_key",
+        "ai_provider",
+        "gemini_model",
         "ai_api_key",
         "beta_access_code",
         "diagnostic_engine_path",
