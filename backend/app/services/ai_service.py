@@ -101,7 +101,7 @@ class GeminiAIAdapter(AIAdapter):
         self._fallback_models = [
             m
             for m in dict.fromkeys(
-                [self._model, "gemini-3.1-flash-lite", "gemini-flash-latest", "gemini-2.5-flash-lite"]
+                [self._model, "gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-2.5-flash-lite"]
             )
             if m
         ]
