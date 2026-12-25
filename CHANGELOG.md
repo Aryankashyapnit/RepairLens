@@ -1,6 +1,17 @@
 # Changelog
 
-## [Unreleased] — `feature/repairlens-v1-completion` (PR #5)
+## [v1.0.0-beta.1] — 2026-12-25 (Private Beta Release)
+
+### Added & Verified
+- **Render Free-Tier Docker Deployment:** Added [render.yaml](render.yaml) (`plan: free`, `runtime: docker`, `dockerContext: .`, `dockerfilePath: ./backend/Dockerfile`, `healthCheckPath: /api/v1/health`) with `WEB_CONCURRENCY=1` and `MALLOC_ARENA_MAX=2` memory tuning for 512 MB instances.
+- **Revocable Private Beta Authentication:** Added Supabase migration `004_beta_invitations.sql`, `BetaAuthService` with SHA-256 invite hash lookup, and encrypted `FlutterSecureStorage` invite entry in **Settings → Private beta access** (zero secrets embedded in APK).
+- **Live Gemini Vision & OCR:** Verified `gemini-flash-lite-latest` multimodal device recognition and nameplate OCR (`201 analyzed`) with automatic `HTTP 404` model fallback and `503` retry.
+- **Flutter Cold-Start Resilience:** Updated `AppConfig` (`30s` connect / `65s` receive timeout) and `RepairLensApiClient._withColdStartRetry` for Render free-tier wake-ups.
+- **Private Beta Distribution Guide:** Added [docs/PRIVATE_BETA_DISTRIBUTION_GUIDE.md](docs/PRIVATE_BETA_DISTRIBUTION_GUIDE.md).
+
+---
+
+## [v1.0.0-alpha] — Universal Platform (`feature/repairlens-v1-completion`)
 
 ### Added
 - **Universal Device Ecosystem:** Expanded RepairLens from smartphones to a modular category-aware platform (`smartphones`, `laptops`, `air_conditioners`, `refrigerators`, `washing_machines`, `televisions`, plus safety-gated `kitchen_appliances` and `electrical_equipment`).
