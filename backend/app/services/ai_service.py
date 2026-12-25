@@ -350,18 +350,23 @@ class AIService:
         try:
             res = http_client.post(url, headers=headers, json=body)
             if res.status_code != 200:
+                detail = ""
+                try:
+                    detail = str((res.json().get("error") or {}).get("message") or "")[:160]
+                except Exception:
+                    detail = res.text[:120]
                 logger.warning(
                     "Gemini vision failed status=%s model=%s body=%s",
                     res.status_code,
                     self._model,
-                    res.text[:200],
+                    detail,
                 )
                 if isinstance(self._adapter, GeminiAIAdapter):
                     self._adapter._record_failure()
                 return {
                     "is_available": False,
                     "observations": [],
-                    "message": f"Vision provider returned HTTP {res.status_code} for model '{self._model}'.",
+                    "message": f"Vision provider returned HTTP {res.status_code} for model '{self._model}': {detail}",
                 }
             data = res.json()
             text = (
